@@ -10,6 +10,7 @@
 - [Baking School](https://wassembakes.com/guides/): A free baking course, one chart-based lesson at a time
 - [The Baking pH Chart](https://wassembakes.com/guides/baking-ph-chart/): The pH of every common baking ingredient, the target pH for each bake, and how to fix a bake that is too acidic or too alkaline
 - [Oven Temperatures](https://wassembakes.com/guides/oven-temperature-conversion-chart/): Oven temperature conversion chart for Fahrenheit, Celsius, fan ovens and gas marks, what bakes at each temperature, pan swaps, and how to fix oven problems
+- [Internal Temperatures](https://wassembakes.com/guides/internal-temperature-chart-for-baking/): Internal temperature chart for baking, with the done temperature for bread, cake, muffins, cookies, brownies, pies and cheesecake, plus gluten-free numbers
 - [Links](https://wassembakes.com/links/): Social media, contact, and external links
 
 ## Blog Posts
