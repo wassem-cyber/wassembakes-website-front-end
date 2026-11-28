@@ -176,15 +176,14 @@
 .ph-bar { transform-origin: left center; transition: transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); }
 .ph-chart.is-waiting .ph-bar { transform: scaleX(0); }
 
-/* Accordions */
-.g-acc { border-top: 1px solid rgba(26, 23, 20, 0.18); }
-.g-acc:last-of-type { border-bottom: 1px solid rgba(26, 23, 20, 0.18); margin-bottom: 2.5rem; }
-.g-acc summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1rem 0.1rem; -webkit-tap-highlight-color: transparent; }
-.g-acc summary::-webkit-details-marker { display: none; }
-.post-body .g-acc summary h3 { margin: 0; }
-.g-acc summary::after { content: "+"; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: var(--cream); display: grid; place-items: center; font-size: 1.3rem; line-height: 1; transition: transform 0.2s, background 0.2s; }
-.g-acc[open] summary::after { transform: rotate(45deg); background: var(--yellow); }
-.g-acc .g-scroll { margin-top: 0.5rem; }
+/* Ingredient group tabs */
+.g-tabs { margin: 1.5rem 0 2.5rem; }
+.g-tabs .g-chips { margin-bottom: 1.5rem; }
+.post-body .g-panel h3 { margin: 0 0 0.6rem; }
+.g-panel .g-scroll { margin: 1rem 0; }
+.g-js .g-panel { animation: g-rise 0.25s ease-out; }
+html:not(.g-js) .g-tabs .g-chips { display: none; }
+html:not(.g-js) .g-panel { margin-bottom: 2rem; }
 
 /* What went wrong? */
 .fix-card { margin-top: 1.2rem; background: var(--paper); border-radius: 8px; padding: 1.2rem 1.2rem 1rem; }
@@ -240,7 +239,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .ph-bar, .g-chip, .g-app, .dial-bake path { transition: none !important; }
-  .g-js .fix-card { animation: none; }
+  .g-js .fix-card, .g-js .g-panel { animation: none; }
 }
 
 /* What to buy */
