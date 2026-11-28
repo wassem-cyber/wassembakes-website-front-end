@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=7">
+<link rel="stylesheet" href="/guides/guides.css?v=8">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -193,18 +193,8 @@
     </div>
 
     <h2>Every ingredient, by group</h2>
-    <div class="g-tabs" data-tabs>
-      <div class="g-chips" role="group" aria-label="Ingredient group">
-        <button type="button" class="g-chip is-on" data-tab-set="t0" aria-pressed="true">Acids</button>
-        <button type="button" class="g-chip" data-tab-set="t1" aria-pressed="false">Fruit and veg</button>
-        <button type="button" class="g-chip" data-tab-set="t2" aria-pressed="false">Cultured</button>
-        <button type="button" class="g-chip" data-tab-set="t3" aria-pressed="false">Dairy and eggs</button>
-        <button type="button" class="g-chip" data-tab-set="t4" aria-pressed="false">Sweeteners</button>
-        <button type="button" class="g-chip" data-tab-set="t5" aria-pressed="false">Cocoa and coffee</button>
-        <button type="button" class="g-chip" data-tab-set="t6" aria-pressed="false">Flours and liquids</button>
-        <button type="button" class="g-chip" data-tab-set="t7" aria-pressed="false">Leaveners</button>
-      </div>
-      <div class="g-panel" data-tab="t0">
+    <div class="g-groups">
+      <div class="g-panel">
         <h3>Acids</h3>
         <p>These are the ones you add on purpose. They react with baking soda for lift, tenderize the crumb, and make everything taste brighter.</p>
     <div class="g-scroll"><table>
@@ -220,7 +210,7 @@
     </table></div>
     <p>How much to use is its own lesson: <a href="/blog/how-much-vinegar-in-baking">how much vinegar to use in baking</a>.</p>
       </div>
-      <div class="g-panel" data-tab="t1">
+      <div class="g-panel">
         <h3>Fruit and vegetables</h3>
         <p>Fruit brings its own acid, and some of it brings a lot. That's why a cranberry loaf can handle more baking soda than a pumpkin loaf.</p>
     <div class="g-scroll"><table>
@@ -244,7 +234,7 @@
       </tbody>
     </table></div>
       </div>
-      <div class="g-panel" data-tab="t2">
+      <div class="g-panel">
         <h3>Cultured ingredients</h3>
         <div class="g-scroll"><table>
       <thead><tr><th>Ingredient</th><th>pH</th><th>What to know</th></tr></thead>
@@ -258,7 +248,7 @@
       </tbody>
     </table></div>
       </div>
-      <div class="g-panel" data-tab="t3">
+      <div class="g-panel">
         <h3>Dairy and eggs</h3>
         <p>Milk and butter sit just under neutral. Eggs are the surprise. The white is one of the few alkaline things in a kitchen, and it gets more alkaline as the egg ages.</p>
       <div class="g-scroll"><table>
@@ -274,7 +264,7 @@
     </table></div>
       <p><span class="for-vegan">Baking without them? Plant milks and vegan butter land in the same near-neutral range, so the pH math doesn't change. What you lose is the buttermilk, so add your acid on purpose.</span></p>
       </div>
-      <div class="g-panel" data-tab="t4">
+      <div class="g-panel">
         <h3>Sweeteners</h3>
         <p>White sugar is neutral. The darker and less refined the sweetener, the more acid it tends to carry.</p>
     <div class="g-scroll"><table>
@@ -292,7 +282,7 @@
 
     <picture><source type="image/avif" srcset="/blog/images/cocoa-hero-480w.avif 480w, /blog/images/cocoa-hero-800w.avif 800w, /blog/images/cocoa-hero-1200w.avif 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 800px, 1200px"><source type="image/webp" srcset="/blog/images/cocoa-hero-480w.webp 480w, /blog/images/cocoa-hero-800w.webp 800w, /blog/images/cocoa-hero-1200w.webp 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 800px, 1200px"><img loading="lazy" src="/blog/images/cocoa-hero-800w.jpg" alt="A stack of three dark chocolate brownies on a plate" decoding="async" srcset="/blog/images/cocoa-hero-480w.jpg 480w, /blog/images/cocoa-hero-800w.jpg 800w, /blog/images/cocoa-hero-1200w.jpg 1200w" sizes="(max-width: 600px) 100vw, (max-width: 1024px) 800px, 1200px"></picture>
       </div>
-      <div class="g-panel" data-tab="t5">
+      <div class="g-panel">
         <h3>Cocoa and coffee</h3>
         <p>This is the one that trips people up the most. Natural cocoa is acidic. Dutch-process has been alkalized, so it isn't. They look almost the same in the bag and they behave completely differently in a batter.</p>
     <div class="g-scroll"><table>
@@ -306,7 +296,7 @@
     </table></div>
     <p>Natural cocoa reacts with baking soda. Dutch-process goes with baking powder. The full breakdown is in <a href="/blog/get-the-most-out-of-your-cocoa-powder">get the most out of your cocoa powder</a>.</p>
       </div>
-      <div class="g-panel" data-tab="t6">
+      <div class="g-panel">
         <h3>Flours, liquids and fats</h3>
         <p>The base of your recipe is basically neutral. It's the canvas. Everything above is what moves the number.</p>
     <div class="g-scroll"><table>
@@ -323,7 +313,7 @@
       </tbody>
     </table></div>
       </div>
-      <div class="g-panel" data-tab="t7">
+      <div class="g-panel">
         <h3>Leaveners</h3>
         <div class="g-scroll"><table>
       <thead><tr><th>Ingredient</th><th>pH</th><th>What to know</th></tr></thead>
@@ -605,7 +595,7 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=7" defer></script>
-<script src="/guides/guides.js?v=7" defer></script>
+<script src="/guides/ph.js?v=8" defer></script>
+<script src="/guides/guides.js?v=8" defer></script>
 </body>
 </html>
