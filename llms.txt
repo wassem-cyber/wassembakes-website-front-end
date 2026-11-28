@@ -7,6 +7,8 @@
 - [Home](https://wassembakes.com/): Featured posts, recent recipes, and an introduction to Wassem
 - [About](https://wassembakes.com/about/): About Wassem Moarsi and the bakery
 - [Blog](https://wassembakes.com/blog/): All recipes, baking tips, and guides
+- [Baking School](https://wassembakes.com/guides/): A free baking course, one chart-based lesson at a time
+- [The Baking pH Chart](https://wassembakes.com/guides/baking-ph-chart/): The pH of every common baking ingredient, the target pH for each bake, and how to fix a bake that is too acidic or too alkaline
 - [Links](https://wassembakes.com/links/): Social media, contact, and external links
 
 ## Blog Posts
