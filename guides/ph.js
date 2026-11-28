@@ -88,21 +88,6 @@
     }, { threshold: 0.08 }).observe(chart);
   }
 
-  // --- Ingredient group tabs --------------------------------------------
-  var tabs = $("[data-tabs]");
-  if (tabs) {
-    var tabBtns = $$("[data-tab-set]", tabs);
-    var panels = $$("[data-tab]", tabs);
-    var showTab = function (id) {
-      panels.forEach(function (p) { p.hidden = p.getAttribute("data-tab") !== id; });
-      press(tabBtns, tabBtns.filter(function (b) { return b.getAttribute("data-tab-set") === id; })[0]);
-    };
-    tabBtns.forEach(function (b) {
-      b.addEventListener("click", function () { showTab(b.getAttribute("data-tab-set")); });
-    });
-    showTab(tabBtns[0].getAttribute("data-tab-set"));
-  }
-
   // --- What went wrong? --------------------------------------------------
   var fix = $("[data-fix-tool]");
   if (fix) {
