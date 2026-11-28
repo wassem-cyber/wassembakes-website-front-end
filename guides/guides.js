@@ -63,8 +63,75 @@
     }
   }
 
+  // Questions and answers. Uses the same comments service as the blog, keyed
+  // by the section's data-qa value.
+  var COMMENTS_URL = "https://us-central1-wassembakes-app.cloudfunctions.net/comments";
+  function wireQA() {
+    var box = document.querySelector("[data-qa]");
+    if (!box) return;
+    var slug = box.getAttribute("data-qa");
+    var list = box.querySelector("[data-qa-list]");
+    var form = box.querySelector("[data-qa-form]");
+    var msg = box.querySelector("[data-qa-msg]");
+
+    function item(c, reply) {
+      var d = c.createdAt ? new Date(c.createdAt) : null;
+      var date = d && !isNaN(d) ? d.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" }) : "";
+      return '<li class="comment' + (reply ? " is-reply" : "") + (c.isOwner ? " is-owner" : "") + '">' +
+        '<div class="comment-head"><span class="comment-author">' + esc(c.name || "Anonymous") + "</span>" +
+        (c.isOwner ? '<span class="comment-owner-badge">Wassem</span>' : "") +
+        (date ? '<span class="comment-date">' + date + "</span>" : "") + "</div>" +
+        '<div class="comment-body">' + esc(c.body || "").replace(/\n/g, "<br>") + "</div>" +
+        (reply ? "" : "%REPLIES%") + "</li>";
+    }
+    function render(comments) {
+      if (!comments.length) {
+        list.innerHTML = '<li class="comments-empty">No questions yet. Be the first to ask.</li>';
+        return;
+      }
+      var roots = comments.filter(function (c) { return !c.parentId; });
+      list.innerHTML = roots.map(function (r) {
+        var kids = comments.filter(function (c) { return c.parentId === r.id; });
+        var html = kids.length ? '<ul class="comment-replies">' + kids.map(function (k) { return item(k, true); }).join("") + "</ul>" : "";
+        return item(r, false).replace("%REPLIES%", html);
+      }).join("");
+    }
+    function load() {
+      fetch(COMMENTS_URL + "?slug=" + encodeURIComponent(slug))
+        .then(function (r) { return r.json(); })
+        .then(function (d) { render(Array.isArray(d.comments) ? d.comments : []); })
+        .catch(function () { render([]); });
+    }
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var name = form.elements.name.value.trim();
+      var body = form.elements.body.value.trim();
+      if (!name || !body) { msg.textContent = "Please add your name and your question."; return; }
+      if (form.elements.website.value) { form.reset(); msg.textContent = "Thanks, your question is in."; return; }
+      var btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      msg.textContent = "Sending…";
+      fetch(COMMENTS_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: slug, name: name, email: form.elements.email.value.trim(), body: body, website: "" }),
+      })
+        .then(function (r) { if (!r.ok) throw new Error("bad"); return r.json(); })
+        .then(function (d) {
+          if (!d || !d.ok) throw new Error("bad");
+          form.reset();
+          msg.textContent = d.held ? "Thanks, your question will show up after review." : "Thanks, your question is in.";
+          if (!d.held) setTimeout(load, 500);
+        })
+        .catch(function () { msg.textContent = "Sorry, that didn't go through. Please try again."; })
+        .then(function () { btn.disabled = false; });
+    });
+    load();
+  }
+
   syncNavHeight();
   wireNewsletter();
+  wireQA();
   fetch("/guides/guides.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
     .then(renderLessons)
