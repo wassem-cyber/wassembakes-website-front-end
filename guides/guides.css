@@ -261,3 +261,20 @@
 .g-pan .calc-in + .calc-in { margin-top: 0.7rem; }
 .g-pan select { font: inherit; font-weight: 600; max-width: 100%; padding: 0.5rem 0.6rem; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); }
 .post-body .g-shots figcaption a { border: 0; color: inherit; text-decoration: underline; text-underline-offset: 2px; }
+
+/* Internal temperature lesson */
+.g-tool select { font: inherit; font-weight: 600; max-width: 100%; padding: 0.5rem 0.6rem; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.done-row { margin-top: 0.8rem; }
+.calc-in > span { display: inline-flex; align-items: center; gap: 0.5rem; }
+.g-chip.done-unit { padding: 0.5rem 0.8rem; min-width: 3.2rem; }
+.done-verdict { margin: 1rem 0 0.8rem; padding: 1rem 1.1rem; border-radius: 8px; background: var(--paper); border-left: 5px solid rgba(26, 23, 20, 0.25); }
+.done-verdict b { display: block; font-family: "bettoni-variable", 'Fraunces', serif; font-weight: 400; font-size: 1.6rem; line-height: 1.15; margin-bottom: 0.25rem; }
+.done-verdict span { font-size: 0.95rem; }
+.done-verdict.is-wait { border-left-color: var(--orange); }
+.done-verdict.is-done { border-left-color: #2E7D4F; background: #E7F2EA; }
+.done-verdict.is-over { border-left-color: #B3261E; background: #FBEAE8; }
+.g-core input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #F1E6CF, var(--yellow) 45%, var(--orange) 80%, #8C2B12); }
+.g-core input[type="range"]::-moz-range-track { background: linear-gradient(90deg, #F1E6CF, var(--yellow) 45%, var(--orange) 80%, #8C2B12); }
+.temp-table td:nth-child(-n+4), .temp-table th { white-space: nowrap; }
+.temp-table td:first-child { white-space: normal; min-width: 9rem; }
+.temp-table td:last-child { min-width: 14rem; }
