@@ -12,6 +12,7 @@
 - [Oven Temperatures](https://wassembakes.com/guides/oven-temperature-conversion-chart/): Oven temperature conversion chart for Fahrenheit, Celsius, fan ovens and gas marks, what bakes at each temperature, pan swaps, and how to fix oven problems
 - [Internal Temperatures](https://wassembakes.com/guides/internal-temperature-chart-for-baking/): Internal temperature chart for baking, with the done temperature for bread, cake, muffins, cookies, brownies, pies and cheesecake, plus gluten-free numbers
 - [Storage and Shelf Life](https://wassembakes.com/guides/baking-storage-and-shelf-life-chart/): How long baked goods and baking ingredients last on the counter, in the fridge and in the freezer, with storage and freshness tests
+- [Cups to Grams](https://wassembakes.com/guides/cups-to-grams-baking-conversion-chart/): Baking conversion chart with the weight in grams of one cup of flour, sugar, butter, gluten-free flours and other baking ingredients, plus teaspoon weights for leaveners and salt
 - [Links](https://wassembakes.com/links/): Social media, contact, and external links
 
 ## Blog Posts

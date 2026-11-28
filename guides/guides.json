@@ -10,6 +10,6 @@
     {"n": 7, "slug": "oven-temperature-conversion-chart", "title": "Oven temperatures", "blurb": "Fahrenheit, Celsius, convection and pan size.", "live": true, "read": []},
     {"n": 8, "slug": "internal-temperature-chart-for-baking", "title": "Internal temperatures", "blurb": "The number that tells you a bake is done.", "live": true, "read": []},
     {"n": 9, "slug": "baking-storage-and-shelf-life-chart", "title": "Storage and shelf life", "blurb": "How to keep ingredients and bakes fresh.", "live": true, "read": []},
-    {"n": 10, "slug": "", "title": "Cups to grams", "blurb": "Weights for the ingredients you use most.", "live": false, "read": []}
+    {"n": 10, "slug": "cups-to-grams-baking-conversion-chart", "title": "Cups to grams", "blurb": "Weights for the ingredients you use most.", "live": true, "read": []}
   ]
 }

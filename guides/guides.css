@@ -292,3 +292,17 @@
 .keep-table td:first-child { min-width: 11rem; }
 .keep-table td:not(:first-child), .keep-table th { min-width: 6.5rem; }
 @media (max-width: 600px) { .keep-out { grid-template-columns: 1fr; } }
+
+/* Cups to grams lesson */
+.g-conv .calc-in select { min-width: 0; max-width: 100%; }
+.g-conv .calc-in:first-of-type select { flex: 1 1 12rem; width: 100%; }
+.g-conv .calc-in > span { flex-wrap: wrap; justify-content: flex-end; }
+.conv-out .conv-wide { grid-column: 1 / -1; }
+.cup-table td, .cup-table th { white-space: nowrap; }
+.cup-table td:first-child { white-space: normal; min-width: 10rem; }
+.scoop-bar { position: relative; height: 22px; margin: 1.2rem 0 0.4rem; background: var(--paper); border-radius: 999px; overflow: hidden; }
+.scoop-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 75%; background: var(--orange); border-radius: 999px; transition: width 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background 0.2s; }
+.scoop-bar .scoop-mark { position: absolute; left: 75%; top: 0; bottom: 0; width: 2px; background: var(--ink); }
+.g-scoop.is-good .scoop-bar i { background: #2E7D4F; }
+.g-scoop.is-over .scoop-bar i { background: #B3261E; }
+@media (prefers-reduced-motion: reduce) { .scoop-bar i { transition: none; } }
