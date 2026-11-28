@@ -250,3 +250,14 @@
 .g-qa { scroll-margin-top: 110px; }
 .g-qa .comment-owner-badge { margin-left: 0.5rem; }
 @media (max-width: 720px) { .g-buy { grid-template-columns: 1fr; } }
+
+/* Oven lesson */
+.oven-read { margin-top: 1.1rem; }
+.oven-read .dial-num span { margin-left: 0.2rem; font-size: 1.1rem; letter-spacing: 0; text-transform: none; }
+.g-oven input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--yellow), var(--orange) 55%, #8C2B12); }
+.g-oven input[type="range"]::-moz-range-track { background: linear-gradient(90deg, var(--yellow), var(--orange) 55%, #8C2B12); }
+.oven-table td, .oven-table th { white-space: nowrap; }
+.oven-table tr.is-key td { background: var(--yellow); font-weight: 600; }
+.g-pan .calc-in + .calc-in { margin-top: 0.7rem; }
+.g-pan select { font: inherit; font-weight: 600; max-width: 100%; padding: 0.5rem 0.6rem; border: 1.5px solid var(--ink); border-radius: 8px; background: var(--paper); color: var(--ink); }
+.post-body .g-shots figcaption a { border: 0; color: inherit; text-decoration: underline; text-underline-offset: 2px; }

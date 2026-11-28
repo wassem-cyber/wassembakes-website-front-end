@@ -7,7 +7,7 @@
     {"n": 4, "slug": "", "title": "Sugars and sweeteners", "blurb": "What sugar really does, and how to swap one for another.", "live": false, "read": [["Sugar in Gluten-Free Baking", "/blog/sugar-in-gluten-free-baking"]]},
     {"n": 5, "slug": "", "title": "Leaveners", "blurb": "Baking soda, baking powder, and how much of each.", "live": false, "read": [["Leaveners in Gluten-Free Baking", "/blog/leaveners-in-gluten-free-baking"], ["Baking Soda vs Baking Powder", "/blog/baking-soda-vs-baking-powder"]]},
     {"n": 6, "slug": "baking-ph-chart", "title": "The baking pH chart", "blurb": "The pH of every common baking ingredient, and the pH to aim for in each bake.", "live": true, "read": []},
-    {"n": 7, "slug": "", "title": "Oven temperatures", "blurb": "Fahrenheit, Celsius, convection and pan size.", "live": false, "read": []},
+    {"n": 7, "slug": "oven-temperature-conversion-chart", "title": "Oven temperatures", "blurb": "Fahrenheit, Celsius, convection and pan size.", "live": true, "read": []},
     {"n": 8, "slug": "", "title": "Internal temperatures", "blurb": "The number that tells you a bake is done.", "live": false, "read": []},
     {"n": 9, "slug": "", "title": "Storage and shelf life", "blurb": "How to keep ingredients and bakes fresh.", "live": false, "read": [["Make Your Bakes Last Longer", "/blog/make-bakes-last-longer"], ["Pantry Storage Guide", "/blog/baking-pantry-storage-guide"]]},
     {"n": 10, "slug": "", "title": "Cups to grams", "blurb": "Weights for the ingredients you use most.", "live": false, "read": []}
