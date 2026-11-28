@@ -77,15 +77,6 @@
     draw();
   }
 
-  // --- Flip cards --------------------------------------------------------
-  $$(".flip").forEach(function (card) {
-    card.addEventListener("click", function () {
-      var on = !card.classList.contains("is-flipped");
-      card.classList.toggle("is-flipped", on);
-      card.setAttribute("aria-pressed", on ? "true" : "false");
-    });
-  });
-
   // --- Chart bars grow in when they scroll into view ---------------------
   var chart = $(".ph-chart");
   if (chart && "IntersectionObserver" in window) {

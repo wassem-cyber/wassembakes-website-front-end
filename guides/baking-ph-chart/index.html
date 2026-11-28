@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css">
+<link rel="stylesheet" href="/guides/guides.css?v=5">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -138,35 +138,6 @@
         <div><dt>Texture</dt><dd data-dial-texture>Soft, even crumb</dd></div>
         <div><dt>Lives here</dt><dd data-dial-home>Muffins, vanilla cake, biscuits</dd></div>
       </dl>
-    </div>
-
-    <h2>Guess the pH</h2>
-    <p>These all came out of my bakery. Guess where each one sits, then tap to check.</p>
-    <div class="g-flip">
-      <button type="button" class="flip" aria-pressed="false">
-        <span class="flip-front"><picture><source type="image/webp" srcset="/guides/images/ph-cranberry-pie.webp"><img src="/guides/images/ph-cranberry-pie.jpg" alt="Cranberry apple crumb pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><span class="flip-name">Cranberry apple crumb pie</span><span class="flip-hint">Tap for the pH</span></span>
-        <span class="flip-back"><span class="flip-name">Cranberry apple crumb pie</span><span class="flip-ph">pH 3.0 to 3.5</span><span class="flip-why">Cranberries are as sour as lemon juice. That acid is why the color stays so bright.</span></span>
-      </button>
-      <button type="button" class="flip" aria-pressed="false">
-        <span class="flip-front"><picture><source type="image/webp" srcset="/guides/images/ph-blueberry-pie.webp"><img src="/guides/images/ph-blueberry-pie.jpg" alt="Blueberry pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><span class="flip-name">Blueberry pie</span><span class="flip-hint">Tap for the pH</span></span>
-        <span class="flip-back"><span class="flip-name">Blueberry pie</span><span class="flip-ph">pH 3.2 to 3.8</span><span class="flip-why">Fruit filling lives low. Acid keeps the purple vivid and helps it set.</span></span>
-      </button>
-      <button type="button" class="flip" aria-pressed="false">
-        <span class="flip-front"><picture><source type="image/webp" srcset="/guides/images/ph-apple-pie.webp"><img src="/guides/images/ph-apple-pie.jpg" alt="Apple pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><span class="flip-name">Apple pie</span><span class="flip-hint">Tap for the pH</span></span>
-        <span class="flip-back"><span class="flip-name">Apple pie</span><span class="flip-ph">pH 3.3 to 3.9</span><span class="flip-why">Apples bring their own acid, so the filling stays bright without much help.</span></span>
-      </button>
-      <button type="button" class="flip" aria-pressed="false">
-        <span class="flip-front"><picture><source type="image/webp" srcset="/guides/images/ph-pumpkin-pie.webp"><img src="/guides/images/ph-pumpkin-pie.jpg" alt="Pumpkin pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><span class="flip-name">Pumpkin pie</span><span class="flip-hint">Tap for the pH</span></span>
-        <span class="flip-back"><span class="flip-name">Pumpkin pie</span><span class="flip-ph">pH 5.0 to 6.0</span><span class="flip-why">Pumpkin is low in acid. Mellow flavor, deep color, and no tang.</span></span>
-      </button>
-      <button type="button" class="flip" aria-pressed="false">
-        <span class="flip-front"><picture><source type="image/webp" srcset="/guides/images/ph-muffin.webp"><img src="/guides/images/ph-muffin.jpg" alt="Blueberry muffin from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><span class="flip-name">Blueberry muffin</span><span class="flip-hint">Tap for the pH</span></span>
-        <span class="flip-back"><span class="flip-name">Blueberry muffin</span><span class="flip-ph">pH 6.8 to 7.5</span><span class="flip-why">Right around neutral. Clean flavor, golden top, and blue berries that stay blue.</span></span>
-      </button>
-      <button type="button" class="flip" aria-pressed="false">
-        <span class="flip-front"><picture><source type="image/webp" srcset="/guides/images/ph-chocolate-cake.webp"><img src="/guides/images/ph-chocolate-cake.jpg" alt="Chocolate cake from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><span class="flip-name">Chocolate cake</span><span class="flip-hint">Tap for the pH</span></span>
-        <span class="flip-back"><span class="flip-name">Chocolate cake</span><span class="flip-ph">pH 7.5 to 8.0</span><span class="flip-why">A little alkaline on purpose. That is where the dark crumb comes from.</span></span>
-      </button>
     </div>
 
     <h2 id="chart" style="scroll-margin-top:96px">The chart: pH of common baking ingredients</h2>
@@ -385,6 +356,16 @@
       </tbody>
     </table></div>
     <p>Notice the pattern. Fruit and fermented bakes live low. Cakes and muffins sit near neutral. Chocolate goes high.</p>
+    <p>Here is that same pattern in bakes from my bakery, from most acidic to most alkaline.</p>
+    <div class="g-shots">
+      <figure><picture><source type="image/webp" srcset="/guides/images/ph-cranberry-pie.webp"><img src="/guides/images/ph-cranberry-pie.jpg" alt="Cranberry apple crumb pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><figcaption><strong>Cranberry apple crumb pie</strong><span>pH 3.0 to 3.5</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="/guides/images/ph-blueberry-pie.webp"><img src="/guides/images/ph-blueberry-pie.jpg" alt="Blueberry pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><figcaption><strong>Blueberry pie</strong><span>pH 3.2 to 3.8</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="/guides/images/ph-apple-pie.webp"><img src="/guides/images/ph-apple-pie.jpg" alt="Apple pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><figcaption><strong>Apple pie</strong><span>pH 3.3 to 3.9</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="/guides/images/ph-pumpkin-pie.webp"><img src="/guides/images/ph-pumpkin-pie.jpg" alt="Pumpkin pie from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><figcaption><strong>Pumpkin pie</strong><span>pH 5.0 to 6.0</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="/guides/images/ph-muffin.webp"><img src="/guides/images/ph-muffin.jpg" alt="Blueberry muffin from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><figcaption><strong>Blueberry muffin</strong><span>pH 6.8 to 7.5</span></figcaption></figure>
+      <figure><picture><source type="image/webp" srcset="/guides/images/ph-chocolate-cake.webp"><img src="/guides/images/ph-chocolate-cake.jpg" alt="Chocolate cake from the bakery" width="640" height="640" loading="lazy" decoding="async"></picture><figcaption><strong>Chocolate cake</strong><span>pH 7.5 to 8.0</span></figcaption></figure>
+    </div>
+
 
     <h2 id="fix">What went wrong? Tap your problem</h2>
     <p>pH explains a lot, but it's never the only suspect. A flat muffin could be pH, or it could be old baking powder or a cool oven. So for each problem, here's the pH answer and what else to check.</p>
@@ -613,7 +594,7 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js" defer></script>
-<script src="/guides/guides.js" defer></script>
+<script src="/guides/ph.js?v=5" defer></script>
+<script src="/guides/guides.js?v=5" defer></script>
 </body>
 </html>
