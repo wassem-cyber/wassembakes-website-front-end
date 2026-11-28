@@ -110,7 +110,8 @@
 /* Links styled as buttons/cards inside the article keep their own colors */
 .post-body a.g-btn { color: var(--paper); border-bottom: none; text-decoration: none; }
 .post-body a.g-btn:hover { color: var(--ink); }
-.post-body a.g-btn.ghost { color: var(--ink); }
+.post-body a.g-btn.ghost { color: var(--ink); border: 1.5px solid var(--ink); }
+.post-body a.g-btn.ghost:hover { border-color: var(--ink); }
 .post-body a.g-btn.ghost:hover { color: var(--paper); }
 .post-body .lesson-nav a { color: var(--ink); border-bottom: none; text-decoration: none; }
 .post-body a.g-backhub { color: var(--ink); text-decoration: none; }
