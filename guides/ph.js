@@ -118,9 +118,28 @@
   }
 
   // --- Quiz --------------------------------------------------------------
+  // Announces the result as a "wb-quiz-done" event so school.js can save it.
   var quiz = $("[data-quiz]");
   if (quiz) {
     var qs = $$(".quiz-q", quiz), right = 0, done = 0;
+    var score = $("[data-quiz-score]", quiz);
+    var need = Math.ceil(qs.length * 0.7);
+    var again = document.createElement("button");
+    again.type = "button";
+    again.className = "g-chip quiz-again";
+    again.textContent = "Try again";
+    again.hidden = true;
+    if (score) score.parentNode.insertBefore(again, score.nextSibling);
+    again.addEventListener("click", function () {
+      right = 0; done = 0;
+      qs.forEach(function (q) {
+        q.classList.remove("is-done");
+        $$(".g-chip", q).forEach(function (b) { b.disabled = false; b.classList.remove("is-right", "is-wrong"); });
+      });
+      score.hidden = true;
+      again.hidden = true;
+      qs[0].scrollIntoView({ block: "center" });
+    });
     qs.forEach(function (q) {
       var btns = $$(".g-chip", q), ans = parseInt(q.getAttribute("data-answer"), 10);
       btns.forEach(function (b, i) {
@@ -132,10 +151,13 @@
           btns.forEach(function (x) { x.disabled = true; });
           done++;
           if (done === qs.length) {
-            var s = $("[data-quiz-score]", quiz);
-            s.hidden = false;
-            s.textContent = right + " out of " + qs.length + ". " +
-              (right === qs.length ? "You've got it. Go bake something." : "Scroll back up to the chart and try again.");
+            score.hidden = false;
+            score.textContent = right + " out of " + qs.length + ". " +
+              (right === qs.length ? "You've got it. Go bake something."
+                : right >= need ? "That's a pass. Lesson done."
+                : "You need " + need + " to finish the lesson. Scroll back up to the chart and try again.");
+            again.hidden = right === qs.length;
+            try { document.dispatchEvent(new CustomEvent("wb-quiz-done", { detail: { right: right, total: qs.length } })); } catch (e) {}
           }
         });
       });

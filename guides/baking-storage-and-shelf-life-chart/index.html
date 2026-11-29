@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=12">
+<link rel="stylesheet" href="/guides/guides.css?v=13">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -123,6 +123,7 @@
     </div>
 
     <h2 id="chart" style="scroll-margin-top:96px">How long baked goods last</h2>
+    <div class="school-print" data-school-print><a class="g-btn" href="#school">Print the chart (PDF)</a></div>
     <p>These are for best quality, wrapped airtight, in a kitchen that isn't hot. In summer, lean toward the low end or freeze it.</p>
     <div class="g-scroll"><table class="keep-table">
       <thead><tr><th>Bake</th><th>Counter</th><th>Fridge</th><th>Freezer</th></tr></thead>
@@ -413,10 +414,18 @@
 
     <div class="g-tool g-quiz" data-quiz>
       <div class="g-tool-label">Check yourself</div>
-      <h3>Three quick ones before you go</h3>
+      <h3>Ten quick ones before you go</h3>
+      <p class="quiz-intro">Get 7 right and the lesson is done.</p>
       <div class="quiz-q" data-answer="1"><p>Where does a plain cake go stale fastest?</p><div class="g-chips"><button type="button" class="g-chip">On the counter</button><button type="button" class="g-chip">In the fridge</button><button type="button" class="g-chip">In the freezer</button></div><div class="quiz-why">The fridge. Starch re-crystallizes fastest at fridge temperature.</div></div>
       <div class="quiz-q" data-answer="0"><p>You're freezing scooped cookie dough. How do you bake it?</p><div class="g-chips"><button type="button" class="g-chip">Straight from the freezer</button><button type="button" class="g-chip">Thawed on the counter</button><button type="button" class="g-chip">Thawed in the fridge overnight</button></div><div class="quiz-why">Straight from the freezer, into a fully hot oven. Thawing lets the structure fall apart.</div></div>
       <div class="quiz-q" data-answer="2"><p>How do you test baking powder?</p><div class="g-chips"><button type="button" class="g-chip">Smell it</button><button type="button" class="g-chip">Drop it in vinegar</button><button type="button" class="g-chip">Drop it in hot water</button></div><div class="quiz-why">Hot water. It should bubble right away. Vinegar is the test for baking soda.</div></div>
+      <div class="quiz-q" data-answer="0"><p>How long can a cake with cream cheese frosting sit out?</p><div class="g-chips"><button type="button" class="g-chip">Two hours</button><button type="button" class="g-chip">Overnight</button><button type="button" class="g-chip">Two days</button></div><div class="quiz-why">Two hours, total. Then it goes in the fridge.</div></div>
+      <div class="quiz-q" data-answer="2"><p>Your banana bread is still warm. When do you wrap it?</p><div class="g-chips"><button type="button" class="g-chip">Right away, to keep it moist</button><button type="button" class="g-chip">While it's a little warm</button><button type="button" class="g-chip">Once it's completely cool</button></div><div class="quiz-why">Wrap it warm and you trap steam. The top goes tacky and it molds faster.</div></div>
+      <div class="quiz-q" data-answer="1"><p>What is staling, really?</p><div class="g-chips"><button type="button" class="g-chip">The bake drying out</button><button type="button" class="g-chip">Starch re-crystallizing and pushing its water out</button><button type="button" class="g-chip">Fat going rancid</button></div><div class="quiz-why">It's the starch. That's why a loaf sealed in a bag still goes stale.</div></div>
+      <div class="quiz-q" data-answer="2"><p>Where do almond flour and ground flax belong?</p><div class="g-chips"><button type="button" class="g-chip">In the pantry</button><button type="button" class="g-chip">Above the stove</button><button type="button" class="g-chip">In the fridge or freezer</button></div><div class="quiz-why">Cold. Their natural oils turn bitter on the shelf.</div></div>
+      <div class="quiz-q" data-answer="0"><p>How do you keep crusty bread for a day or two?</p><div class="g-chips"><button type="button" class="g-chip">Cut side down on a board, or in a paper bag</button><button type="button" class="g-chip">Sealed in plastic</button><button type="button" class="g-chip">In the fridge</button></div><div class="quiz-why">Plastic turns the crust soft, and the fridge stales it fastest.</div></div>
+      <div class="quiz-q" data-answer="1"><p>How do you thaw a frozen cake?</p><div class="g-chips"><button type="button" class="g-chip">Unwrapped on the counter</button><button type="button" class="g-chip">Still wrapped, at room temperature</button><button type="button" class="g-chip">In a hot oven</button></div><div class="quiz-why">Still wrapped, so the condensation lands on the wrap and not on the crumb.</div></div>
+      <div class="quiz-q" data-answer="0"><p>How long does baking powder stay strong once it's open?</p><div class="g-chips"><button type="button" class="g-chip">About six months</button><button type="button" class="g-chip">About two years</button><button type="button" class="g-chip">Forever</button></div><div class="quiz-why">About six months. Test it in hot water before you blame the recipe.</div></div>
       <div class="quiz-score" data-quiz-score hidden></div>
     </div>
 
@@ -475,8 +484,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=12" defer></script>
-<script src="/guides/storage.js?v=12" defer></script>
-<script src="/guides/guides.js?v=12" defer></script>
+<script src="/guides/ph.js?v=13" defer></script>
+<script src="/guides/storage.js?v=13" defer></script>
+<script src="/guides/guides.js?v=13" defer></script>
+<script src="/guides/school.js?v=13" defer></script>
 </body>
 </html>

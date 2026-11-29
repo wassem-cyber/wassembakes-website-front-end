@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=12">
+<link rel="stylesheet" href="/guides/guides.css?v=13">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -131,6 +131,7 @@
     </div>
 
     <h2 id="chart" style="scroll-margin-top:96px">The oven temperature conversion chart</h2>
+    <div class="school-print" data-school-print><a class="g-btn" href="#school">Print the chart (PDF)</a></div>
     <p>Celsius numbers are rounded to what's actually on an oven dial, the same way recipes round them. The fan columns are the regular temperature minus 25°F.</p>
     <div class="g-scroll"><table class="oven-table">
       <thead><tr><th>Fahrenheit</th><th>Celsius</th><th>Fan °F</th><th>Fan °C</th><th>Gas mark</th><th>You'll see it called</th></tr></thead>
@@ -375,10 +376,18 @@
 
     <div class="g-tool g-quiz" data-quiz>
       <div class="g-tool-label">Check yourself</div>
-      <h3>Three quick ones before you go</h3>
+      <h3>Ten quick ones before you go</h3>
+      <p class="quiz-intro">Get 7 right and the lesson is done.</p>
       <div class="quiz-q" data-answer="1"><p>Your recipe says 375°F and your oven has a fan. What do you set it to?</p><div class="g-chips"><button type="button" class="g-chip">375°F</button><button type="button" class="g-chip">350°F</button><button type="button" class="g-chip">400°F</button></div><div class="quiz-why">350°F. Take 25 off for the fan and start checking early.</div></div>
       <div class="quiz-q" data-answer="2"><p>The cake is dark on the outside and raw in the middle. What happened?</p><div class="g-chips"><button type="button" class="g-chip">Oven too cool</button><button type="button" class="g-chip">Not enough sugar</button><button type="button" class="g-chip">Oven too hot</button></div><div class="quiz-why">Too hot. The outside finished before the heat reached the center.</div></div>
       <div class="quiz-q" data-answer="0"><p>The oven just beeped. Is it ready?</p><div class="g-chips"><button type="button" class="g-chip">Not yet. Give it the full 20 minutes</button><button type="button" class="g-chip">Yes, go</button><button type="button" class="g-chip">Only if the fan is on</button></div><div class="quiz-why">Not yet. The air is hot but the walls aren't, and they're what hold the temperature.</div></div>
+      <div class="quiz-q" data-answer="1"><p>What is 350°F in Celsius?</p><div class="g-chips"><button type="button" class="g-chip">150°C</button><button type="button" class="g-chip">175°C</button><button type="button" class="g-chip">200°C</button></div><div class="quiz-why">175°C. Some recipes round it to 180°C, and both are fine.</div></div>
+      <div class="quiz-q" data-answer="2"><p>You're baking in a glass dish. What do you change?</p><div class="g-chips"><button type="button" class="g-chip">Nothing</button><button type="button" class="g-chip">Go 25°F higher</button><button type="button" class="g-chip">Go 25°F lower</button></div><div class="quiz-why">25°F lower. Glass heats slowly and then holds the heat. Do the same for dark metal pans.</div></div>
+      <div class="quiz-q" data-answer="0"><p>Which rack do you use for almost everything?</p><div class="g-chips"><button type="button" class="g-chip">The middle</button><button type="button" class="g-chip">The top</button><button type="button" class="g-chip">The lowest</button></div><div class="quiz-why">The middle. It's the most even heat in the oven.</div></div>
+      <div class="quiz-q" data-answer="1"><p>Your oven thermometer reads 325°F when you set 350°F. What now?</p><div class="g-chips"><button type="button" class="g-chip">Bake everything longer</button><button type="button" class="g-chip">Set it 25 higher from now on</button><button type="button" class="g-chip">Set it 25 lower</button></div><div class="quiz-why">Your oven runs 25 cold, so set it 25 higher.</div></div>
+      <div class="quiz-q" data-answer="2"><p>Which of these bakes better with the fan off?</p><div class="g-chips"><button type="button" class="g-chip">Cookies</button><button type="button" class="g-chip">Granola</button><button type="button" class="g-chip">Cakes</button></div><div class="quiz-why">Cakes. The fan sets the top before they finish rising.</div></div>
+      <div class="quiz-q" data-answer="1"><p>Where does a pie go so the bottom cooks through?</p><div class="g-chips"><button type="button" class="g-chip">Top rack</button><button type="button" class="g-chip">Lowest rack, on a preheated sheet pan</button><button type="button" class="g-chip">Middle rack, on a cold tray</button></div><div class="quiz-why">The lowest rack, on a sheet pan that preheated with the oven.</div></div>
+      <div class="quiz-q" data-answer="2"><p>When is it safe to open the oven door?</p><div class="g-chips"><button type="button" class="g-chip">Any time</button><button type="button" class="g-chip">In the first few minutes</button><button type="button" class="g-chip">In the last third of the bake</button></div><div class="quiz-why">The last third. Open it early and the oven can drop 25 degrees, and a cake that's still rising can sink.</div></div>
       <div class="quiz-score" data-quiz-score hidden></div>
     </div>
 
@@ -437,8 +446,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=12" defer></script>
-<script src="/guides/oven.js?v=12" defer></script>
-<script src="/guides/guides.js?v=12" defer></script>
+<script src="/guides/ph.js?v=13" defer></script>
+<script src="/guides/oven.js?v=13" defer></script>
+<script src="/guides/guides.js?v=13" defer></script>
+<script src="/guides/school.js?v=13" defer></script>
 </body>
 </html>

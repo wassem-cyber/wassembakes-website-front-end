@@ -134,6 +134,11 @@
   wireQA();
   fetch("/guides/guides.json", { cache: "no-cache" })
     .then(function (r) { return r.json(); })
-    .then(renderLessons)
+    .then(function (data) {
+      renderLessons(data);
+      // school.js picks the lesson list up from here.
+      window.WB_LESSONS = data;
+      try { document.dispatchEvent(new CustomEvent("wb-lessons", { detail: data })); } catch (e) {}
+    })
     .catch(function () {});
 })();

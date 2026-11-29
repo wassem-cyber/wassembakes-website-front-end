@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=12">
+<link rel="stylesheet" href="/guides/guides.css?v=13">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -125,6 +125,7 @@
     </div>
 
     <h2 id="chart" style="scroll-margin-top:96px">The internal temperature chart for baking</h2>
+    <div class="school-print" data-school-print><a class="g-btn" href="#school">Print the chart (PDF)</a></div>
     <p>Take the temperature in the center of the bake. The regular column is for wheat flour bakes. The gluten-free column is what I use at the bakery.</p>
     <div class="g-scroll"><table class="temp-table">
       <thead><tr><th>Bake</th><th>Done at</th><th>In Celsius</th><th>Gluten-free</th><th>What you'll see</th></tr></thead>
@@ -341,10 +342,18 @@
 
     <div class="g-tool g-quiz" data-quiz>
       <div class="g-tool-label">Check yourself</div>
-      <h3>Three quick ones before you go</h3>
+      <h3>Ten quick ones before you go</h3>
+      <p class="quiz-intro">Get 7 right and the lesson is done.</p>
       <div class="quiz-q" data-answer="2"><p>Your gluten-free muffins read 195°F in the center. What do you do?</p><div class="g-chips"><button type="button" class="g-chip">Pull them</button><button type="button" class="g-chip">Turn the oven up</button><button type="button" class="g-chip">Keep baking</button></div><div class="quiz-why">Keep baking. Gluten-free muffins are done at 205 to 210°F.</div></div>
       <div class="quiz-q" data-answer="0"><p>Which one is done at the lowest temperature?</p><div class="g-chips"><button type="button" class="g-chip">Cheesecake</button><button type="button" class="g-chip">Sourdough</button><button type="button" class="g-chip">Banana bread</button></div><div class="quiz-why">Cheesecake, at 145 to 150°F. Eggs set low and crack if you push them.</div></div>
       <div class="quiz-q" data-answer="1"><p>Where does the tip of the thermometer go?</p><div class="g-chips"><button type="button" class="g-chip">Touching the bottom of the pan</button><button type="button" class="g-chip">The center of the thickest part</button><button type="button" class="g-chip">Near the edge</button></div><div class="quiz-why">The center of the thickest part. It's the last place to finish.</div></div>
+      <div class="quiz-q" data-answer="2"><p>Most cakes, muffins and breads are done at what temperature in the center?</p><div class="g-chips"><button type="button" class="g-chip">150 to 160°F</button><button type="button" class="g-chip">175 to 185°F</button><button type="button" class="g-chip">200 to 210°F</button></div><div class="quiz-why">200 to 210°F. Gluten-free bakes sit at the top of that or a little higher.</div></div>
+      <div class="quiz-q" data-answer="0"><p>Why does the center of a bake never go much past 210°F?</p><div class="g-chips"><button type="button" class="g-chip">Water boils at 212°F</button><button type="button" class="g-chip">The oven isn't hot enough</button><button type="button" class="g-chip">Sugar stops it</button></div><div class="quiz-why">A bake is full of water. Until the water is gone, the center can't get hotter than boiling.</div></div>
+      <div class="quiz-q" data-answer="1"><p>How do you check that your thermometer is right?</p><div class="g-chips"><button type="button" class="g-chip">Hold it in the oven</button><button type="button" class="g-chip">Ice water should read 32°F</button><button type="button" class="g-chip">Compare it with the oven dial</button></div><div class="quiz-why">Ice water should read 32°F. Boiling water should read 212°F at sea level.</div></div>
+      <div class="quiz-q" data-answer="2"><p>The toothpick came out clean on a gluten-free loaf. Is it done?</p><div class="g-chips"><button type="button" class="g-chip">Yes</button><button type="button" class="g-chip">Only if it's brown</button><button type="button" class="g-chip">Not for sure. Check the temperature</button></div><div class="quiz-why">A toothpick can come out clean while the crumb is still gummy. Trust the thermometer.</div></div>
+      <div class="quiz-q" data-answer="0"><p>In a tray of muffins, which one do you check?</p><div class="g-chips"><button type="button" class="g-chip">The one in the middle of the tray</button><button type="button" class="g-chip">A corner one</button><button type="button" class="g-chip">The smallest one</button></div><div class="quiz-why">The middle one. It's the last to finish.</div></div>
+      <div class="quiz-q" data-answer="1"><p>How warm should the water be to wake up yeast?</p><div class="g-chips"><button type="button" class="g-chip">65 to 68°F</button><button type="button" class="g-chip">100 to 110°F</button><button type="button" class="g-chip">140°F or hotter</button></div><div class="quiz-why">100 to 110°F, like bath water. Yeast starts dying at 130 to 140°F.</div></div>
+      <div class="quiz-q" data-answer="2"><p>You cut a loaf while it was warm and it seems gummy. Why?</p><div class="g-chips"><button type="button" class="g-chip">The oven was too hot</button><button type="button" class="g-chip">Too much salt</button><button type="button" class="g-chip">It hadn't finished setting</button></div><div class="quiz-why">Cooling is the last step of baking. The crumb keeps setting on the way down.</div></div>
       <div class="quiz-score" data-quiz-score hidden></div>
     </div>
 
@@ -403,8 +412,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=12" defer></script>
-<script src="/guides/temps.js?v=12" defer></script>
-<script src="/guides/guides.js?v=12" defer></script>
+<script src="/guides/ph.js?v=13" defer></script>
+<script src="/guides/temps.js?v=13" defer></script>
+<script src="/guides/guides.js?v=13" defer></script>
+<script src="/guides/school.js?v=13" defer></script>
 </body>
 </html>

@@ -1,0 +1,274 @@
+(function () {
+  // Baking School free account. The lessons stay open to everyone; an account
+  // (just an email) saves which lessons are finished, unlocks the printable
+  // charts and earns the badge. Progress is always kept on this device and is
+  // synced to the account once someone joins.
+  var API = "https://us-central1-wassembakes-app.cloudfunctions.net/school";
+  var KEY = "wb-school";
+  var PASS = 0.7;
+
+  function $(s, el) { return (el || document).querySelector(s); }
+  function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  // --- State -------------------------------------------------------------
+  function load() {
+    var s = null;
+    try { s = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+    if (!s || typeof s !== "object") s = {};
+    if (!s.done || typeof s.done !== "object") s.done = {};
+    return s;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+  var state = load();
+  var member = function () { return !!(state.email && state.token); };
+  var passed = function (slug) {
+    var d = state.done[slug];
+    return !!d && d.total > 0 && d.score / d.total >= PASS;
+  };
+  var progress = function () { return { done: state.done, last: state.last || "" }; };
+  function merge(p) {
+    if (!p || !p.done) return;
+    Object.keys(p.done).forEach(function (slug) {
+      var a = state.done[slug], b = p.done[slug];
+      if (!a || b.score / b.total > a.score / a.total) state.done[slug] = b;
+    });
+    if (!state.last && p.last) state.last = p.last;
+  }
+  function call(body) {
+    return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
+      .then(function (r) {
+        if (r.status === 403 || r.status === 404) { delete state.token; save(); }
+        return r.json();
+      });
+  }
+  function sync() {
+    if (!member()) return Promise.resolve();
+    return call({ action: "sync", email: state.email, token: state.token, progress: progress() })
+      .then(function (d) { if (d && d.ok) { merge(d.progress); save(); } })
+      .catch(function () {});
+  }
+  function track(name) { try { if (window.gtag) window.gtag("event", name); } catch (e) {} }
+
+  // --- Page --------------------------------------------------------------
+  var here = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").split("/").pop() || "";
+  var isHub = here === "guides";
+  var lessons = [];
+  var live = function () { return lessons.filter(function (l) { return l.live; }); };
+  var doneCount = function () { return live().filter(function (l) { return passed(l.slug); }).length; };
+  var current = function () { return live().filter(function (l) { return l.slug === here; })[0]; };
+
+  function nextUp() {
+    var l = live(), open = l.filter(function (x) { return !passed(x.slug); });
+    if (!open.length) return null;
+    var last = open.filter(function (x) { return x.slug === state.last; })[0];
+    if (isHub) return last || open[0];
+    var i = l.findIndex(function (x) { return x.slug === here; });
+    return l.slice(i + 1).filter(function (x) { return !passed(x.slug); })[0] || open.filter(function (x) { return x.slug !== here; })[0] || null;
+  }
+
+  var BADGE =
+    '<svg class="school-badge" viewBox="0 0 240 240" role="img" aria-label="Baking School graduate badge" xmlns="http://www.w3.org/2000/svg">' +
+    '<defs><path id="sb-top" d="M 38 120 A 82 82 0 0 1 202 120"/><path id="sb-bot" d="M 28 120 A 92 92 0 0 0 212 120"/></defs>' +
+    '<circle cx="120" cy="120" r="116" fill="#1A1714"/><circle cx="120" cy="120" r="106" fill="#F5EFE4"/>' +
+    '<circle cx="120" cy="120" r="66" fill="none" stroke="#FF8F1C" stroke-width="3"/>' +
+    '<text font-family="Georgia, serif" font-size="19" font-weight="700" letter-spacing="5" fill="#1A1714" text-anchor="middle"><textPath href="#sb-top" startOffset="50%">BAKING SCHOOL</textPath></text>' +
+    '<text font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#1A1714" text-anchor="middle"><textPath href="#sb-bot" startOffset="50%">WASSEMBAKES.COM</textPath></text>' +
+    '<text x="120" y="112" font-family="Georgia, serif" font-size="30" font-style="italic" fill="#1A1714" text-anchor="middle">Graduate</text>' +
+    '<path d="M92 128h56" stroke="#FF8F1C" stroke-width="3" stroke-linecap="round"/>' +
+    '<text x="120" y="152" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1A1714" text-anchor="middle">%YEAR%</text>' +
+    "</svg>";
+
+  function bar() {
+    var n = live().length, d = doneCount();
+    return '<div class="school-bar" role="img" aria-label="' + d + " of " + n + ' lessons done"><span style="width:' + (n ? Math.round(d / n * 100) : 0) + '%"></span></div>' +
+      '<p class="school-count">' + d + " of " + n + " lessons done</p>";
+  }
+  function joinBox() {
+    return '<div class="g-tool-label">Baking School account</div>' +
+      "<h3>Save your place. It's free.</h3>" +
+      "<p>Join with your email. I'll save the lessons you finish so you can pick up where you left off, unlock the printable charts, and give you a badge when you finish the course. You'll get my newsletter too.</p>" +
+      '<form class="school-form" data-school-form novalidate><input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address"><button type="submit">Join free</button></form>' +
+      '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
+      '<p class="school-small">The lessons stay open either way.</p>';
+  }
+  function memberBox() {
+    var n = live().length, d = doneCount(), all = n > 0 && d === n, next = nextUp(), cur = current();
+    var html = '<div class="g-tool-label">Your Baking School</div>';
+    if (isHub) html += "<h3>" + (all ? "You finished Baking School." : d ? "Welcome back." : "You're in.") + "</h3>";
+    else html += "<h3>" + (passed(here) ? "Lesson done." : "Pass the quiz to finish this lesson.") + "</h3>";
+    html += bar();
+    if (!isHub && !passed(here)) html += "<p>Get " + Math.ceil(PASS * 10) + " of 10 right on the quiz above and this lesson is checked off.</p>";
+    html += '<div class="school-actions">';
+    if (!isHub && cur && cur.pdf) html += '<a class="g-btn" href="/guides/print/' + cur.slug + '.pdf" target="_blank" rel="noopener">Print this chart (PDF)</a>';
+    if (next) html += '<a class="g-btn' + (!isHub && cur && cur.pdf ? " ghost" : "") + '" href="/guides/' + next.slug + '/">' + (isHub ? (d ? "Pick up where you left off: " : "Start with: ") : "Next up: ") + esc(next.title) + " &rarr;</a>";
+    if (!isHub) html += '<a class="g-btn ghost" href="/guides/">All lessons</a>';
+    html += "</div>";
+    if (isHub || all) {
+      html += '<div class="school-grad' + (all ? " is-earned" : "") + '">' + BADGE.replace("%YEAR%", String(new Date().getFullYear())) +
+        "<div>" + (all
+          ? "<strong>Your badge</strong><p>You passed every lesson. Save it, share it, and tag me when you do.</p><button type=\"button\" class=\"g-btn\" data-school-badge>Save my badge</button>"
+          : "<strong>Your badge</strong><p>Pass every lesson and this badge is yours to save and share.</p>") +
+        "</div></div>";
+    }
+    html += '<p class="school-small">Signed in as ' + esc(state.email) + '. <button type="button" class="school-link" data-school-out>Sign out</button></p>';
+    return html;
+  }
+
+  var box = null;
+  function render(note) {
+    if (!box) return;
+    box.innerHTML = member() ? memberBox() : joinBox();
+    if (note) { var m = document.createElement("p"); m.className = "school-msg"; m.textContent = note; box.insertBefore(m, box.children[1] || null); }
+    marks();
+    prints();
+  }
+
+  // Tick finished lessons on the hub and in the sidebar list.
+  function marks() {
+    $$(".lessons .lesson.is-live").forEach(function (li) {
+      var a = $("h2 a", li), tag = $("a.tag", li);
+      if (!a) return;
+      var slug = a.getAttribute("href").replace(/\/$/, "").split("/").pop();
+      var ok = passed(slug);
+      li.classList.toggle("is-done", ok);
+      if (tag) tag.innerHTML = ok ? "Done &#10003;" : "Start lesson &rarr;";
+    });
+    $$("[data-lesson-list] li").forEach(function (li) {
+      var a = $("a", li);
+      var slug = a ? a.getAttribute("href").replace(/\/$/, "").split("/").pop() : (li.classList.contains("is-current") ? here : "");
+      li.classList.toggle("is-done", !!slug && passed(slug));
+    });
+  }
+
+  // Print buttons placed by a lesson: <div data-school-print></div>.
+  function prints() {
+    var cur = current();
+    $$("[data-school-print]").forEach(function (el) {
+      if (!cur || !cur.pdf) { el.innerHTML = ""; return; }
+      el.innerHTML = member()
+        ? '<a class="g-btn" href="/guides/print/' + cur.slug + '.pdf" target="_blank" rel="noopener">Print the chart (PDF)</a>'
+        : '<a class="g-btn" href="#school">Print the chart (PDF)</a><span class="school-print-note">Free with a Baking School account.</span>';
+    });
+  }
+
+  function saveBadge() {
+    var svg = $(".school-badge", box);
+    if (!svg) return;
+    var xml = new XMLSerializer().serializeToString(svg);
+    var img = new Image();
+    img.onload = function () {
+      var c = document.createElement("canvas");
+      c.width = c.height = 1080;
+      c.getContext("2d").drawImage(img, 0, 0, 1080, 1080);
+      var a = document.createElement("a");
+      a.download = "baking-school-graduate.png";
+      a.href = c.toDataURL("image/png");
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+    };
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(xml);
+  }
+
+  function wire() {
+    box.addEventListener("submit", function (e) {
+      var form = e.target.closest("[data-school-form]");
+      if (!form) return;
+      e.preventDefault();
+      var msg = $("[data-school-msg]", box), btn = $("button", form);
+      var email = form.elements.email.value.trim().toLowerCase();
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { msg.textContent = "That email doesn't look right. Check it and try again."; return; }
+      btn.disabled = true;
+      msg.textContent = "Signing you up…";
+      call({ action: "join", email: email, progress: progress() })
+        .then(function (d) {
+          if (d && d.ok && d.token) {
+            state.email = email; state.token = d.token; merge(d.progress); save();
+            track("school_join");
+            render("You're in. I emailed you a link, so you can open Baking School on any device.");
+          } else if (d && d.ok && d.existing) {
+            form.reset();
+            msg.textContent = "You already have an account. Check your email, I just sent your link.";
+          } else throw new Error("bad");
+        })
+        .catch(function () { msg.textContent = "Sorry, that didn't go through. Please try again."; })
+        .then(function () { btn.disabled = false; });
+    });
+    box.addEventListener("click", function (e) {
+      if (e.target.closest("[data-school-out]")) {
+        delete state.email; delete state.token; save(); render();
+      } else if (e.target.closest("[data-school-badge]")) {
+        saveBadge(); track("school_badge");
+      }
+    });
+  }
+
+  function mount() {
+    box = $("[data-school]");
+    if (!box) {
+      box = document.createElement("div");
+      var anchor = isHub ? $(".lessons") : $("[data-quiz]");
+      if (!anchor) return;
+      if (isHub) anchor.parentNode.insertBefore(box, anchor);
+      else anchor.parentNode.insertBefore(box, anchor.nextSibling);
+    }
+    box.className = "g-tool g-school";
+    box.id = "school";
+    wire();
+    render();
+  }
+
+  // The quiz in ph.js announces its result.
+  document.addEventListener("wb-quiz-done", function (e) {
+    if (!here || isHub) return;
+    var d = e.detail || {}, old = state.done[here];
+    if (!d.total) return;
+    if (!old || d.right / d.total >= old.score / old.total) state.done[here] = { score: d.right, total: d.total, at: Date.now() };
+    save();
+    render();
+    sync().then(function () { render(); });
+    if (passed(here)) track("school_lesson_done");
+  });
+
+  // Sign-in link from the email: /guides/?m=<email>&k=<token>
+  function signInFromLink() {
+    var q = new URLSearchParams(location.search), m = (q.get("m") || "").trim().toLowerCase(), k = q.get("k") || "";
+    if (!m || !/^[a-f0-9]{40}$/.test(k)) return Promise.resolve(false);
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+    return call({ action: "get", email: m, token: k })
+      .then(function (d) {
+        if (!d || !d.ok) return false;
+        state.email = m; state.token = k; merge(d.progress);
+        if (d.progress && d.progress.last) state.last = d.progress.last;
+        save();
+        return true;
+      })
+      .catch(function () { return false; });
+  }
+
+  function start(data) {
+    if (lessons.length) return;
+    lessons = (data && data.lessons) || [];
+    if (!isHub && current()) { state.last = here; save(); }
+    signInFromLink().then(function (fresh) {
+      mount();
+      if (fresh) render("You're signed in. Your progress is saved.");
+      sync().then(function () { if (box) render(fresh ? "You're signed in. Your progress is saved." : ""); });
+    });
+  }
+
+  if (window.WB_LESSONS) start(window.WB_LESSONS);
+  else {
+    document.addEventListener("wb-lessons", function (e) { start(e.detail); });
+    // In case guides.js isn't on the page or loaded first without the event.
+    setTimeout(function () {
+      if (lessons.length) return;
+      fetch("/guides/guides.json", { cache: "no-cache" }).then(function (r) { return r.json(); }).then(start).catch(function () {});
+    }, 1500);
+  }
+})();

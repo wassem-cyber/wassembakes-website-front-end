@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=12">
+<link rel="stylesheet" href="/guides/guides.css?v=13">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -188,7 +188,7 @@
     <p>These are typical ranges. Brands, ripeness and how long something has fermented all move the number a little, so treat them as a guide and not a lab result.</p>
 
     <div class="g-actions">
-      <a class="g-btn" href="/guides/baking-ph-chart.pdf" target="_blank" rel="noopener">Print the chart (PDF)</a>
+      <span class="school-print" data-school-print><a class="g-btn" href="#school">Print the chart (PDF)</a></span>
       <a class="g-btn ghost" href="/guides/">See all lessons</a>
     </div>
 
@@ -533,10 +533,18 @@
 
     <div class="g-tool g-quiz" data-quiz>
       <div class="g-tool-label">Check yourself</div>
-      <h3>Three quick ones before you go</h3>
+      <h3>Ten quick ones before you go</h3>
+      <p class="quiz-intro">Get 7 right and the lesson is done.</p>
       <div class="quiz-q" data-answer="1"><p>Which one is the alkaline ingredient in your pantry?</p><div class="g-chips"><button type="button" class="g-chip">Baking powder</button><button type="button" class="g-chip">Baking soda</button><button type="button" class="g-chip">Cane sugar</button></div><div class="quiz-why">Baking soda. Baking powder carries its own acid, so it lands close to neutral.</div></div>
       <div class="quiz-q" data-answer="0"><p>Your blueberries turned green. What happened?</p><div class="g-chips"><button type="button" class="g-chip">Too much baking soda</button><button type="button" class="g-chip">Too much lemon</button><button type="button" class="g-chip">Oven too hot</button></div><div class="quiz-why">Too much baking soda. The pigment turns green when the batter is alkaline.</div></div>
       <div class="quiz-q" data-answer="2"><p>You want a darker chocolate cake. Which way do you push the pH?</p><div class="g-chips"><button type="button" class="g-chip">Lower</button><button type="button" class="g-chip">Leave it at neutral</button><button type="button" class="g-chip">A little higher</button></div><div class="quiz-why">A little higher. Cocoa gets darker and rounder as the pH goes up.</div></div>
+      <div class="quiz-q" data-answer="2"><p>Is a batter at pH 5 much more acidic than one at pH 6?</p><div class="g-chips"><button type="button" class="g-chip">A tiny bit</button><button type="button" class="g-chip">Twice as acidic</button><button type="button" class="g-chip">Ten times as acidic</button></div><div class="quiz-why">Ten times. Each whole number on the scale is ten times stronger than the one next to it.</div></div>
+      <div class="quiz-q" data-answer="0"><p>Which cocoa is acidic?</p><div class="g-chips"><button type="button" class="g-chip">Natural cocoa</button><button type="button" class="g-chip">Dutch-process cocoa</button><button type="button" class="g-chip">Black cocoa</button></div><div class="quiz-why">Natural cocoa. Dutch-process and black cocoa have been alkalized.</div></div>
+      <div class="quiz-q" data-answer="1"><p>Your recipe uses Dutch-process cocoa. What should do the lifting?</p><div class="g-chips"><button type="button" class="g-chip">Baking soda</button><button type="button" class="g-chip">Baking powder</button><button type="button" class="g-chip">Vinegar</button></div><div class="quiz-why">Baking powder. Dutch-process has no acid for baking soda to react with.</div></div>
+      <div class="quiz-q" data-answer="0"><p>Your vanilla cake is pale and won't brown. If it's pH, which way is it off?</p><div class="g-chips"><button type="button" class="g-chip">Too low</button><button type="button" class="g-chip">Too high</button><button type="button" class="g-chip">Right at neutral</button></div><div class="quiz-why">Too low. Acid slows browning down.</div></div>
+      <div class="quiz-q" data-answer="2"><p>Your muffins taste soapy. What's the likely cause?</p><div class="g-chips"><button type="button" class="g-chip">Too much vinegar</button><button type="button" class="g-chip">Not enough sugar</button><button type="button" class="g-chip">Baking soda that never met an acid</button></div><div class="quiz-why">Leftover baking soda. Cut it back, or give it a little acid to react with.</div></div>
+      <div class="quiz-q" data-answer="1"><p>What pH does oil have?</p><div class="g-chips"><button type="button" class="g-chip">About 7</button><button type="button" class="g-chip">None</button><button type="button" class="g-chip">About 5</button></div><div class="quiz-why">None. pH only exists where there's water, and pure fat has no water.</div></div>
+      <div class="quiz-q" data-answer="0"><p>Which of these sits lowest on the pH scale?</p><div class="g-chips"><button type="button" class="g-chip">Fruit pie filling</button><button type="button" class="g-chip">Chocolate cake</button><button type="button" class="g-chip">Biscuits</button></div><div class="quiz-why">Fruit pie filling, around 3.0 to 3.8. Chocolate cake is the high one.</div></div>
       <div class="quiz-score" data-quiz-score hidden></div>
     </div>
 
@@ -595,7 +603,8 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=12" defer></script>
-<script src="/guides/guides.js?v=12" defer></script>
+<script src="/guides/ph.js?v=13" defer></script>
+<script src="/guides/guides.js?v=13" defer></script>
+<script src="/guides/school.js?v=13" defer></script>
 </body>
 </html>
