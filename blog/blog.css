@@ -1916,3 +1916,6 @@ footer.site-footer {
   pointer-events: none;
   transform: translate(-50%, 20px);
 }
+
+/* Keep the nav on one row on the narrowest phones */
+@media (max-width:350px){nav .nav-links{column-gap:.5rem!important;letter-spacing:.06em!important;font-size:.6rem!important;}}
