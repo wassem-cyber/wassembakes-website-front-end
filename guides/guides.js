@@ -141,4 +141,14 @@
       try { document.dispatchEvent(new CustomEvent("wb-lessons", { detail: data })); } catch (e) {}
     })
     .catch(function () {});
+  // Phones show the plain chart tables as stacked cards (guides.css). Each cell needs its column name.
+  function labelTables() {
+    Array.prototype.forEach.call(document.querySelectorAll(".g-scroll table:not([class])"), function (t) {
+      var heads = Array.prototype.map.call(t.querySelectorAll("thead th"), function (th) { return th.textContent.trim(); });
+      Array.prototype.forEach.call(t.querySelectorAll("tbody tr"), function (tr) {
+        Array.prototype.forEach.call(tr.children, function (td, n) { if (n && heads[n]) td.setAttribute("data-label", heads[n]); });
+      });
+    });
+  }
+  labelTables();
 })();
