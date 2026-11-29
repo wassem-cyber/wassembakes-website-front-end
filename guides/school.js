@@ -108,6 +108,11 @@
     if (next) html += '<a class="g-btn' + (!isHub && cur && cur.pdf ? " ghost" : "") + '" href="/guides/' + next.slug + '/">' + (isHub ? (d ? "Pick up where you left off: " : "Start with: ") : "Next up: ") + esc(next.title) + " &rarr;</a>";
     if (!isHub) html += '<a class="g-btn ghost" href="/guides/">All lessons</a>';
     html += "</div>";
+    if (isHub) {
+      var pdfs = live().filter(function (l) { return l.pdf; });
+      if (pdfs.length) html += '<div class="school-pdfs"><strong>Your printable charts</strong><p>One PDF per lesson. Tap to open, then print or save.</p><ul>' +
+        pdfs.map(function (l) { return '<li><a href="/guides/print/' + l.slug + '.pdf" target="_blank" rel="noopener">' + esc(l.title) + "</a></li>"; }).join("") + "</ul></div>";
+    }
     if (isHub || all) {
       html += '<div class="school-grad' + (all ? " is-earned" : "") + '">' + BADGE.replace("%YEAR%", String(new Date().getFullYear())) +
         "<div>" + (all
