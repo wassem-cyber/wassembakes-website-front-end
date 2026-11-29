@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=22">
+<link rel="stylesheet" href="/guides/guides.css?v=23">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -152,6 +152,22 @@
       </tbody>
     </table></div>
     <p>A teaspoon of xanthan is about 3 g. So for cakes, cookies and muffins that's roughly ¼ to ½ teaspoon per cup of flour. <span class="for-gf">My <a href="/blog/gluten-free-flour-blend">cake and muffin blend</a> has it mixed in already, at the top of the range, so recipes that use that blend don't add any.</span></p>
+    <div class="g-tool g-dial g-crumb" data-crumb>
+      <div class="g-tool-label">Try it</div>
+      <h3>Slide the xanthan and watch the slice</h3>
+      <div class="dial-stage">
+        <svg class="dial-bake" viewBox="0 0 200 150" aria-hidden="true"><ellipse cx="100" cy="138" rx="84" ry="6" fill="rgba(26,23,20,0.10)"/></svg>
+        <div class="dial-read">
+          <div class="dial-num"><span>Xanthan</span> <b data-crumb-num>0.7%</b></div>
+          <div class="dial-word" data-crumb-word>Right for soft bakes</div>
+        </div>
+      </div>
+      <input type="range" min="0" max="3" step="0.1" value="0.7" aria-label="Xanthan as a share of the flour">
+      <div class="dial-ends"><span>Falls apart</span><span>Holds a slice</span><span>Gummy</span></div>
+      <dl class="dial-facts"><div><dt>Crumb</dt><dd data-crumb-fact>Soft and tender. It holds a slice</dd></div><div><dt>Good for</dt><dd data-crumb-fact>Cakes, cookies, muffins, brownies</dd></div><div><dt>In 300 g of flour</dt><dd data-crumb-calc>2.1 g</dd></div></dl>
+      <script type="application/json">{"bands": [{"max": 0.2, "word": "Not enough", "facts": ["Crumbly. It falls apart when you cut it", "Nothing yet"], "bad": true}, {"max": 0.4, "word": "A little low", "facts": ["Tender but fragile", "Recipes where eggs or psyllium share the work"]}, {"max": 1, "word": "Right for soft bakes", "facts": ["Soft and tender. It holds a slice", "Cakes, cookies, muffins, brownies"]}, {"max": 2, "word": "Bread range", "facts": ["Tighter, with more structure", "Breads that need more structure"]}, {"max": 3, "word": "Too much", "facts": ["Gummy and dense", "Nothing. Pull it back"], "bad": true}]}</script>
+    </div>
+
 <h2>Psyllium, bake by bake</h2>
     <p>Use psyllium powder, not the whole husk. It gels faster and spreads more evenly. The water column is the least water the psyllium needs to gel, for each gram of psyllium.</p>
     <div class="g-scroll"><table>
@@ -401,9 +417,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=22" defer></script>
-<script src="/guides/binders.js?v=22" defer></script>
-<script src="/guides/guides.js?v=22" defer></script>
-<script src="/guides/school.js?v=22" defer></script>
+<script src="/guides/ph.js?v=23" defer></script>
+<script src="/guides/binders.js?v=23" defer></script>
+<script src="/guides/guides.js?v=23" defer></script>
+<script src="/guides/school.js?v=23" defer></script>
 </body>
 </html>

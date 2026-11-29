@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=22">
+<link rel="stylesheet" href="/guides/guides.css?v=23">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -225,6 +225,20 @@
         <tr><td><strong>Brownies</strong></td><td class="ph">150% and up</td><td>More sugar than flour. That is the fudgy texture and the shiny top.</td></tr>
       </tbody>
     </table></div>
+    <div class="g-tool g-dial g-range" data-range>
+      <div class="g-tool-label">Try it</div>
+      <h3>Slide the sugar and see which bakes live there</h3>
+      <div class="range-read">
+        <div class="dial-num"><b data-range-num>60%</b></div>
+        <p>sugar, as a share of the flour. In 300 g of flour that's <b data-range-calc>180 g</b>.</p>
+      </div>
+      <input type="range" min="0" max="160" step="1" value="60" aria-label="Sugar as a share of the flour">
+      <div class="dial-ends"><span>Barely sweet</span><span>As much as the flour</span><span>More than the flour</span></div>
+      <div class="range-hits" data-range-hits aria-live="polite"></div>
+      <div class="range-rows" data-range-rows></div>
+      <script type="application/json">{"min": 0, "max": 160, "per": 300, "none": "Nothing I bake sits here.", "rows": [{"e": "🍞", "n": "Lean bread", "lo": 0, "hi": 5}, {"e": "🥖", "n": "Soft rolls, sweet dough", "lo": 10, "hi": 20}, {"e": "🥐", "n": "Scones, biscuits", "lo": 15, "hi": 25}, {"e": "🧁", "n": "Muffins, quick breads", "lo": 40, "hi": 70}, {"e": "🍪", "n": "Cookies", "lo": 50, "hi": 100}, {"e": "🎂", "n": "Cakes", "lo": 80, "hi": 120}, {"e": "🍫", "n": "Brownies", "lo": 150, "hi": 160, "open": true}]}</script>
+    </div>
+
     <h2>How to cut sugar without ruining it</h2>
     <ol>
       <li><strong>Go 10% at a time.</strong> If the recipe has 200 g, test it at 180 g. Bake it next to the original. That's how we <a href="/blog/how-to-change-a-recipe">change any recipe</a> at the bakery.</li>
@@ -452,9 +466,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=22" defer></script>
-<script src="/guides/sugars.js?v=22" defer></script>
-<script src="/guides/guides.js?v=22" defer></script>
-<script src="/guides/school.js?v=22" defer></script>
+<script src="/guides/ph.js?v=23" defer></script>
+<script src="/guides/sugars.js?v=23" defer></script>
+<script src="/guides/guides.js?v=23" defer></script>
+<script src="/guides/school.js?v=23" defer></script>
 </body>
 </html>
