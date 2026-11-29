@@ -6,10 +6,10 @@
     {"n": 3, "slug": "", "title": "Fats and oils", "blurb": "How fat builds structure, and which oil to reach for.", "live": false, "read": [["Fat in Gluten-Free Baking", "/blog/fat-in-gluten-free-baking"], ["Choosing the Right Oils", "/blog/choosing-the-right-oils-for-healthier-baking"]]},
     {"n": 4, "slug": "", "title": "Sugars and sweeteners", "blurb": "What sugar really does, and how to swap one for another.", "live": false, "read": [["Sugar in Gluten-Free Baking", "/blog/sugar-in-gluten-free-baking"]]},
     {"n": 5, "slug": "", "title": "Leaveners", "blurb": "Baking soda, baking powder, and how much of each.", "live": false, "read": [["Leaveners in Gluten-Free Baking", "/blog/leaveners-in-gluten-free-baking"], ["Baking Soda vs Baking Powder", "/blog/baking-soda-vs-baking-powder"]]},
-    {"n": 6, "slug": "baking-ph-chart", "title": "The baking pH chart", "blurb": "The pH of every common baking ingredient, and the pH to aim for in each bake.", "live": true, "read": []},
-    {"n": 7, "slug": "oven-temperature-conversion-chart", "title": "Oven temperatures", "blurb": "Fahrenheit, Celsius, convection and pan size.", "live": true, "read": []},
-    {"n": 8, "slug": "internal-temperature-chart-for-baking", "title": "Internal temperatures", "blurb": "The number that tells you a bake is done.", "live": true, "read": []},
-    {"n": 9, "slug": "baking-storage-and-shelf-life-chart", "title": "Storage and shelf life", "blurb": "How to keep ingredients and bakes fresh.", "live": true, "read": []},
-    {"n": 10, "slug": "cups-to-grams-baking-conversion-chart", "title": "Cups to grams", "blurb": "Weights for the ingredients you use most.", "live": true, "read": []}
+    {"n": 6, "slug": "baking-ph-chart", "title": "The baking pH chart", "blurb": "The pH of every common baking ingredient, and the pH to aim for in each bake.", "live": true, "pdf": true, "read": []},
+    {"n": 7, "slug": "oven-temperature-conversion-chart", "title": "Oven temperatures", "blurb": "Fahrenheit, Celsius, convection and pan size.", "live": true, "pdf": true, "read": []},
+    {"n": 8, "slug": "internal-temperature-chart-for-baking", "title": "Internal temperatures", "blurb": "The number that tells you a bake is done.", "live": true, "pdf": true, "read": []},
+    {"n": 9, "slug": "baking-storage-and-shelf-life-chart", "title": "Storage and shelf life", "blurb": "How to keep ingredients and bakes fresh.", "live": true, "pdf": true, "read": []},
+    {"n": 10, "slug": "cups-to-grams-baking-conversion-chart", "title": "Cups to grams", "blurb": "Weights for the ingredients you use most.", "live": true, "pdf": true, "read": []}
   ]
 }

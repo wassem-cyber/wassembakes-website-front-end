@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=12">
+<link rel="stylesheet" href="/guides/guides.css?v=13">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -78,9 +78,11 @@
   <div class="hub-how">
     <div><strong>Go in order</strong>Each lesson builds on the one before it, from flour to the finished bake.</div>
     <div><strong>Or jump in</strong>Need one number? Every lesson stands on its own.</div>
-    <div><strong>Print it</strong>Every chart comes with a printable page for your kitchen.</div>
+    <div><strong>Save your place</strong>Join free below. I'll save the lessons you finish and unlock the printable charts.</div>
   </div>
 
+
+  <div class="g-tool g-school" id="school" data-school></div>
   <ol class="lessons">
     <li class="lesson">
       <span class="num">1</span>
@@ -134,15 +136,6 @@
     </li>
   </ol>
 
-  <div class="hub-news">
-    <h2>Get every new lesson</h2>
-    <p>Join the Kitchen Crew and I'll send each lesson as it comes out.</p>
-    <form data-newsletter-form>
-      <input type="email" placeholder="your@email.com" required aria-label="Email address">
-      <button type="submit">Subscribe</button>
-      <div class="sb-newsletter-msg"></div>
-    </form>
-  </div>
 </main>
 
 <footer class="site-footer">
@@ -152,6 +145,7 @@
   </div>
 </footer>
 
-<script src="/guides/guides.js?v=12" defer></script>
+<script src="/guides/guides.js?v=13" defer></script>
+<script src="/guides/school.js?v=13" defer></script>
 </body>
 </html>

@@ -306,3 +306,45 @@
 .g-scoop.is-good .scoop-bar i { background: #2E7D4F; }
 .g-scoop.is-over .scoop-bar i { background: #B3261E; }
 @media (prefers-reduced-motion: reduce) { .scoop-bar i { transition: none; } }
+
+/* ---- Baking School account (school.js) ---------------------------------- */
+.g-school { margin: 2.5rem 0; }
+.hub .g-school { margin: 0 0 2.5rem; }
+.g-school:empty { display: none; }
+.g-school h3 { font-family: "bettoni-variable", 'Fraunces', serif; font-variation-settings: "opsz" 40, "wght" 110; font-weight: 400; font-size: 1.6rem; line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 0.6rem; }
+.g-school p { margin: 0 0 0.9rem; font-size: 1rem; line-height: 1.5; }
+.school-form { display: flex; flex-wrap: wrap; gap: 0.6rem; margin: 1rem 0 0.6rem; }
+.school-form input { flex: 1 1 220px; min-width: 0; padding: 0.85rem 1rem; border: 1.5px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; }
+.school-form button { padding: 0.85rem 1.5rem; border: none; border-radius: 999px; background: var(--ink); color: var(--paper); font: inherit; font-weight: 600; cursor: pointer; }
+.school-form button:hover { background: var(--orange); color: var(--ink); }
+.school-form button:disabled { opacity: 0.6; cursor: default; }
+.g-school .school-msg { font-weight: 600; margin: 0 0 0.6rem; }
+.g-school .school-msg:empty { display: none; }
+.g-school .school-small { font-size: 0.85rem; opacity: 0.75; margin: 0.9rem 0 0; }
+.school-link { font: inherit; background: none; border: 0; padding: 0; color: inherit; cursor: pointer; border-bottom: 1px solid currentColor; }
+.school-bar { height: 12px; border-radius: 999px; background: var(--paper); overflow: hidden; margin: 0.4rem 0 0.5rem; }
+.school-bar span { display: block; height: 100%; border-radius: 999px; background: var(--orange); transition: width 0.4s; }
+.g-school .school-count { font-weight: 600; font-size: 0.92rem; }
+.school-actions { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 0.4rem; }
+.g-school a.g-btn, .school-print a.g-btn { color: var(--paper); border-bottom: none; text-decoration: none; }
+.g-school a.g-btn:hover, .school-print a.g-btn:hover { color: var(--ink); }
+.g-school a.g-btn.ghost { color: var(--ink); border: 1.5px solid var(--ink); }
+.g-school a.g-btn.ghost:hover { color: var(--paper); }
+.g-school button.g-btn { border: 0; font: inherit; font-weight: 600; font-size: 0.92rem; cursor: pointer; }
+.school-grad { display: grid; grid-template-columns: 7.5rem 1fr; gap: 1.2rem; align-items: center; margin-top: 1.4rem; padding: 1.1rem; background: var(--paper); border-radius: 8px; }
+.school-grad strong { display: block; font-size: 1.05rem; margin-bottom: 0.25rem; }
+.g-school .school-grad p { font-size: 0.94rem; margin: 0 0 0.7rem; }
+.g-school .school-grad p:last-child { margin: 0; }
+.school-badge { width: 100%; height: auto; display: block; filter: grayscale(1); opacity: 0.35; }
+.school-grad.is-earned .school-badge { filter: none; opacity: 1; }
+.school-print { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 0.9rem; }
+div.school-print { margin: 0 0 1.4rem; }
+.school-print:empty { display: none; }
+.school-print-note { font-size: 0.88rem; opacity: 0.75; }
+.lesson.is-done .num { color: #2E7D4F; opacity: 1; }
+.lesson.is-done .tag, .lesson.is-live.is-done:hover .tag { background: #2E7D4F; border-color: #2E7D4F; color: #fff; }
+.sb-lessons li.is-done .gl-num { color: #2E7D4F; opacity: 1; }
+.sb-lessons li.is-done > a::after, .sb-lessons li.is-done > span::after { content: " \2713"; color: #2E7D4F; font-weight: 600; }
+.post-body .quiz-intro { margin: -0.3rem 0 0.9rem; font-size: 0.94rem; opacity: 0.8; }
+.quiz-again { margin-top: 0.8rem; }
+@media (max-width: 520px) { .school-grad { grid-template-columns: 5.5rem 1fr; } }
