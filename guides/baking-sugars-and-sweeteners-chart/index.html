@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=23">
+<link rel="stylesheet" href="/guides/guides.css?v=24">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -227,16 +227,16 @@
     </table></div>
     <div class="g-tool g-dial g-range" data-range>
       <div class="g-tool-label">Try it</div>
-      <h3>Slide the sugar and see which bakes live there</h3>
+      <h3>Slide the sugar and watch the cookie spread</h3>
       <div class="range-read">
         <div class="dial-num"><b data-range-num>60%</b></div>
+        <div class="dial-word" data-range-word>Soft and moist</div>
         <p>sugar, as a share of the flour. In 300 g of flour that's <b data-range-calc>180 g</b>.</p>
       </div>
       <input type="range" min="0" max="160" step="1" value="60" aria-label="Sugar as a share of the flour">
       <div class="dial-ends"><span>Barely sweet</span><span>As much as the flour</span><span>More than the flour</span></div>
-      <div class="range-hits" data-range-hits aria-live="polite"></div>
-      <div class="range-rows" data-range-rows></div>
-      <script type="application/json">{"min": 0, "max": 160, "per": 300, "none": "Nothing I bake sits here.", "rows": [{"e": "🍞", "n": "Lean bread", "lo": 0, "hi": 5}, {"e": "🥖", "n": "Soft rolls, sweet dough", "lo": 10, "hi": 20}, {"e": "🥐", "n": "Scones, biscuits", "lo": 15, "hi": 25}, {"e": "🧁", "n": "Muffins, quick breads", "lo": 40, "hi": 70}, {"e": "🍪", "n": "Cookies", "lo": 50, "hi": 100}, {"e": "🎂", "n": "Cakes", "lo": 80, "hi": 120}, {"e": "🍫", "n": "Brownies", "lo": 150, "hi": 160, "open": true}]}</script>
+      <div class="range-hits is-cookie" data-range-hits aria-live="polite"></div>
+      <script type="application/json">{"min": 0, "max": 160, "per": 300, "none": "No bake of mine sits at this amount.", "rows": [{"e": "🍞", "n": "Lean bread", "lo": 0, "hi": 5}, {"e": "🥖", "n": "Soft rolls, sweet dough", "lo": 10, "hi": 20}, {"e": "🥐", "n": "Scones, biscuits", "lo": 15, "hi": 25}, {"e": "🧁", "n": "Muffins, quick breads", "lo": 40, "hi": 70}, {"e": "🍪", "n": "Cookies", "lo": 50, "hi": 100}, {"e": "🎂", "n": "Cakes", "lo": 80, "hi": 120}, {"e": "🍫", "n": "Brownies", "lo": 150, "hi": 160, "open": true}], "cookie": true, "words": [{"max": 8, "word": "Pale. It barely spreads"}, {"max": 30, "word": "Barely sweet"}, {"max": 70, "word": "Soft and moist"}, {"max": 110, "word": "Golden, full spread"}, {"max": 140, "word": "Thin, crisp edges"}, {"max": 999, "word": "Dark, lacy and fudgy"}]}</script>
     </div>
 
     <h2>How to cut sugar without ruining it</h2>
@@ -248,28 +248,6 @@
       <li><strong>Using a substitute?</strong> You're changing the recipe, not swapping an ingredient. Start with a blend made for baking, and be realistic about shelf life.</li>
     </ol>
     <p>More in <a href="/blog/sugar-in-gluten-free-baking">what sugar does</a>. For keeping blood sugar steadier when you do eat something sweet, see <a href="/blog/how-to-keep-your-blood-sugar-in-check">how I keep my blood sugar in check</a>.</p>
-    <div class="g-tool g-dial g-slide" data-slide>
-      <div class="g-tool-label">Try it</div>
-      <h3>Slide the sugar down and watch what you lose</h3>
-      <div class="dial-stage">
-        <svg class="dial-bake" viewBox="0 0 200 170" aria-hidden="true">
-          <ellipse cx="100" cy="158" rx="62" ry="7" fill="rgba(26,23,20,0.10)"/>
-          <path data-dial-top d="M30 92 C30 40 170 40 170 92 Q170 104 156 104 L44 104 Q30 104 30 92Z" fill="#E0A85A"/>
-          <g fill="rgba(26,23,20,0.28)"><circle cx="72" cy="78" r="4"/><circle cx="104" cy="66" r="4.5"/><circle cx="132" cy="82" r="4"/><circle cx="90" cy="90" r="3.5"/></g>
-          <path d="M48 104 L152 104 L140 154 L60 154Z" fill="#FAFAF7" stroke="#1A1714" stroke-width="2"/>
-          <path d="M64 104 L71 154 M82 104 L86 154 M100 104 L100 154 M118 104 L114 154 M136 104 L129 154" stroke="#1A1714" stroke-width="1.2" opacity="0.35"/>
-        </svg>
-        <div class="dial-read">
-          <div class="dial-num"><span>Sugar cut</span> <b data-slide-num>0%</b></div>
-          <div class="dial-word" data-slide-word>The recipe as written</div>
-        </div>
-      </div>
-      <input type="range" min="0" max="50" step="5" value="0" aria-label="How much sugar you cut">
-      <div class="dial-ends"><span>As written</span><span>A day sooner</span><span>A new recipe</span></div>
-      <dl class="dial-facts"><div><dt>On day two</dt><dd data-slide-fact>Still soft</dd></div><div><dt>Color and spread</dt><dd data-slide-fact>Golden, full spread</dd></div><div><dt>What to do</dt><dd data-slide-fact>Nothing to fix</dd></div><div><dt>If the recipe has 200 g</dt><dd data-slide-calc>200 g</dd></div></dl>
-      <script type="application/json">{"suffix": "%", "calc": {"add": 200, "mult": -2}, "bands": [{"max": 0, "word": "The recipe as written", "rise": 1, "fill": "#E0A85A", "facts": ["Still soft", "Golden, full spread", "Nothing to fix"]}, {"max": 10, "word": "A safe first step", "rise": 1, "fill": "#E0A85A", "facts": ["About the same", "About the same", "Bake it next to the original and compare"]}, {"max": 20, "word": "You'll start to notice", "rise": 0.9, "fill": "#E6BD7C", "facts": ["A little drier", "A little paler", "Bake it a touch less"]}, {"max": 30, "word": "Stale a day sooner", "rise": 0.8, "fill": "#EBD3A4", "facts": ["Stale", "Paler, with less spread", "Put the moisture back with a little more fat or psyllium"]}, {"max": 50, "word": "A different recipe", "rise": 0.6, "fill": "#F1E2C4", "facts": ["Dry and sandy", "Pale. It barely spreads", "Go back and step down 10% at a time"], "bad": true}]}</script>
-    </div>
-
     <h2>How to swap liquid sweeteners</h2>
     <p>Honey, maple and agave bring water with them, and they're heavier than sugar by the cup. So you use a bit more by weight and take some other liquid out. These are starting points. Test, then adjust 10% at a time.</p>
     <div class="g-scroll"><table>
@@ -466,9 +444,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=23" defer></script>
-<script src="/guides/sugars.js?v=23" defer></script>
-<script src="/guides/guides.js?v=23" defer></script>
-<script src="/guides/school.js?v=23" defer></script>
+<script src="/guides/ph.js?v=24" defer></script>
+<script src="/guides/sugars.js?v=24" defer></script>
+<script src="/guides/guides.js?v=24" defer></script>
+<script src="/guides/school.js?v=24" defer></script>
 </body>
 </html>

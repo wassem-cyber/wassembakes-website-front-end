@@ -461,18 +461,20 @@ div.school-print { margin: 0 0 1.4rem; }
 .range-read p b { opacity: 1; font-weight: 700; }
 .g-range input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #F1E6CF, var(--yellow) 50%, var(--orange)); }
 .g-range input[type="range"]::-moz-range-track { background: linear-gradient(90deg, #F1E6CF, var(--yellow) 50%, var(--orange)); }
-.range-hits { display: flex; flex-wrap: wrap; gap: 0.4rem; min-height: 2.4rem; margin: 0.9rem 0 1.1rem; align-items: center; }
-.range-chip { background: var(--ink); color: var(--paper); border-radius: 999px; padding: 0.35rem 0.8rem; font-size: 0.9rem; font-weight: 600; line-height: 1.3; }
-.range-none { font-size: 0.95rem; opacity: 0.7; }
-.range-rows { display: grid; gap: 0.55rem; }
-.range-row { opacity: 0.55; transition: opacity 0.15s; }
-.range-row.is-on { opacity: 1; }
-.range-name { display: flex; align-items: baseline; gap: 0.4rem; font-size: 0.92rem; font-weight: 600; line-height: 1.3; }
-.range-name em { margin-left: auto; padding-left: 0.6rem; font-style: normal; font-weight: 500; font-size: 0.8rem; opacity: 0.7; white-space: nowrap; font-variant-numeric: tabular-nums; }
-.range-track { position: relative; height: 12px; margin: 0.25rem 16px 0; background: rgba(26, 23, 20, 0.07); border-radius: 999px; }
-.range-track i { position: absolute; top: 0; bottom: 0; border-radius: 999px; background: rgba(26, 23, 20, 0.45); transition: background 0.15s; }
-.range-row.is-on .range-track i { background: var(--orange); }
-.range-track::after { content: ""; position: absolute; top: -3px; bottom: -3px; left: var(--pos, 0%); width: 2px; margin-left: -1px; background: var(--ink); border-radius: 2px; }
+.range-hits { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 0.6rem 0.5rem; min-height: 13.5rem; margin: 1.1rem 0 0; padding: 1rem 0.5rem 0.9rem; background: var(--paper); border-radius: 10px; }
+.range-fig { margin: 0; flex: 0 1 auto; width: 9.5rem; max-width: 100%; text-align: center; animation: range-pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
+.range-fig svg { display: block; width: 100%; height: auto; }
+.range-fig figcaption { margin-top: 0.3rem; line-height: 1.25; }
+.range-fig b { display: block; font-size: 1rem; font-weight: 700; }
+.range-fig span { display: block; font-size: 0.82rem; opacity: 0.75; }
+.range-fig em { display: block; margin-top: 0.15rem; font-style: normal; font-size: 0.8rem; font-weight: 600; color: #B4560A; font-variant-numeric: tabular-nums; }
+.range-hits[data-count="2"] .range-fig { width: 7.6rem; }
+.range-hits[data-count="3"] .range-fig, .range-hits[data-count="4"] .range-fig { width: 30%; min-width: 5.2rem; }
+.range-hits[data-count="3"] .range-fig b, .range-hits[data-count="4"] .range-fig b { font-size: 0.86rem; }
+.range-hits[data-count="4"] .range-fig { width: 22%; min-width: 4.4rem; }
+.range-none { align-self: center; margin: 0; font-size: 0.98rem; opacity: 0.7; }
+@keyframes range-pop { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .range-fig { animation: none; } }
 
 /* Binder slice */
 .g-crumb input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, #F1E6CF, var(--yellow) 40%, var(--orange) 70%, #8C2B12); }
@@ -480,3 +482,36 @@ div.school-print { margin: 0 0 1.4rem; }
 .g-crumb .dial-num span { display: block; margin-bottom: 0.25rem; }
 .g-crumb .dial-bake rect { transition: fill 0.2s; }
 @media (max-width: 420px) { .g-crumb .dial-facts { grid-template-columns: 1fr; } }
+
+/* Internal temperatures: cutaway loaf */
+.core-cut { display: block; width: 100%; max-width: 340px; height: auto; margin: 0.2rem auto 0.6rem; }
+.core-tags { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; margin: 0 0 1rem; }
+.core-tags div { background: var(--paper); border-radius: 6px; padding: 0.6rem 0.75rem; display: grid; grid-template-columns: auto 1fr; column-gap: 0.45rem; align-items: center; }
+.core-tags i { width: 0.9rem; height: 0.9rem; border-radius: 50%; border: 1.5px solid var(--ink); }
+.core-tags span { font-size: 0.65rem; text-transform: uppercase; letter-spacing: 0.16em; opacity: 0.6; }
+.core-tags b { grid-column: 1 / -1; margin-top: 0.15rem; font-size: 0.95rem; line-height: 1.25; }
+.g-core.is-trap .dial-word, .g-core.is-trap .core-tags div:last-child b { color: #B3261E; }
+
+/* Fats: bakes on a shelf */
+.range-hits.is-shelf { display: block; min-height: 0; padding: 2.6rem 0.6rem 0.9rem; }
+.shelf-row { display: flex; align-items: flex-end; justify-content: space-between; gap: 2px; }
+.shelf-item { flex: 1 1 0; min-width: 0; opacity: 0.32; filter: saturate(0.4); transform-origin: 50% 100%; transition: transform 0.25s cubic-bezier(0.2, 1.4, 0.4, 1), opacity 0.2s, filter 0.2s; }
+.shelf-item svg { display: block; width: 100%; height: auto; overflow: visible; }
+.shelf-item.is-on { opacity: 1; filter: none; transform: translateY(-6px) scale(1.75); z-index: 1; position: relative; }
+.shelf-board { height: 8px; margin: 2px -0.1rem 0; border-radius: 3px; background: #C9A66B; box-shadow: 0 3px 0 rgba(26, 23, 20, 0.12); }
+.shelf-cap { margin: 0.9rem 0 0; min-height: 4.2em; text-align: center; font-size: 0.95rem; line-height: 1.4; }
+.shelf-cap em { font-style: normal; font-weight: 600; font-size: 0.82rem; color: #B4560A; white-space: nowrap; }
+.g-range .dial-word { font-weight: 600; }
+.g-range.is-bad .dial-word { color: #B3261E; }
+
+/* Sugars: one cookie that spreads and browns */
+.range-hits.is-cookie { display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem; align-items: start; min-height: 0; padding: 0.8rem 0.6rem; }
+.cookie-tray svg { display: block; width: 100%; height: auto; }
+.cookie-tray circle { transition: r 0.15s, fill 0.15s; }
+.cookie-tray span { display: block; margin-top: 0.4rem; font-size: 0.72rem; line-height: 1.3; opacity: 0.65; text-align: center; }
+.cookie-pop { display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 0.3rem; min-height: 10.5rem; }
+.cookie-pop .range-fig { width: 100%; max-width: 7.2rem; }
+.cookie-pop[data-count="2"] .range-fig { width: 47%; }
+.cookie-pop[data-count="2"] .range-fig b { font-size: 0.8rem; }
+.cookie-pop .range-none { font-size: 0.85rem; text-align: center; }
+.shelf-cap { min-height: 7em; }

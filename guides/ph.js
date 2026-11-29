@@ -100,32 +100,81 @@
     draw();
   });
 
-  // --- Where each bake sits: slide an amount, the bakes in that range light up ---
+  // --- Where each bake sits: slide an amount and the bakes in that range pop up ---
+  var INK = ' stroke="#1A1714" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"';
+  var SHADOW = '<ellipse cx="60" cy="92" rx="42" ry="5" fill="rgba(26,23,20,0.10)"/>';
+  var BAKE_ART = {
+    "🧁": '<path d="M22 54 C22 22 98 22 98 54 Q98 62 90 62 L30 62 Q22 62 22 54Z" fill="#E0A85A"' + INK + '/><circle cx="46" cy="44" r="3" fill="#8A5A22"/><circle cx="64" cy="37" r="3.4" fill="#8A5A22"/><circle cx="78" cy="48" r="3" fill="#8A5A22"/><path d="M32 62 L88 62 L81 90 L39 90Z" fill="#FAFAF7"' + INK + '/><path d="M44 62 L47 90 M56 62 L57 90 M66 62 L65 90 M77 62 L73 90" stroke="#1A1714" stroke-width="1.2" opacity="0.4"/>',
+    "🍪": '<circle cx="60" cy="52" r="36" fill="#E0A85A"' + INK + '/><circle cx="46" cy="40" r="5" fill="#5A3418"/><circle cx="70" cy="36" r="4" fill="#5A3418"/><circle cx="76" cy="58" r="5.5" fill="#5A3418"/><circle cx="54" cy="62" r="4.5" fill="#5A3418"/><circle cx="38" cy="58" r="3.5" fill="#5A3418"/><circle cx="62" cy="76" r="3.5" fill="#5A3418"/>',
+    "🍫": '<path d="M20 48 L74 34 L102 46 L48 62Z" fill="#7A4A26"' + INK + '/><path d="M20 48 L48 62 L48 84 L20 70Z" fill="#5A3418"' + INK + '/><path d="M48 62 L102 46 L102 68 L48 84Z" fill="#4A2A12"' + INK + '/><path d="M40 47 L56 44 M60 50 L78 45 M66 40 L80 42" stroke="#C99560" stroke-width="2" stroke-linecap="round"/>',
+    "🍞": '<path d="M16 62 C16 26 104 26 104 62 L104 80 Q104 86 98 86 L22 86 Q16 86 16 80Z" fill="#D9963F"' + INK + '/><path d="M40 40 L50 56 M58 36 L68 54 M76 40 L86 56" stroke="#FAFAF7" stroke-width="4" stroke-linecap="round"/>',
+    "🌾": '<path d="M16 62 C16 26 104 26 104 62 L104 80 Q104 86 98 86 L22 86 Q16 86 16 80Z" fill="#9A6230"' + INK + '/><path d="M40 40 L50 56 M58 36 L68 54 M76 40 L86 56" stroke="#E8C58A" stroke-width="4" stroke-linecap="round"/><circle cx="30" cy="66" r="2" fill="#E8C58A"/><circle cx="52" cy="72" r="2" fill="#E8C58A"/><circle cx="74" cy="68" r="2" fill="#E8C58A"/><circle cx="92" cy="74" r="2" fill="#E8C58A"/>',
+    "🥖": '<path d="M12 70 C12 52 30 50 38 58 C44 46 76 46 82 58 C90 50 108 52 108 70 L108 80 Q108 86 102 86 L18 86 Q12 86 12 80Z" fill="#E0A85A"' + INK + '/><path d="M38 58 L38 84 M82 58 L82 84" stroke="#1A1714" stroke-width="1.6" opacity="0.45"/><path d="M52 62 L68 62" stroke="#FAFAF7" stroke-width="4" stroke-linecap="round"/>',
+    "🍩": '<circle cx="60" cy="52" r="36" fill="#E0A85A"' + INK + '/><path d="M28 50 C28 22 92 22 92 50 C92 58 84 54 80 62 C76 70 70 60 62 66 C54 72 50 60 42 64 C34 68 28 60 28 50Z" fill="#FF8F1C"' + INK + '/><circle cx="60" cy="48" r="11" fill="#F6EFE2"' + INK + '/><path d="M40 36 L44 40 M76 34 L72 39 M52 30 L56 33 M82 46 L78 49" stroke="#FAFAF7" stroke-width="2.6" stroke-linecap="round"/>',
+    "🥞": '<ellipse cx="60" cy="78" rx="42" ry="10" fill="#D9963F"' + INK + '/><ellipse cx="60" cy="66" rx="40" ry="10" fill="#E0A85A"' + INK + '/><ellipse cx="60" cy="54" rx="38" ry="10" fill="#E8B56A"' + INK + '/><path d="M30 54 C36 62 44 56 48 66 C50 72 56 70 56 62 C62 60 70 64 74 58 C80 62 88 58 90 54 C80 44 40 44 30 54Z" fill="#B9772E"/><rect x="52" y="44" width="16" height="9" rx="2" fill="#FFD451"' + INK + '/>',
+    "🎂": '<path d="M20 44 Q20 38 26 38 L94 38 Q100 38 100 44 L100 86 L20 86Z" fill="#E8C58A"' + INK + '/><path d="M20 60 L100 60" stroke="#FAFAF7" stroke-width="6"/><path d="M20 44 Q20 38 26 38 L94 38 Q100 38 100 44 L100 50 C92 58 86 46 78 52 C70 58 64 46 56 52 C48 58 42 46 34 52 C28 56 22 54 20 50Z" fill="#FAFAF7"' + INK + '/><circle cx="60" cy="30" r="6" fill="#FF8F1C"' + INK + '/>',
+    "🥐": '<path d="M18 84 L60 24 Q64 20 68 26 L102 84 Q104 88 98 88 L22 88 Q16 88 18 84Z" fill="#E0A85A"' + INK + '/><path d="M36 72 L84 72" stroke="#B9772E" stroke-width="3" stroke-linecap="round" opacity="0.6"/><circle cx="56" cy="52" r="3" fill="#8A5A22"/><circle cx="70" cy="62" r="3" fill="#8A5A22"/><circle cx="48" cy="66" r="2.6" fill="#8A5A22"/><circle cx="62" cy="40" r="2.6" fill="#8A5A22"/>',
+    "🥧": '<path d="M14 58 L106 58 L92 86 Q90 90 86 90 L34 90 Q30 90 28 86Z" fill="#FAFAF7"' + INK + '/><path d="M12 58 C12 30 108 30 108 58 Q108 62 104 62 L16 62 Q12 62 12 58Z" fill="#E0A85A"' + INK + '/><path d="M44 42 L50 52 M60 39 L60 51 M76 42 L70 52" stroke="#8A5A22" stroke-width="3" stroke-linecap="round"/>'
+  };
   $$("[data-range]").forEach(function (box) {
     var cfg;
     try { cfg = JSON.parse($("script[type='application/json']", box).textContent); } catch (e) { return; }
-    var input = $("input[type='range']", box), rowsEl = $("[data-range-rows]", box);
-    var span = cfg.max - cfg.min;
-    var pct = function (v) { return (Math.min(cfg.max, v) - cfg.min) / span * 100; };
+    var input = $("input[type='range']", box), stage = $("[data-range-hits]", box);
     var label = function (r) { return r.open ? r.lo + "% and up" : r.lo + "–" + r.hi + "%"; };
-    rowsEl.innerHTML = cfg.rows.map(function (r) {
-      return '<div class="range-row"><div class="range-name"><span aria-hidden="true">' + r.e + "</span> " + r.n +
-        "<em>" + label(r) + '</em></div><div class="range-track"><i style="left:' + pct(r.lo) + "%;width:" +
-        Math.max(1.5, pct(r.hi) - pct(r.lo)) + '%"></i></div></div>';
-    }).join("");
-    var rows = $$(".range-row", rowsEl);
+    var last = null, pop = stage, cookie = null;
+    if (cfg.cookie) { // one dough ball on a tray: more sugar, more spread and more color
+      stage.innerHTML = '<div class="cookie-tray"><svg viewBox="0 0 160 120" aria-hidden="true">' +
+        '<rect x="6" y="8" width="148" height="104" rx="12" fill="#D9D3C7" stroke="#1A1714" stroke-width="2"/>' +
+        '<rect x="14" y="16" width="132" height="88" rx="7" fill="#F4F1EA"/>' +
+        '<circle data-ck-edge cx="80" cy="60" r="30" fill="#B9772E"/><circle data-ck cx="80" cy="60" r="28" fill="#E0A85A" stroke="#1A1714" stroke-width="2"/>' +
+        '<g data-ck-cracks fill="none" stroke="rgba(90,52,24,0.55)" stroke-width="1.6" stroke-linecap="round"><path d="M66 50 L74 56 L70 64"/><path d="M88 46 L84 54 L92 60"/><path d="M76 72 L84 68 L90 74"/><path d="M60 62 L66 68"/></g>' +
+        '<circle cx="80" cy="60" r="19" fill="none" stroke="#1A1714" stroke-width="1.4" stroke-dasharray="3 4" opacity="0.45"/>' +
+        '</svg><span>Same dough ball. The dashes are where it started.</span></div><div class="cookie-pop" data-ck-pop></div>';
+      pop = $("[data-ck-pop]", stage);
+      cookie = { body: $("[data-ck]", stage), edge: $("[data-ck-edge]", stage), cracks: $("[data-ck-cracks]", stage) };
+    }
+    var blend = function (a, b, t) { t = Math.max(0, Math.min(1, t)); return "rgb(" + a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }).join(",") + ")"; };
+    var drawCookie = function (v) {
+      var spread = Math.max(0, Math.min(1, v / 110)), r = 19 + 27 * spread;
+      var col = v < 60 ? blend([240, 226, 190], [224, 168, 90], v / 60) : blend([224, 168, 90], [150, 88, 36], (v - 60) / 100);
+      cookie.body.setAttribute("r", r); cookie.body.setAttribute("fill", col);
+      cookie.edge.setAttribute("r", r + 1 + 3 * Math.max(0, (v - 70) / 90));
+      cookie.edge.setAttribute("opacity", Math.max(0, Math.min(1, (v - 50) / 40)));
+      cookie.cracks.setAttribute("opacity", Math.max(0, Math.min(1, (v - 40) / 50)));
+      cookie.cracks.setAttribute("transform", "translate(80 60) scale(" + (r / 30) + ") translate(-80 -60)");
+    };
     var draw = function () {
-      var v = parseFloat(input.value), on = [];
-      cfg.rows.forEach(function (r, i) {
-        var hit = v >= r.lo && (r.open || v <= r.hi);
-        rows[i].classList.toggle("is-on", hit);
-        if (hit) on.push('<span class="range-chip"><span aria-hidden="true">' + r.e + "</span> " + r.n.split(":")[0] + "</span>");
-      });
+      var v = parseFloat(input.value);
+      var on = cfg.rows.filter(function (r) { return v >= r.lo && (r.open || v <= r.hi); });
       $("[data-range-num]", box).textContent = v + "%";
       var calc = $("[data-range-calc]", box);
       if (calc) calc.textContent = Math.round(v * cfg.per / 100) + " g";
-      $("[data-range-hits]", box).innerHTML = on.length ? on.join("") : '<span class="range-none">' + cfg.none + "</span>";
-      box.style.setProperty("--pos", pct(v) + "%");
+      if (cfg.cookie) drawCookie(v);
+      var key = on.map(function (r) { return r.n; }).join("|");
+      if (cfg.words) {
+        var w = cfg.words.filter(function (x) { return v <= x.max; })[0] || cfg.words[cfg.words.length - 1];
+        $("[data-range-word]", box).textContent = w.word;
+        box.classList.toggle("is-bad", !!w.bad);
+      }
+      if (key === last) return;
+      last = key;
+      if (cfg.shelf) { // every bake stays on the shelf; the ones in range step forward
+        if (!stage.firstChild) {
+          stage.innerHTML = '<div class="shelf-row">' + cfg.rows.map(function (r) {
+            return '<span class="shelf-item"><svg viewBox="0 0 120 100" aria-hidden="true">' + SHADOW + (BAKE_ART[r.e] || "") + "</svg></span>";
+          }).join("") + '</div><div class="shelf-board"></div><p class="shelf-cap" data-shelf-cap></p>';
+        }
+        var items = $$(".shelf-item", stage);
+        cfg.rows.forEach(function (r, i) { items[i].classList.toggle("is-on", on.indexOf(r) > -1); });
+        $("[data-shelf-cap]", stage).innerHTML = on.length ? on.map(function (r) { return "<b>" + r.n + "</b> <em>" + label(r) + "</em>"; }).join("<br>") : cfg.none;
+        return;
+      }
+      pop.setAttribute("data-count", on.length);
+      pop.innerHTML = on.length ? on.map(function (r) {
+        var parts = r.n.split(": ");
+        return '<figure class="range-fig"><svg viewBox="0 0 120 100" aria-hidden="true">' + SHADOW + (BAKE_ART[r.e] || BAKE_ART["🧁"]) +
+          "</svg><figcaption><b>" + parts[0] + "</b>" + (parts[1] ? "<span>" + parts[1] + "</span>" : "") + "<em>" + label(r) + "</em></figcaption></figure>";
+      }).join("") : '<p class="range-none">' + cfg.none + "</p>";
     };
     input.addEventListener("input", draw);
     draw();

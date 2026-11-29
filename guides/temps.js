@@ -73,8 +73,62 @@
       { max: 211, word: "Done for gluten-free", rise: "Finished", crumb: "Fully set, extra water is leaving", now: "Good for gluten-free and crusty bread" },
       { max: 999, word: "Drying out", rise: "Finished", crumb: "Losing water fast", now: "Dry. Pull it now" }
     ];
+    // Cutaway: four layers from crust to center. The outside always runs hotter than the middle.
+    var svg = $("[data-core-svg]", core), NS = "http://www.w3.org/2000/svg";
+    var mk = function (tag, attrs) { var e = document.createElementNS(NS, tag); for (var k in attrs) e.setAttribute(k, attrs[k]); svg.appendChild(e); return e; };
+    var mixc = function (a, b, t) { t = Math.max(0, Math.min(1, t)); return "rgb(" + a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }).join(",") + ")"; };
+    var WET = [246, 214, 112], GUM = [201, 150, 80], SET = [242, 224, 184], DRY = [226, 200, 150];
+    var crumbColor = function (t) {
+      if (t < 150) return mixc(WET, GUM, (t - 110) / 40);
+      if (t < 200) return mixc(GUM, SET, (t - 178) / 22);
+      return mixc(SET, DRY, (t - 211) / 4);
+    };
+    var crustColor = function (t) {
+      if (t < 165) return mixc([238, 216, 170], [217, 150, 63], (t - 100) / 65);
+      return mixc([217, 150, 63], [122, 69, 32], (t - 165) / 50);
+    };
+    var layers = [], pores = [], seed = 11, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var OFFSET = [45, 28, 14, 0], SCALE = [1, 0.8, 0.6, 0.4];
+    mk("ellipse", { cx: 100, cy: 124, rx: 86, ry: 5, fill: "rgba(26,23,20,0.10)" });
+    SCALE.forEach(function () { layers.push(mk("path", {})); });
+    for (var i = 0; i < 46; i++) {
+      var ang = rnd() * Math.PI * 2, rad = Math.sqrt(rnd());
+      pores.push({ el: mk("ellipse", { fill: "rgba(26,23,20,0.2)" }), ax: Math.cos(ang) * rad, ay: Math.sin(ang) * rad, rad: rad, r: 1.6 + rnd() * 2.6 });
+    }
+    var shine = mk("ellipse", { fill: "rgba(255,255,255,0.55)" });
+    var crust = mk("path", { fill: "none", "stroke-width": 7, "stroke-linejoin": "round" });
+    var probe = mk("path", { fill: "none", stroke: "#1A1714", "stroke-width": 2.4, "stroke-linecap": "round" });
+    var tip = mk("circle", { r: 3.2, fill: "#1A1714" });
+    var shape = function (top, k, cy) { // loaf slice, scaled by k around its middle
+      var x = function (v) { return 100 + (v - 100) * k; }, y = function (v) { return cy + (v - cy) * k; };
+      return "M" + x(22) + " " + y(116) + " L" + x(22) + " " + y(top + 26) + " C" + x(22) + " " + y(top - 8) + " " + x(178) + " " + y(top - 8) + " " + x(178) + " " + y(top + 26) + " L" + x(178) + " " + y(116) + " Z";
+    };
+    var drawCut = function (f) {
+      var rise = Math.max(0, Math.min(1, (f - 70) / 105)), top = 66 - 40 * rise, cy = (top + 116) / 2 + 4;
+      layers.forEach(function (el, n) {
+        el.setAttribute("d", shape(top, SCALE[n], cy));
+        el.setAttribute("fill", crumbColor(Math.min(213, f + OFFSET[n])));
+      });
+      pores.forEach(function (o) {
+        var local = Math.min(213, f + 45 * Math.pow(o.rad, 1.3)), open = Math.max(0, Math.min(1, (local - 190) / 12));
+        o.el.setAttribute("cx", 100 + o.ax * 68); o.el.setAttribute("cy", cy + o.ay * (116 - top) * 0.4);
+        o.el.setAttribute("rx", o.r * open); o.el.setAttribute("ry", o.r * open * 0.85);
+      });
+      shine.setAttribute("cx", 92); shine.setAttribute("cy", cy - 5); shine.setAttribute("rx", 16); shine.setAttribute("ry", 5);
+      shine.setAttribute("opacity", Math.max(0, Math.min(1, (185 - f) / 40)));
+      crust.setAttribute("d", shape(top, 1, cy)); crust.setAttribute("stroke", crustColor(f + 30));
+      probe.setAttribute("d", "M186 " + (top - 14) + " L100 " + cy); tip.setAttribute("cx", 100); tip.setAttribute("cy", cy);
+      var out = f < 105 ? "Pale" : f < 140 ? "Starting to color" : f < 170 ? "Golden" : f < 205 ? "Brown. It looks done" : f < 212 ? "Deep brown" : "Dark and drying";
+      var inn = f < 150 ? "Raw batter" : f < 178 ? "Wet and sticky" : f < 196 ? "Gummy. Not set yet" : f < 205 ? "Set for wheat bakes" : f < 212 ? "Set, gluten-free too" : "Drying out";
+      $("[data-core-out]", core).textContent = out;
+      $("[data-core-in]", core).textContent = inn;
+      $("[data-core-dot-out]", core).style.background = crustColor(f + 30);
+      $("[data-core-dot-in]", core).style.background = crumbColor(f);
+      core.classList.toggle("is-trap", f >= 170 && f < 196);
+    };
     var draw = function () {
       var f = parseFloat(ci.value);
+      if (svg) drawCut(f);
       var s = stages.filter(function (x) { return f <= x.max; })[0];
       $("[data-core-num]", core).textContent = f;
       $("[data-core-word]", core).textContent = s.word;
