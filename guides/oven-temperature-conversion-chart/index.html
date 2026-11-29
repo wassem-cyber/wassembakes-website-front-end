@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=24">
+<link rel="stylesheet" href="/guides/guides.css?v=25">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -127,6 +127,42 @@
         <div><dt>With a fan (convection)</dt><dd data-oven-fan>325°F / 165°C</dd></div>
         <div><dt>Gas mark</dt><dd data-oven-gas>4</dd></div>
         <div><dt>What bakes here</dt><dd data-oven-home>Cakes, brownies, most cookies</dd></div>
+      </dl>
+    </div>
+
+    <div class="g-tool g-dial g-bakeoff" data-bakeoff>
+      <div class="g-tool-label">Try it</div>
+      <h3>Same muffin, four ovens. Bake it and watch.</h3>
+      <div class="g-chips" role="group" aria-label="Oven temperature">
+        <button type="button" class="g-chip" data-bo-temp="300" aria-pressed="false">300°F</button>
+        <button type="button" class="g-chip is-on" data-bo-temp="350" aria-pressed="true">350°F</button>
+        <button type="button" class="g-chip" data-bo-temp="400" aria-pressed="false">400°F</button>
+        <button type="button" class="g-chip" data-bo-temp="450" aria-pressed="false">450°F</button>
+      </div>
+      <div class="bo-stage">
+        <svg class="bo-oven" viewBox="0 0 220 170" aria-hidden="true">
+          <rect x="4" y="4" width="212" height="162" rx="14" fill="#2A2420"/>
+          <rect x="16" y="16" width="188" height="128" rx="9" data-bo-glow fill="#5A3A1E"/>
+          <rect x="16" y="16" width="188" height="128" rx="9" fill="none" stroke="#1A1714" stroke-width="3"/>
+          <path d="M28 128 L192 128" stroke="#8C8478" stroke-width="3" stroke-linecap="round"/>
+          <path d="M40 128 L40 136 M70 128 L70 136 M100 128 L100 136 M130 128 L130 136 M160 128 L160 136 M180 128 L180 136" stroke="#8C8478" stroke-width="2"/>
+          <path data-bo-top fill="#EAD9B0" stroke="#1A1714" stroke-width="2.2" stroke-linejoin="round"/>
+          <path data-bo-crack fill="none" stroke="#3A2210" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M74 100 L146 100 L138 128 L82 128Z" fill="#FAFAF7" stroke="#1A1714" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M88 100 L92 128 M100 100 L102 128 M112 100 L111 128 M124 100 L121 128 M135 100 L130 128" stroke="#1A1714" stroke-width="1.1" opacity="0.4"/>
+          <rect x="70" y="150" width="80" height="6" rx="3" fill="#8C8478"/>
+        </svg>
+        <div class="bo-read">
+          <div class="dial-num"><b data-bo-min>0</b><span>min</span></div>
+          <div class="dial-word" data-bo-word>Just went in</div>
+        </div>
+      </div>
+      <input type="range" min="0" max="36" step="1" value="0" aria-label="Minutes in the oven" data-bo-time>
+      <div class="dial-ends"><span>Goes in</span><span>36 minutes</span></div>
+      <button type="button" class="g-btn bo-play" data-bo-play>Bake it</button>
+      <dl class="dial-facts">
+        <div><dt>Outside</dt><dd data-bo-out>Pale batter</dd></div>
+        <div><dt>Center</dt><dd data-bo-in>70°F. Raw</dd></div>
       </dl>
     </div>
 
@@ -446,9 +482,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=24" defer></script>
-<script src="/guides/oven.js?v=24" defer></script>
-<script src="/guides/guides.js?v=24" defer></script>
-<script src="/guides/school.js?v=24" defer></script>
+<script src="/guides/ph.js?v=25" defer></script>
+<script src="/guides/oven.js?v=25" defer></script>
+<script src="/guides/guides.js?v=25" defer></script>
+<script src="/guides/school.js?v=25" defer></script>
 </body>
 </html>

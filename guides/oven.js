@@ -106,3 +106,75 @@
     run();
   }
 })();
+
+(function () {
+  // Bake-off: one muffin, four oven temperatures, scrubbed through time.
+  var box = document.querySelector("[data-bakeoff]");
+  if (!box) return;
+  var $ = function (q) { return box.querySelector(q); };
+  var chips = Array.prototype.slice.call(box.querySelectorAll("[data-bo-temp]"));
+  var time = $("[data-bo-time]"), top = $("[data-bo-top]"), crack = $("[data-bo-crack]"), glow = $("[data-bo-glow]");
+  // Minutes until the crust is golden, minutes until the center is set, and the shape each oven gives.
+  var OVENS = {
+    300: { brown: 40, set: 32, lift: 0.55, peak: 0, glow: "#5A3A1E" },
+    350: { brown: 23, set: 22, lift: 1, peak: 0, glow: "#7A4A1E" },
+    400: { brown: 14, set: 19, lift: 1.12, peak: 0.6, glow: "#A8571A" },
+    450: { brown: 9, set: 17, lift: 1.2, peak: 1, glow: "#D2601A" }
+  };
+  var temp = 350, timer = null;
+  var mix = function (a, b, t) { t = Math.max(0, Math.min(1, t)); return "rgb(" + a.map(function (x, i) { return Math.round(x + (b[i] - x) * t); }).join(",") + ")"; };
+  var crustColor = function (c) {
+    if (c < 1) return mix([238, 222, 184], [224, 168, 90], c);
+    if (c < 1.6) return mix([224, 168, 90], [140, 80, 34], (c - 1) / 0.6);
+    return mix([140, 80, 34], [48, 30, 20], (c - 1.6) / 0.7);
+  };
+  var draw = function () {
+    var o = OVENS[temp], t = parseFloat(time.value);
+    var c = t / o.brown, center = Math.min(212, Math.round(70 + 135 * Math.pow(Math.min(1.15, t / o.set), 0.85)));
+    var grow = Math.min(1, t / (o.set * 0.55)), h = 6 + 40 * o.lift * grow, w = 46 - 30 * o.peak * grow, y = 100 - h;
+    top.setAttribute("d", "M66 96 C66 " + (100 - h * 0.75) + " " + (110 - w) + " " + y + " 110 " + y + " C" + (110 + w) + " " + y + " 154 " + (100 - h * 0.75) + " 154 96 Q154 104 146 104 L74 104 Q66 104 66 96Z");
+    top.setAttribute("fill", crustColor(c));
+    var split = o.peak * Math.max(0, Math.min(1, (t - o.set * 0.4) / 5));
+    crack.setAttribute("d", "M" + (110 - 12 * split) + " " + (y + 9) + " L" + (110 - 4 * split) + " " + (y + 3) + " L" + (110 + 3 * split) + " " + (y + 8) + " L" + (110 + 12 * split) + " " + (y + 4));
+    crack.setAttribute("opacity", split > 0.05 ? 1 : 0);
+    glow.setAttribute("fill", o.glow);
+    var out = c < 0.35 ? "Pale batter" : c < 0.8 ? "Starting to color" : c < 1.25 ? "Golden" : c < 1.7 ? "Dark brown" : "Burnt";
+    var done = center >= 203;
+    var inn = center + "°F. " + (center < 150 ? "Raw" : center < 185 ? "Wet" : center < 203 ? "Gummy" : center < 211 ? "Set" : "Drying out");
+    var word, bad = false;
+    if (t === 0) word = "Just went in";
+    else if (c >= 1.7) { word = done ? "Burnt" : "Burnt outside, raw inside"; bad = true; }
+    else if (!done && c >= 1.25) { word = "Looks done. It's raw inside"; bad = true; }
+    else if (!done) word = "Still baking";
+    else if (c < 0.8) { word = "Baked through, but flat and pale"; bad = true; }
+    else if (c >= 1.25) { word = "Done inside, too dark outside"; bad = true; }
+    else if (center >= 211) { word = "Overbaked. Drying out"; bad = true; }
+    else word = "Done. Pull it now";
+    $("[data-bo-min]").textContent = t;
+    $("[data-bo-word]").textContent = word;
+    $("[data-bo-out]").textContent = out + (o.peak && split > 0.5 ? ", peaked and cracked" : o.lift < 0.8 && grow === 1 ? ", flat" : "");
+    $("[data-bo-in]").textContent = inn;
+    box.classList.toggle("is-bad", bad);
+    box.classList.toggle("is-good", word === "Done. Pull it now");
+  };
+  var stop = function () { if (timer) { clearInterval(timer); timer = null; $("[data-bo-play]").textContent = "Bake it"; } };
+  chips.forEach(function (b) {
+    b.addEventListener("click", function () {
+      temp = parseInt(b.getAttribute("data-bo-temp"), 10);
+      chips.forEach(function (x) { var on = x === b; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", on ? "true" : "false"); });
+      draw();
+    });
+  });
+  time.addEventListener("input", function () { stop(); draw(); });
+  $("[data-bo-play]").addEventListener("click", function () {
+    if (timer) { stop(); return; }
+    if (parseFloat(time.value) >= 36) time.value = 0;
+    this.textContent = "Pause";
+    timer = setInterval(function () {
+      time.value = parseFloat(time.value) + 1;
+      draw();
+      if (parseFloat(time.value) >= 36) stop();
+    }, 260);
+  });
+  draw();
+})();
