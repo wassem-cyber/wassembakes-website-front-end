@@ -1,0 +1,50 @@
+(function () {
+  // Binder calculator and flax egg helper for the binders lesson. Shared pieces live in ph.js.
+  function $(s, el) { return (el || document).querySelector(s); }
+  var fmt = function (n) { return n >= 20 ? String(Math.round(n)) : String(Math.round(n * 10) / 10); };
+  var range = function (lo, hi) { return (lo === hi ? fmt(lo) : fmt(lo) + " to " + fmt(hi)) + " g"; };
+
+  var box = $("[data-bind]");
+  if (box) {
+    // [name, xanthan % low, high, psyllium % low, high, water per gram of psyllium low, high, note]
+    // Same numbers as the charts on the page.
+    var BAKES = [
+      ["cake or cupcakes", 0.5, 1, 0.5, 1, 5, 5, "If the cake has eggs, it may not need the psyllium at all."],
+      ["muffins", 0.5, 1, 1, 2, 4, 5, "With eggs and xanthan in the recipe, you can skip the psyllium."],
+      ["cookies", 0.5, 1, 0.5, 1.5, 6, 8, "Under 1% psyllium can go in dry with the flour."],
+      ["a quick bread, like banana bread", 0.5, 1, 2, 3, 4, 4, "The psyllium holds moisture in the loaf."],
+      ["yeasted bread or rolls", 0, 2, 3, 5, 3, 4, "Gel the psyllium first. Use the higher end for sandwich loaves."],
+      ["sourdough bread", 0, 2, 3, 4, 3, 4, "Gel the psyllium first. I blend it into all of the water in the recipe."],
+      ["pizza dough", 0, 2, 3, 4, 3, 3, "Gel it with cold water. More than 4% psyllium makes the crust tough."]
+    ];
+    var kind = $("[data-bind-kind]", box), grams = $("[data-bind-g]", box);
+    kind.innerHTML = BAKES.map(function (b, i) { return '<option value="' + i + '">' + b[0] + "</option>"; }).join("");
+    var run = function () {
+      var b = BAKES[kind.value], f = Math.max(0, parseFloat(grams.value) || 0);
+      $("[data-bind-xan]", box).textContent = b[1] === 0 ? "Up to " + fmt(f * b[2] / 100) + " g" : range(f * b[1] / 100, f * b[2] / 100);
+      $("[data-bind-psy]", box).textContent = range(f * b[3] / 100, f * b[4] / 100);
+      $("[data-bind-water]", box).textContent = range(f * b[3] / 100 * b[5], f * b[4] / 100 * b[6]);
+      $("[data-bind-note]", box).textContent = b[7] + " If your flour blend already has xanthan in it, don't add more.";
+    };
+    kind.addEventListener("change", run);
+    grams.addEventListener("input", run);
+    run();
+  }
+
+  var flax = $("[data-flax]");
+  if (flax) {
+    var n = $("[data-flax-n]", flax);
+    var go = function () {
+      var eggs = Math.max(0, Math.round(parseFloat(n.value) || 0));
+      $("[data-flax-f]", flax).textContent = eggs * 7 + " g";
+      $("[data-flax-w]", flax).textContent = eggs * 45 + " g";
+      $("[data-flax-f-vol]", flax).textContent = "ground flax, about " + eggs + " Tbsp";
+      $("[data-flax-w-vol]", flax).textContent = "water, about " + eggs * 3 + " Tbsp";
+      $("[data-flax-note]", flax).textContent = eggs > 2
+        ? "That's more than two eggs. Flax can't carry that much structure. Replace two with flax and cover the rest with fruit puree or aquafaba, plus a little extra baking powder."
+        : "Stir and rest 5 to 10 minutes, until it's a thick gel.";
+    };
+    n.addEventListener("input", go);
+    go();
+  }
+})();
