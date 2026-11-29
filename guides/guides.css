@@ -407,11 +407,41 @@ div.school-print { margin: 0 0 1.4rem; }
   .g-scroll table[data-cols="5"], .g-scroll table[data-cols="6"] { min-width: 600px; }
   .g-scroll table[data-cols="5"] th:first-child, .g-scroll table[data-cols="6"] th:first-child { width: 20%; }
 }
-.school-pdfs { margin-top: 1.4rem; padding: 1.1rem 1.1rem 0.9rem; background: var(--paper); border-radius: 8px; }
-.school-pdfs strong { display: block; }
-.post-body .school-pdfs p, .school-pdfs p { margin: 0.2rem 0 0.7rem; font-size: 0.9rem; opacity: 0.75; }
-.school-pdfs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.2rem; }
-.school-pdfs li { border-top: 1px solid rgba(26, 23, 20, 0.1); }
-.school-pdfs a { display: block; padding: 0.6rem 0; font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; border: 0; }
-.school-pdfs a::before { content: "PDF"; display: inline-block; margin-right: 0.6rem; padding: 0.12rem 0.4rem; border-radius: 4px; background: var(--orange); color: var(--ink); font-size: 0.62rem; letter-spacing: 0.08em; vertical-align: 1px; }
-.school-pdfs a:hover { color: var(--orange); }
+
+/* ---- Signed-in Baking School panel -------------------------------------- */
+.g-school { overflow-wrap: break-word; }
+.g-school > * { min-width: 0; max-width: 100%; }
+.school-bar { height: 10px; background: #fff; box-shadow: inset 0 0 0 1px rgba(26, 23, 20, 0.1); margin: 0.6rem 0 0.5rem; }
+.g-school .school-count { margin: 0 0 0.6rem; }
+.school-steps { list-style: none; display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0 0 1.1rem; padding: 0; }
+.school-steps li { margin: 0; padding: 0; }
+.g-school .school-steps a { display: grid; place-items: center; width: 2.1rem; height: 2.1rem; border-radius: 50%; background: #fff; border: 1px solid rgba(26, 23, 20, 0.16); font-size: 0.8rem; font-weight: 700; line-height: 1; color: var(--ink); text-decoration: none; transition: background 0.15s, border-color 0.15s; }
+.g-school .school-steps a:hover { border-color: var(--orange); }
+.g-school .school-steps .is-done a { background: var(--orange); border-color: var(--orange); }
+.g-school .school-steps .is-here a { box-shadow: 0 0 0 2px var(--cream), 0 0 0 4px var(--ink); }
+.school-actions .g-btn { max-width: 100%; }
+
+.school-pdfs { margin-top: 1.5rem; padding: 1.1rem 1.1rem 0.5rem; background: #fff; border: 1px solid rgba(26, 23, 20, 0.07); border-radius: 14px; }
+.school-pdfs strong { display: block; font-size: 1.05rem; }
+.post-body .school-pdfs p, .g-school .school-pdfs p { margin: 0.2rem 0 0.7rem; font-size: 0.9rem; color: rgba(26, 23, 20, 0.65); }
+.school-pdfs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(15rem, 100%), 1fr)); gap: 0 1.4rem; }
+.school-pdfs li { margin: 0; padding: 0; min-width: 0; border-top: 1px solid rgba(26, 23, 20, 0.1); }
+.g-school .school-pdfs a { display: flex; align-items: center; gap: 0.7rem; padding: 0.7rem 0; font-weight: 600; font-size: 0.95rem; line-height: 1.3; color: var(--ink); text-decoration: none; border: 0; }
+.school-pdfs a i { flex: none; font-style: normal; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.08em; padding: 0.25rem 0.4rem; border-radius: 5px; background: var(--orange); color: var(--ink); }
+.school-pdfs a span { flex: 1 1 auto; min-width: 0; }
+.school-pdfs a b { flex: none; font-weight: 600; color: rgba(26, 23, 20, 0.4); transition: color 0.15s, transform 0.15s; }
+.g-school .school-pdfs a:hover { color: var(--ink); }
+.school-pdfs a:hover b { color: var(--orange); transform: translateY(2px); }
+
+.school-grad { grid-template-columns: 8rem minmax(0, 1fr); gap: 1.3rem; margin-top: 1rem; padding: 1.2rem; background: #fff; border: 1px solid rgba(26, 23, 20, 0.07); border-radius: 14px; }
+.school-badge-wrap { position: relative; }
+.school-badge { filter: saturate(0.25); opacity: 0.5; }
+.school-grad.is-earned .school-badge { filter: drop-shadow(0 6px 14px rgba(255, 143, 28, 0.35)); opacity: 1; }
+.school-lock { position: absolute; left: 50%; bottom: -0.35rem; transform: translateX(-50%); white-space: nowrap; padding: 0.22rem 0.6rem; border-radius: 999px; background: var(--ink); color: var(--paper); font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; }
+.g-school .school-small { overflow-wrap: anywhere; }
+@media (max-width: 520px) {
+  .school-grad { grid-template-columns: minmax(0, 1fr); justify-items: center; text-align: center; gap: 1.1rem; padding: 1.3rem 1.1rem; }
+  .school-badge-wrap { width: min(9rem, 60%); }
+  .school-actions .g-btn { width: 100%; justify-content: center; text-align: center; }
+  .school-pdfs { padding: 1rem 1rem 0.4rem; }
+}

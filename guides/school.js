@@ -73,20 +73,27 @@
 
   var BADGE =
     '<svg class="school-badge" viewBox="0 0 240 240" role="img" aria-label="Baking School graduate badge" xmlns="http://www.w3.org/2000/svg">' +
-    '<defs><path id="sb-top" d="M 38 120 A 82 82 0 0 1 202 120"/><path id="sb-bot" d="M 28 120 A 92 92 0 0 0 212 120"/></defs>' +
-    '<circle cx="120" cy="120" r="116" fill="#1A1714"/><circle cx="120" cy="120" r="106" fill="#F5EFE4"/>' +
-    '<circle cx="120" cy="120" r="66" fill="none" stroke="#FF8F1C" stroke-width="3"/>' +
+    '<defs><path id="sb-top" d="M 40 120 A 80 80 0 0 1 200 120"/><path id="sb-bot" d="M 30 120 A 90 90 0 0 0 210 120"/></defs>' +
+    '<circle cx="120" cy="120" r="118" fill="#FF8F1C"/><circle cx="120" cy="120" r="111" fill="#1A1714"/><circle cx="120" cy="120" r="104" fill="#F5EFE4"/>' +
+    '<circle cx="120" cy="120" r="64" fill="#FFD451"/><circle cx="120" cy="120" r="64" fill="none" stroke="#FF8F1C" stroke-width="3"/>' +
+    '<circle cx="120" cy="120" r="57" fill="none" stroke="#1A1714" stroke-width="1" stroke-dasharray="1.5 4" stroke-linecap="round"/>' +
     '<text font-family="Georgia, serif" font-size="19" font-weight="700" letter-spacing="5" fill="#1A1714" text-anchor="middle"><textPath href="#sb-top" startOffset="50%">BAKING SCHOOL</textPath></text>' +
-    '<text font-family="Georgia, serif" font-size="13" letter-spacing="4" fill="#1A1714" text-anchor="middle"><textPath href="#sb-bot" startOffset="50%">WASSEMBAKES.COM</textPath></text>' +
-    '<text x="120" y="112" font-family="Georgia, serif" font-size="30" font-style="italic" fill="#1A1714" text-anchor="middle">Graduate</text>' +
-    '<path d="M92 128h56" stroke="#FF8F1C" stroke-width="3" stroke-linecap="round"/>' +
-    '<text x="120" y="152" font-family="Georgia, serif" font-size="13" letter-spacing="2" fill="#1A1714" text-anchor="middle">%YEAR%</text>' +
+    '<text font-family="Georgia, serif" font-size="12.5" letter-spacing="4" fill="#1A1714" text-anchor="middle"><textPath href="#sb-bot" startOffset="50%">WASSEMBAKES.COM</textPath></text>' +
+    '<circle cx="32" cy="120" r="3.5" fill="#FF8F1C"/><circle cx="208" cy="120" r="3.5" fill="#FF8F1C"/>' +
+    '<path d="M120 76l3.1 6.6 7.2.9-5.3 5 1.4 7.1-6.4-3.5-6.4 3.5 1.4-7.1-5.3-5 7.2-.9z" fill="#FF8F1C"/>' +
+    '<text x="120" y="128" font-family="Georgia, serif" font-size="27" font-style="italic" font-weight="700" fill="#1A1714" text-anchor="middle">Graduate</text>' +
+    '<path d="M96 138h48" stroke="#1A1714" stroke-width="2" stroke-linecap="round"/>' +
+    '<text x="120" y="158" font-family="Georgia, serif" font-size="13" letter-spacing="3" fill="#1A1714" text-anchor="middle">%YEAR%</text>' +
     "</svg>";
 
   function bar() {
     var n = live().length, d = doneCount();
     return '<div class="school-bar" role="img" aria-label="' + d + " of " + n + ' lessons done"><span style="width:' + (n ? Math.round(d / n * 100) : 0) + '%"></span></div>' +
-      '<p class="school-count">' + d + " of " + n + " lessons done</p>";
+      '<p class="school-count">' + d + " of " + n + " lessons done</p>" +
+      '<ol class="school-steps" aria-label="Lessons">' + live().map(function (l, i) {
+        var ok = passed(l.slug), cls = (ok ? "is-done" : "") + (l.slug === here ? " is-here" : "");
+        return '<li class="' + cls + '"><a href="/guides/' + l.slug + '/" title="' + esc(l.title) + (ok ? " (done)" : "") + '" aria-label="Lesson ' + (i + 1) + ": " + esc(l.title) + (ok ? ", done" : "") + '">' + (ok ? "&#10003;" : i + 1) + "</a></li>";
+      }).join("") + "</ol>";
   }
   function joinBox() {
     return '<div class="g-tool-label">Baking School account</div>' +
@@ -111,10 +118,10 @@
     if (isHub) {
       var pdfs = live().filter(function (l) { return l.pdf; });
       if (pdfs.length) html += '<div class="school-pdfs"><strong>Your printable charts</strong><p>One PDF per lesson. Tap to open, then print or save.</p><ul>' +
-        pdfs.map(function (l) { return '<li><a href="/guides/print/' + l.slug + '.pdf" target="_blank" rel="noopener">' + esc(l.title) + "</a></li>"; }).join("") + "</ul></div>";
+        pdfs.map(function (l) { return '<li><a href="/guides/print/' + l.slug + '.pdf" target="_blank" rel="noopener"><i>PDF</i><span>' + esc(l.title) + '</span><b aria-hidden="true">&darr;</b></a></li>'; }).join("") + "</ul></div>";
     }
     if (isHub || all) {
-      html += '<div class="school-grad' + (all ? " is-earned" : "") + '">' + BADGE.replace("%YEAR%", String(new Date().getFullYear())) +
+      html += '<div class="school-grad' + (all ? " is-earned" : "") + '"><div class="school-badge-wrap">' + BADGE.replace("%YEAR%", String(new Date().getFullYear())) + (all ? "" : '<span class="school-lock">' + d + " of " + n + "</span>") + "</div>" +
         "<div>" + (all
           ? "<strong>Your badge</strong><p>You passed every lesson. Save it, share it, and tag me when you do.</p><button type=\"button\" class=\"g-btn\" data-school-badge>Save my badge</button>"
           : "<strong>Your badge</strong><p>Pass every lesson and this badge is yours to save and share.</p>") +
