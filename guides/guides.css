@@ -392,16 +392,26 @@ div.school-print { margin: 0 0 1.4rem; }
 .g-seg button:focus-visible { outline: 3px solid var(--orange); outline-offset: 1px; }
 .g-calc .calc-in > span:has(.g-seg) input { width: 6.5rem; }
 
-/* Phones: plain chart tables become one card per row, so nothing is squeezed or cut off */
+/* Phones: chart tables stay tables. Text wraps, columns share the width, and only the widest ones scroll. */
 @media (max-width: 600px) {
-  .g-scroll table:not([class]), .g-scroll table:not([class]) tbody, .g-scroll table:not([class]) tr, .g-scroll table:not([class]) td { display: block; width: auto; }
-  .g-scroll table:not([class]) { font-size: 0.95rem; }
-  .g-scroll table:not([class]) thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-  .g-scroll table:not([class]) tr { background: var(--cream); border: 1px solid rgba(26, 23, 20, 0.07); border-radius: 14px; padding: 0.95rem 1rem 1rem; margin: 0 0 0.6rem; }
-  .g-scroll table:not([class]) tr:last-child { margin-bottom: 0; }
-  .g-scroll table:not([class]) td, .g-scroll table:not([class]) td:first-child { padding: 0; border: 0; line-height: 1.45; }
-  .g-scroll table:not([class]) td:first-child { font-size: 1.05rem; line-height: 1.3; }
-  .g-scroll table:not([class]) td + td { margin-top: 0.6rem; }
-  .g-scroll table:not([class]) td[data-label]::before { content: attr(data-label); display: block; font-size: 0.64rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; color: rgba(26, 23, 20, 0.55); margin-bottom: 0.1rem; }
+  .g-scroll table:not([class]) { width: 100%; min-width: 0; table-layout: fixed; font-size: 0.84rem; line-height: 1.4; }
+  .g-scroll table:not([class]) th, .g-scroll table:not([class]) td { padding: 0.65rem 0.5rem; vertical-align: top; overflow-wrap: break-word; hyphens: manual; }
+  .g-scroll table:not([class]) th { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.08em; line-height: 1.3; vertical-align: bottom; }
   .post-body .g-scroll table:not([class]) td.ph { white-space: normal; }
+  .g-scroll table[data-cols="2"] th:first-child { width: 36%; }
+  .g-scroll table[data-cols="3"] th:first-child { width: 27%; }
+  .g-scroll table[data-cols="3"] th:nth-child(2) { width: 31%; }
+  .g-scroll table[data-cols="4"] { font-size: 0.8rem; }
+  .g-scroll table[data-cols="4"] th:first-child { width: 21%; }
+  .g-scroll table[data-cols="4"] th, .g-scroll table[data-cols="4"] td { padding: 0.6rem 0.4rem; }
+  .g-scroll table[data-cols="5"], .g-scroll table[data-cols="6"] { min-width: 600px; }
+  .g-scroll table[data-cols="5"] th:first-child, .g-scroll table[data-cols="6"] th:first-child { width: 20%; }
 }
+.school-pdfs { margin-top: 1.4rem; padding: 1.1rem 1.1rem 0.9rem; background: var(--paper); border-radius: 8px; }
+.school-pdfs strong { display: block; }
+.post-body .school-pdfs p, .school-pdfs p { margin: 0.2rem 0 0.7rem; font-size: 0.9rem; opacity: 0.75; }
+.school-pdfs ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr)); gap: 0 1.2rem; }
+.school-pdfs li { border-top: 1px solid rgba(26, 23, 20, 0.1); }
+.school-pdfs a { display: block; padding: 0.6rem 0; font-weight: 600; font-size: 0.92rem; color: var(--ink); text-decoration: none; border: 0; }
+.school-pdfs a::before { content: "PDF"; display: inline-block; margin-right: 0.6rem; padding: 0.12rem 0.4rem; border-radius: 4px; background: var(--orange); color: var(--ink); font-size: 0.62rem; letter-spacing: 0.08em; vertical-align: 1px; }
+.school-pdfs a:hover { color: var(--orange); }
