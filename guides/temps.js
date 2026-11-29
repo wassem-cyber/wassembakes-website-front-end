@@ -1,5 +1,5 @@
 (function () {
-  // Interactive pieces of the internal temperature lesson: the doneness checker
+  // Interactive pieces of the internal temperature lesson: the done temperature finder
   // and the "inside the loaf" slider. Shared pieces live in ph.js.
   function $(s, el) { return (el || document).querySelector(s); }
   function $$(s, el) { return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
@@ -36,43 +36,26 @@
       ["bread pudding", 160, 165, 160, 165],
       ["cheesecake", 145, 150, 145, 150]
     ];
-    var sel = $("[data-done-bake]", done), input = $("[data-done-input]", done);
-    var flours = $$("[data-done-flour]", done), unitBtn = $("[data-done-unit]", done);
-    var flour = "reg", unit = "F";
+    var sel = $("[data-done-bake]", done);
+    var flours = $$("[data-done-flour]", done);
+    var flour = "reg";
     sel.innerHTML = bakes.map(function (b, i) { return '<option value="' + i + '">' + b[0] + "</option>"; }).join("");
     try { if (/^(gf|both)$/.test(localStorage.getItem("wb-bake") || "")) flour = "gf"; } catch (e) {}
     press(flours, flours.filter(function (b) { return b.getAttribute("data-done-flour") === flour; })[0]);
     var run = function () {
       var b = bakes[sel.value], lo = flour === "gf" ? b[3] : b[1], hi = flour === "gf" ? b[4] : b[2];
-      var v = parseFloat(input.value), head, text, state;
-      var f = unit === "F" ? v : v * 9 / 5 + 32;
-      if (isNaN(v)) { head = "Type in what your thermometer says."; text = "Measure in the very center."; state = ""; }
-      else if (f < lo - 15) { head = "Not close yet."; text = "Keep the door shut and check again in about 10 minutes."; state = "is-wait"; }
-      else if (f < lo) {
-        var gap = Math.ceil(unit === "F" ? lo - f : (lo - f) * 5 / 9);
-        head = "Almost. " + gap + (gap === 1 ? " degree" : " degrees") + " to go."; text = "Check again in 3 to 5 minutes."; state = "is-wait";
-      }
-      else if (f <= hi + 0.5) { head = "Done. Pull it."; text = hi < 185 ? "Let it cool slowly. It finishes setting as it cools." : "Then let it cool. The crumb finishes setting on the way down."; state = "is-done"; }
-      else { head = "Past done. Pull it now."; text = "It may be a little dry. Next time start checking 5 minutes sooner."; state = "is-over"; }
-      var box = $("[data-done-verdict]", done);
-      box.className = "done-verdict " + state;
-      $("[data-done-head]", done).textContent = head;
-      $("[data-done-text]", done).textContent = text;
-      $("[data-done-target]", done).textContent = "Target for " + b[0] + (flour === "gf" ? ", gluten-free" : "") +
-        ": " + lo + " to " + hi + "\u00B0F (" + c(lo) + " to " + c(hi) + "\u00B0C).";
+      $("[data-done-f]", done).textContent = lo + "\u2013" + hi + "\u00B0F";
+      $("[data-done-c]", done).textContent = c(lo) + "\u2013" + c(hi) + "\u00B0C";
+      $("[data-done-tip]", done).textContent = hi < 185
+        ? "Measure in the very center. Let it cool slowly. It finishes setting as it cools."
+        : flour === "gf"
+          ? "Measure in the very center. Aim for the top of the range, and cool it completely before you cut."
+          : "Measure in the very center. The crumb finishes setting as it cools.";
     };
     flours.forEach(function (b) {
       b.addEventListener("click", function () { flour = b.getAttribute("data-done-flour"); press(flours, b); run(); });
     });
-    unitBtn.addEventListener("click", function () {
-      var v = parseFloat(input.value);
-      unit = unit === "F" ? "C" : "F";
-      unitBtn.textContent = "°" + unit;
-      if (!isNaN(v)) input.value = unit === "C" ? c(v) : Math.round(v * 9 / 5 + 32);
-      run();
-    });
     sel.addEventListener("change", run);
-    input.addEventListener("input", run);
     run();
   }
 
@@ -84,7 +67,7 @@
       { max: 95, word: "Warming up", rise: "Just getting started", crumb: "Still batter", now: "Raw" },
       { max: 125, word: "Rising fast", rise: "Gas is expanding and the bake is growing", crumb: "Fat has melted, still liquid", now: "Raw" },
       { max: 150, word: "Setting starts", rise: "Slowing down. Yeast is dying off", crumb: "Starch starts soaking up water", now: "Raw in the middle" },
-      { max: 175, word: "Taking shape", rise: "Nearly finished", crumb: "Eggs have set, starch is thickening", now: "It would collapse" },
+      { max: 175, word: "Taking shape", rise: "Nearly finished", crumb: "The batter has started to set, starch is thickening", now: "It would collapse" },
       { max: 195, word: "Looks done, isn't", rise: "Finished", crumb: "Mostly set, still wet and sticky", now: "Gummy line through the center" },
       { max: 204, word: "Done for most wheat bakes", rise: "Finished", crumb: "Set and springy", now: "Good for wheat. Gluten-free needs more" },
       { max: 211, word: "Done for gluten-free", rise: "Finished", crumb: "Fully set, extra water is leaving", now: "Good for gluten-free and crusty bread" },

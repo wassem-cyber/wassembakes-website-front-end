@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=18">
+<link rel="stylesheet" href="/guides/guides.css?v=19">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -91,7 +91,7 @@
     </div>
 
     <p>At my bakery nobody decides a bake is done by looking at it. Color lies, the timer lies, and a toothpick can come out clean while the middle is still gummy. So we check the center with a thermometer, every time. It takes three seconds, and it's the difference between a batch we can sell and a batch we can't.</p>
-    <p>This lesson gives you the number for every kind of bake, shows you what's happening inside while it heats, and tells you what to do when the number and the bake don't agree. Type in your own reading and try it.</p>
+    <p>This lesson gives you the number for every kind of bake, shows you what's happening inside while it heats, and tells you what to do when the number and the bake don't agree. Pick what you're baking and see its number.</p>
 
     <div class="g-who" data-who>
       <div class="g-tool-label">What do you bake?</div>
@@ -110,18 +110,17 @@
 
     <div class="g-tool g-calc g-done" data-done>
       <div class="g-tool-label">Try it</div>
-      <h3>Is it done?</h3>
+      <h3>What temperature is it done at?</h3>
       <label class="calc-in">I'm baking <select data-done-bake aria-label="What you're baking"></select></label>
       <div class="g-chips done-row" role="group" aria-label="Flour">
         <button type="button" class="g-chip is-on" data-done-flour="reg" aria-pressed="true">Regular flour</button>
         <button type="button" class="g-chip" data-done-flour="gf" aria-pressed="false">Gluten-free</button>
       </div>
-      <label class="calc-in done-row">My thermometer says <span><input type="number" inputmode="decimal" min="0" max="300" step="1" value="195" data-done-input aria-label="Thermometer reading"> <button type="button" class="g-chip done-unit" data-done-unit aria-label="Switch between Fahrenheit and Celsius">°F</button></span></label>
-      <div class="done-verdict" data-done-verdict aria-live="polite">
-        <b data-done-head>Almost. 5 degrees to go.</b>
-        <span data-done-text>Check again in 3 to 5 minutes.</span>
+      <div class="calc-out" aria-live="polite">
+        <div><b data-done-f>200–205°F</b><span>it's done at</span></div>
+        <div><b data-done-c>93–96°C</b><span>in Celsius</span></div>
       </div>
-      <p class="calc-note" data-done-target>Target for muffins: 200 to 205°F (93 to 96°C).</p>
+      <p class="calc-note" data-done-tip>Measure in the very center. The crumb finishes setting as it cools.</p>
     </div>
 
     <h2 id="chart" style="scroll-margin-top:96px">The internal temperature chart for baking</h2>
@@ -345,7 +344,7 @@
       <h3>Ten quick ones before you go</h3>
       <p class="quiz-intro">Get 7 right and the lesson is done.</p>
       <div class="quiz-q" data-answer="2"><p>Your gluten-free muffins read 195°F in the center. What do you do?</p><div class="g-chips"><button type="button" class="g-chip">Pull them</button><button type="button" class="g-chip">Turn the oven up</button><button type="button" class="g-chip">Keep baking</button></div><div class="quiz-why">Keep baking. Gluten-free muffins are done at 205 to 210°F.</div></div>
-      <div class="quiz-q" data-answer="0"><p>Which one is done at the lowest temperature?</p><div class="g-chips"><button type="button" class="g-chip">Cheesecake</button><button type="button" class="g-chip">Sourdough</button><button type="button" class="g-chip">Banana bread</button></div><div class="quiz-why">Cheesecake, at 145 to 150°F. Eggs set low and crack if you push them.</div></div>
+      <div class="quiz-q" data-answer="0"><p>Which gluten-free bake needs the highest temperature in the center?</p><div class="g-chips"><button type="button" class="g-chip">Crusty bread</button><button type="button" class="g-chip">Fudgy brownies</button><button type="button" class="g-chip">Cookies</button></div><div class="quiz-why">Crusty bread, at 210 to 215°F. Brownies and cookies stay soft because they come out around 200°F.</div></div>
       <div class="quiz-q" data-answer="1"><p>Where does the tip of the thermometer go?</p><div class="g-chips"><button type="button" class="g-chip">Touching the bottom of the pan</button><button type="button" class="g-chip">The center of the thickest part</button><button type="button" class="g-chip">Near the edge</button></div><div class="quiz-why">The center of the thickest part. It's the last place to finish.</div></div>
       <div class="quiz-q" data-answer="2"><p>Most cakes, muffins and breads are done at what temperature in the center?</p><div class="g-chips"><button type="button" class="g-chip">150 to 160°F</button><button type="button" class="g-chip">175 to 185°F</button><button type="button" class="g-chip">200 to 210°F</button></div><div class="quiz-why">200 to 210°F. Gluten-free bakes sit at the top of that or a little higher.</div></div>
       <div class="quiz-q" data-answer="0"><p>Why does the center of a bake never go much past 210°F?</p><div class="g-chips"><button type="button" class="g-chip">Water boils at 212°F</button><button type="button" class="g-chip">The oven isn't hot enough</button><button type="button" class="g-chip">Sugar stops it</button></div><div class="quiz-why">A bake is full of water. Until the water is gone, the center can't get hotter than boiling.</div></div>
@@ -412,9 +411,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=18" defer></script>
-<script src="/guides/temps.js?v=18" defer></script>
-<script src="/guides/guides.js?v=18" defer></script>
-<script src="/guides/school.js?v=18" defer></script>
+<script src="/guides/ph.js?v=19" defer></script>
+<script src="/guides/temps.js?v=19" defer></script>
+<script src="/guides/guides.js?v=19" defer></script>
+<script src="/guides/school.js?v=19" defer></script>
 </body>
 </html>
