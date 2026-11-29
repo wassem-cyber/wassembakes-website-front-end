@@ -100,6 +100,95 @@
     draw();
   });
 
+  // --- Where each bake sits: slide an amount, the bakes in that range light up ---
+  $$("[data-range]").forEach(function (box) {
+    var cfg;
+    try { cfg = JSON.parse($("script[type='application/json']", box).textContent); } catch (e) { return; }
+    var input = $("input[type='range']", box), rowsEl = $("[data-range-rows]", box);
+    var span = cfg.max - cfg.min;
+    var pct = function (v) { return (Math.min(cfg.max, v) - cfg.min) / span * 100; };
+    var label = function (r) { return r.open ? r.lo + "% and up" : r.lo + "–" + r.hi + "%"; };
+    rowsEl.innerHTML = cfg.rows.map(function (r) {
+      return '<div class="range-row"><div class="range-name"><span aria-hidden="true">' + r.e + "</span> " + r.n +
+        "<em>" + label(r) + '</em></div><div class="range-track"><i style="left:' + pct(r.lo) + "%;width:" +
+        Math.max(1.5, pct(r.hi) - pct(r.lo)) + '%"></i></div></div>';
+    }).join("");
+    var rows = $$(".range-row", rowsEl);
+    var draw = function () {
+      var v = parseFloat(input.value), on = [];
+      cfg.rows.forEach(function (r, i) {
+        var hit = v >= r.lo && (r.open || v <= r.hi);
+        rows[i].classList.toggle("is-on", hit);
+        if (hit) on.push('<span class="range-chip"><span aria-hidden="true">' + r.e + "</span> " + r.n.split(":")[0] + "</span>");
+      });
+      $("[data-range-num]", box).textContent = v + "%";
+      var calc = $("[data-range-calc]", box);
+      if (calc) calc.textContent = Math.round(v * cfg.per / 100) + " g";
+      $("[data-range-hits]", box).innerHTML = on.length ? on.join("") : '<span class="range-none">' + cfg.none + "</span>";
+      box.style.setProperty("--pos", pct(v) + "%");
+    };
+    input.addEventListener("input", draw);
+    draw();
+  });
+
+  // --- Binder slice: crumbles with too little xanthan, turns gummy with too much ---
+  $$("[data-crumb]").forEach(function (box) {
+    var cfg;
+    try { cfg = JSON.parse($("script[type='application/json']", box).textContent); } catch (e) { return; }
+    var input = $("input[type='range']", box), svg = $("svg", box);
+    var facts = $$("[data-crumb-fact]", box);
+    var NS = "http://www.w3.org/2000/svg", pieces = [], pores = [];
+    var seed = 7, rnd = function () { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };
+    var g = document.createElementNS(NS, "g");
+    svg.appendChild(g);
+    for (var r = 0; r < 3; r++) for (var c = 0; c < 5; c++) {
+      var rect = document.createElementNS(NS, "rect");
+      rect.setAttribute("width", 30.6); rect.setAttribute("height", 26.6); rect.setAttribute("rx", 3);
+      g.appendChild(rect);
+      pieces.push({ el: rect, x: 25 + c * 30, y: 34 + r * 26, dx: (c - 2) * 0.9 + (rnd() - 0.5), dy: 0.4 + rnd() * 1.2 + (2 - r) * 0.25, rot: (rnd() - 0.5) * 50 });
+    }
+    for (var i = 0; i < 16; i++) {
+      var dot = document.createElementNS(NS, "ellipse");
+      dot.setAttribute("fill", "rgba(26,23,20,0.3)");
+      g.appendChild(dot);
+      pores.push({ el: dot, x: 34 + rnd() * 132, y: 42 + rnd() * 62, r: 2.6 + rnd() * 3.6 });
+    }
+    var shine = document.createElementNS(NS, "path");
+    shine.setAttribute("fill", "none"); shine.setAttribute("stroke", "rgba(255,255,255,0.75)");
+    shine.setAttribute("stroke-width", 3); shine.setAttribute("stroke-linecap", "round");
+    g.appendChild(shine);
+    var lerp = function (a, b, t) { return Math.round(a + (b - a) * t); };
+    var draw = function () {
+      var v = parseFloat(input.value);
+      var band = cfg.bands.filter(function (b) { return v <= b.max; })[0] || cfg.bands[cfg.bands.length - 1];
+      var crumble = Math.max(0, Math.min(1, (0.5 - v) / 0.5));
+      var gum = Math.max(0, Math.min(1, (v - 1) / 2));
+      var squash = 1 - 0.3 * gum, top = 34 + 78 * (1 - squash);
+      var fill = "rgb(" + lerp(232, 176, gum) + "," + lerp(197, 124, gum) + "," + lerp(138, 62, gum) + ")";
+      pieces.forEach(function (p) {
+        var y = top + (p.y - 34) * squash;
+        p.el.setAttribute("height", 26.6 * squash);
+        p.el.setAttribute("fill", fill);
+        p.el.setAttribute("transform", "translate(" + (p.x + p.dx * 13 * crumble) + " " + (y + p.dy * 13 * crumble) + ") rotate(" + p.rot * crumble + " 15 13)");
+      });
+      pores.forEach(function (o) {
+        var open = Math.max(0, 1 - gum * 1.5) * (1 - crumble);
+        o.el.setAttribute("cx", o.x); o.el.setAttribute("cy", top + (o.y - 34) * squash);
+        o.el.setAttribute("rx", o.r * (0.35 + 0.65 * open)); o.el.setAttribute("ry", o.r * (0.35 + 0.65 * open) * squash);
+        o.el.setAttribute("opacity", open);
+      });
+      shine.setAttribute("d", "M40 " + (top + 9) + " Q100 " + (top + 3) + " 160 " + (top + 9));
+      shine.setAttribute("opacity", Math.max(0, gum - 0.3) * 1.4);
+      $("[data-crumb-num]", box).textContent = (Math.round(v * 10) / 10) + "%";
+      $("[data-crumb-word]", box).textContent = band.word;
+      facts.forEach(function (f, i) { f.textContent = band.facts[i]; });
+      $("[data-crumb-calc]", box).textContent = (Math.round(v * 30) / 10) + " g";
+      box.classList.toggle("is-bad", !!band.bad);
+    };
+    input.addEventListener("input", draw);
+    draw();
+  });
+
   // --- Chart bars grow in when they scroll into view ---------------------
   var chart = $(".ph-chart");
   if (chart && "IntersectionObserver" in window) {
