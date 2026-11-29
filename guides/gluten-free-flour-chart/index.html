@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=14">
+<link rel="stylesheet" href="/guides/guides.css?v=15">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -84,14 +84,14 @@
       <div class="qa-label">The short answer</div>
       <ul>
         <li><strong>No single flour replaces wheat.</strong> You need a blend: a flour for body, a starch for lightness, and a binder to hold it together.</li>
-        <li><strong>My cake and muffin blend:</strong> 33 parts white rice flour, 11 parts potato starch, 6 parts tapioca flour, 1 part xanthan gum.</li>
-        <li><strong>One blend does not do everything.</strong> Mine covers cakes and muffins. Cookies and bread get their own.</li>
+        <li><strong>My all-purpose blend:</strong> 33 parts white rice flour, 11 parts potato starch, 6 parts tapioca flour, 1 part xanthan gum.</li>
+        <li><strong>One blend does not do everything.</strong> My all-purpose one covers cakes, cupcakes and quick breads. Muffins, cookies, pie crust and bread get their own.</li>
         <li><strong>Weigh it.</strong> A cup of flour changes every time you scoop it. Grams do not.</li>
         <li><strong>Let the batter rest.</strong> Gluten-free flours drink slowly. A couple of hours helps. Overnight in the fridge is best.</li>
       </ul>
     </div>
     <p>At my bakery, not one bag of flour on the shelf is wheat. So I've had 20 years to learn what each flour and starch actually does when it hits the oven. That's this lesson.</p>
-    <p>It's written for every baker. If you bake with wheat, the first chart shows you what you already have and why it works. If you bake gluten-free, the rest shows you how to rebuild it. Start with the blend builder. Type in how much flour you need and it weighs out the blend for you.</p>
+    <p>It's written for every baker. If you bake with wheat, the first chart shows you what you already have and why it works. If you bake gluten-free, the rest shows you how to rebuild it. Start with the blend builder. Pick what you're making, type in how much flour you need, in grams or cups, and it measures out the blend for you.</p>
     <div class="g-who" data-who>
       <div class="g-tool-label">What do you bake?</div>
       <p class="g-who-q">The flours don't change, but what you need from them does. Pick yours and I'll point out what matters for you.</p>
@@ -110,15 +110,15 @@
     <div class="g-tool g-calc g-conv" data-blend>
       <div class="g-tool-label">Try it</div>
       <h3>Build my flour blend</h3>
-      <label class="calc-in">I'm making <select data-blend-kind aria-label="What you're making"><option value="cake">cakes and muffins</option><option value="cookie">cookies</option></select></label>
-      <label class="calc-in done-row">I need <span><input type="number" inputmode="decimal" min="0" max="100000" step="10" value="510" data-blend-g aria-label="Grams of flour blend"> g of blend</span></label>
+      <label class="calc-in">I'm making <select data-blend-kind aria-label="What you're making"><option value="all">all-purpose: cakes, quick breads</option><option value="muffin">muffins</option><option value="cookie">cookies</option><option value="pie">pie crust</option><option value="rolls">cinnamon rolls, buns and pizza dough</option><option value="sourdough">sourdough bread</option></select></label>
+      <label class="calc-in done-row">I need <span><input type="number" inputmode="decimal" min="0" max="100000" step="10" value="510" data-blend-g aria-label="Grams of flour blend"> <span class="g-seg" role="group" aria-label="Grams or cups"><button type="button" class="is-on" data-blend-unit="g" aria-pressed="true">grams</button><button type="button" data-blend-unit="cup" aria-pressed="false">cups</button></span></span></label>
       <div class="calc-out conv-out" data-blend-out>
         <div><b>330 g</b><span>white rice flour, finely ground</span></div>
         <div><b>110 g</b><span>potato starch</span></div>
         <div><b>60 g</b><span>tapioca flour</span></div>
         <div><b>10 g</b><span>xanthan gum</span></div>
       </div>
-      <p class="calc-note" data-blend-note>The xanthan is already in it, so don't add more. Whisk it well before you scoop.</p>
+      <p class="calc-note" data-blend-note>My everyday blend. The xanthan is already in it, so don't add more. Whisk it well before you scoop.</p>
     </div>
     <h2 id="chart" style="scroll-margin-top:96px">What flour does in a bake</h2>
     <div class="school-print" data-school-print><a class="g-btn" href="#school">Print the chart (PDF)</a></div>
@@ -173,16 +173,20 @@
     </div>
     <p>For how much a cup of each one weighs, see <a href="/guides/cups-to-grams-baking-conversion-chart/">cups to grams</a>.</p>
     <h2>How to build a blend</h2>
-    <p>There's no all-purpose gluten-free flour. A muffin wants tenderness. A cookie wants spread and chew. A bread wants strength. So I build the blend for what I'm making.</p>
-    <p>These are the two I use the most. The numbers are the share of the blend by weight.</p>
+    <p>No one blend is the best at everything. A muffin wants tenderness. A cookie wants spread and chew. A bread wants strength. So I build the blend for what I'm making.</p>
+    <p>These are the ones I use the most, straight from my recipes. The numbers are the share of the blend by weight.</p>
     <div class="g-scroll"><table>
       <thead><tr><th>Blend</th><th>Flours</th><th>Starches</th><th>Binder</th><th>What it makes</th></tr></thead>
       <tbody>
-        <tr><td><strong>Cakes and muffins</strong></td><td class="ph">65% white rice flour</td><td class="ph">22% potato starch, 12% tapioca flour</td><td class="ph">2% xanthan gum</td><td>A soft, moist, neutral crumb. This is my <a href="/blog/gluten-free-flour-blend">everyday blend</a>.</td></tr>
+        <tr><td><strong>All-purpose</strong></td><td class="ph">65% white rice flour</td><td class="ph">22% potato starch, 12% tapioca flour</td><td class="ph">2% xanthan gum</td><td>Cakes, cupcakes and quick breads. A soft, moist, neutral crumb. This is my <a href="/blog/gluten-free-flour-blend">everyday blend</a>.</td></tr>
         <tr><td><strong>Cookies</strong></td><td class="ph">50% oat flour, 31% white rice flour</td><td class="ph">15% tapioca flour, 3% potato starch</td><td class="ph">1% xanthan gum, 0.5% psyllium</td><td>Crisp edges and a chewy middle. It is the blend in my <a href="/blog/bakery-style-chocolate-chip-cookies">chocolate chip cookies</a>.</td></tr>
+        <tr><td><strong>Muffins</strong></td><td class="ph">43% white rice flour, 22% oat flour</td><td class="ph">21% potato starch, 14% tapioca flour</td><td class="ph">0.6% xanthan gum</td><td>A soft crumb with a little more body. It is the blend in my <a href="/blog/blueberry-rosemary-muffins">blueberry rosemary muffins</a>.</td></tr>
+        <tr><td><strong>Pie crust</strong></td><td class="ph">52% oat flour, 18% white rice flour</td><td class="ph">18% potato starch, 12% tapioca flour</td><td class="ph">0.7% xanthan gum</td><td>A crust that rolls out and holds. It is the blend in my <a href="/blog/par-bake-vs-blind-bake">bakery pie crust</a>.</td></tr>
+        <tr><td><strong>Rolls and pizza dough</strong></td><td class="ph">23% white rice flour, 15% oat flour</td><td class="ph">30% tapioca flour, 27% potato starch</td><td class="ph">4% psyllium, 1% xanthan gum</td><td>A soft, stretchy dough you can roll. It is the blend in my <a href="/blog/sourdough-and-yeasted-cinnamon-rolls">cinnamon rolls</a> and <a href="/blog/cheesy-rolls">cheesy rolls</a>.</td></tr>
+        <tr><td><strong>Sourdough bread</strong></td><td class="ph">23% white rice flour, 13% oat flour</td><td class="ph">36% potato starch, 26% tapioca flour</td><td class="ph">2% psyllium, 0.4% xanthan gum</td><td>An open, chewy loaf. It is the blend in my <a href="/blog/the-best-gluten-free-sourdough-bread">sourdough bread</a>.</td></tr>
       </tbody>
     </table></div>
-    <p>Look at the pattern. <strong>About two parts flour to one part starch for cakes.</strong> Cookies swap in oat flour for chew and flavor and cut the starch back. Bread goes further: more whole-grain flour for strength, and psyllium to do the job of gluten. That's covered in <a href="/guides/baking-binders-chart/">the binders lesson</a>.</p>
+    <p>Look at the pattern. <strong>About two parts flour to one part starch for cakes.</strong> Cookies swap in oat flour for chew and flavor and cut the starch back. Bread goes the other way: more starch for stretch, and psyllium to do the job of gluten. That's covered in <a href="/guides/baking-binders-chart/">the binders lesson</a>.</p>
     <p>Can you use a store-bought blend? Yes, for cakes, muffins and cookies. Check the label for xanthan or guar gum. If it's in there, don't add more. For bread, build your own.</p>
 
     <a class="g-app" href="/recipe-builder/">
@@ -210,9 +214,9 @@
       <li><strong>Keep it airtight, cool and dry.</strong> Whole-grain and nut flours go in the fridge or freezer. The times are in <a href="/guides/baking-storage-and-shelf-life-chart/#pantry">storage and shelf life</a>.</li>
     </ol>
     <p>More on all of this in <a href="/blog/flour-handling-for-better-texture">flour handling for better texture</a>.</p>
-    <h3>What to buy, and what to spend</h3>
+    <h3>What to buy: get all three</h3>
     <div class="g-buy">
-      <div class="is-pick"><span class="g-buy-price">$3 to $6 a bag</span><strong>Finely ground white rice flour</strong><p>Look for the words superfine or finely ground on the bag. Regular rice flour is the reason most gluten-free bakes taste sandy. This one change fixes more than anything else on the list.</p><em>Start here</em></div>
+      <div><span class="g-buy-price">$3 to $6 a bag</span><strong>Finely ground white rice flour</strong><p>Look for the words superfine or finely ground on the bag. Regular rice flour is the reason most gluten-free bakes taste sandy. This one change fixes more than anything else on the list.</p></div>
       <div><span class="g-buy-price">$8 to $15</span><strong>A fine-mesh sieve</strong><p>A plain round one, about 8 inches across, with a mesh you can't see through easily. Skip the crank sifters. They jam and you can't wash them.</p></div>
       <div><span class="g-buy-price">$15 to $25</span><strong>A digital scale</strong><p>One that reads in 1 gram steps and has a tare button. Flat, so a big bowl fits on it. You'll use it for every lesson in this course.</p></div>
     </div>
@@ -317,7 +321,7 @@
       <p class="quiz-intro">Get 7 right and the lesson is done.</p>
       <div class="quiz-q" data-answer="0"><p>What makes bread flour different from cake flour?</p><div class="g-chips"><button type="button" class="g-chip">More protein</button><button type="button" class="g-chip">More starch</button><button type="button" class="g-chip">It is ground finer</button></div><div class="quiz-why">More protein. That means more gluten and more chew.</div></div>
       <div class="quiz-q" data-answer="2"><p>What is a gluten-free blend made of?</p><div class="g-chips"><button type="button" class="g-chip">One flour</button><button type="button" class="g-chip">Flour and sugar</button><button type="button" class="g-chip">Flour, starch and a binder</button></div><div class="quiz-why">Flour for body, starch for lightness, and a binder to hold it together.</div></div>
-      <div class="quiz-q" data-answer="1"><p>Which flour is the base of my cake and muffin blend?</p><div class="g-chips"><button type="button" class="g-chip">Almond flour</button><button type="button" class="g-chip">White rice flour</button><button type="button" class="g-chip">Coconut flour</button></div><div class="quiz-why">White rice flour, finely ground. It is neutral and light.</div></div>
+      <div class="quiz-q" data-answer="1"><p>Which flour is the base of my all-purpose blend?</p><div class="g-chips"><button type="button" class="g-chip">Almond flour</button><button type="button" class="g-chip">White rice flour</button><button type="button" class="g-chip">Coconut flour</button></div><div class="quiz-why">White rice flour, finely ground. It is neutral and light.</div></div>
       <div class="quiz-q" data-answer="1"><p>Your bake is gritty. What do you check first?</p><div class="g-chips"><button type="button" class="g-chip">The oven</button><button type="button" class="g-chip">How fine the rice flour is, and the rest time</button><button type="button" class="g-chip">The sugar</button></div><div class="quiz-why">Coarse rice flour and no rest are the two big causes of grit.</div></div>
       <div class="quiz-q" data-answer="0"><p>How much sorghum can a blend take?</p><div class="g-chips"><button type="button" class="g-chip">20 to 25%</button><button type="button" class="g-chip">50%</button><button type="button" class="g-chip">As much as you like</button></div><div class="quiz-why">20 to 25%. Past that the bake turns soft and dense.</div></div>
       <div class="quiz-q" data-answer="2"><p>Which flour soaks up the most liquid?</p><div class="g-chips"><button type="button" class="g-chip">Tapioca flour</button><button type="button" class="g-chip">Oat flour</button><button type="button" class="g-chip">Coconut flour</button></div><div class="quiz-why">Coconut flour. It needs a recipe written for it.</div></div>
@@ -384,9 +388,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=14" defer></script>
-<script src="/guides/flours.js?v=14" defer></script>
-<script src="/guides/guides.js?v=14" defer></script>
-<script src="/guides/school.js?v=14" defer></script>
+<script src="/guides/ph.js?v=15" defer></script>
+<script src="/guides/flours.js?v=15" defer></script>
+<script src="/guides/guides.js?v=15" defer></script>
+<script src="/guides/school.js?v=15" defer></script>
 </body>
 </html>
