@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=19">
+<link rel="stylesheet" href="/guides/guides.css?v=20">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -181,6 +181,28 @@
       <span>This is the tool I built to run my bakery. It keeps your baking powder and soda at the same percentage of the flour whether you're making 12 muffins or 1,200.</span>
       <em>Try it free &rarr;</em>
     </a>
+    <div class="g-tool g-dial g-slide" data-slide>
+      <div class="g-tool-label">Try it</div>
+      <h3>Slide the baking powder and watch the rise</h3>
+      <div class="dial-stage">
+        <svg class="dial-bake" viewBox="0 0 200 170" aria-hidden="true">
+          <ellipse cx="100" cy="158" rx="62" ry="7" fill="rgba(26,23,20,0.10)"/>
+          <path data-dial-top d="M30 92 C30 40 170 40 170 92 Q170 104 156 104 L44 104 Q30 104 30 92Z" fill="#E0A85A"/>
+          <g fill="rgba(26,23,20,0.28)"><circle cx="72" cy="78" r="4"/><circle cx="104" cy="66" r="4.5"/><circle cx="132" cy="82" r="4"/><circle cx="90" cy="90" r="3.5"/></g>
+          <path d="M48 104 L152 104 L140 154 L60 154Z" fill="#FAFAF7" stroke="#1A1714" stroke-width="2"/>
+          <path d="M64 104 L71 154 M82 104 L86 154 M100 104 L100 154 M118 104 L114 154 M136 104 L129 154" stroke="#1A1714" stroke-width="1.2" opacity="0.35"/>
+        </svg>
+        <div class="dial-read">
+          <div class="dial-num"><span>Baking powder</span> <b data-slide-num>3.5%</b></div>
+          <div class="dial-word" data-slide-word>Right for cakes and muffins</div>
+        </div>
+      </div>
+      <input type="range" min="0" max="8" step="0.5" value="3.5" aria-label="Baking powder as a share of the flour">
+      <div class="dial-ends"><span>None</span><span>Cakes and muffins</span><span>Too much</span></div>
+      <dl class="dial-facts"><div><dt>Rise</dt><dd data-slide-fact>A full, even dome</dd></div><div><dt>Taste</dt><dd data-slide-fact>Clean</dd></div><div><dt>Bakes that live here</dt><dd data-slide-fact>Cakes, cupcakes, muffins, quick breads</dd></div><div><dt>In 300 g of flour</dt><dd data-slide-calc>10.5 g</dd></div></dl>
+      <script type="application/json">{"suffix": "%", "calc": {"mult": 3}, "bands": [{"max": 0, "word": "No lift", "rise": 0.3, "fill": "#EBD3A4", "facts": ["Dense, no rise", "Flat", "Nothing with baking powder"], "bad": true}, {"max": 1, "word": "A small lift", "rise": 0.5, "fill": "#E0A85A", "facts": ["Dense on purpose", "Clean", "Brownies, blondies"]}, {"max": 2.5, "word": "A little lift", "rise": 0.7, "fill": "#E0A85A", "facts": ["Low and even", "Clean", "Cookies"]}, {"max": 4, "word": "Right for cakes and muffins", "rise": 1, "fill": "#E0A85A", "facts": ["A full, even dome", "Clean", "Cakes, cupcakes, muffins, quick breads"]}, {"max": 6, "word": "The most lift", "rise": 1.1, "fill": "#E0A85A", "facts": ["A tall jump", "Clean, if the batter can hold it", "Pancakes, waffles, scones, biscuits"]}, {"max": 8, "word": "Too much", "rise": 0.4, "fill": "#B9772E", "facts": ["It rises, then sinks", "Bitter and soapy", "Nothing. Cut it back"], "bad": true}]}</script>
+    </div>
+
     <h2>When it goes in</h2>
     <p>I get asked this constantly, so here's exactly what I do. <strong>The baking powder goes into the batter with everything else.</strong> Whisk it into the dry ingredients so it's spread evenly, mix the batter, and that's it.</p>
     <p><span class="for-gf">At the bakery our gluten-free batters rest in the fridge overnight with the baking powder already in.</span> People worry the rest burns it off. It doesn't. As the batter rests, the starch, the fiber and the protein soak up the liquid and set into a gel. That gel is thick enough to hold the bubbles until they hit the oven, and double-acting powder gives its second lift there.</p>
@@ -386,9 +408,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=19" defer></script>
-<script src="/guides/leaveners.js?v=19" defer></script>
-<script src="/guides/guides.js?v=19" defer></script>
-<script src="/guides/school.js?v=19" defer></script>
+<script src="/guides/ph.js?v=20" defer></script>
+<script src="/guides/leaveners.js?v=20" defer></script>
+<script src="/guides/guides.js?v=20" defer></script>
+<script src="/guides/school.js?v=20" defer></script>
 </body>
 </html>
