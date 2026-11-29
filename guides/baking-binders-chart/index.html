@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=19">
+<link rel="stylesheet" href="/guides/guides.css?v=20">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -152,6 +152,28 @@
       </tbody>
     </table></div>
     <p>A teaspoon of xanthan is about 3 g. So for cakes, cookies and muffins that's roughly ¼ to ½ teaspoon per cup of flour. <span class="for-gf">My <a href="/blog/gluten-free-flour-blend">cake and muffin blend</a> has it mixed in already, at the top of the range, so recipes that use that blend don't add any.</span></p>
+    <div class="g-tool g-dial g-slide" data-slide>
+      <div class="g-tool-label">Try it</div>
+      <h3>Slide the xanthan and watch the crumb change</h3>
+      <div class="dial-stage">
+        <svg class="dial-bake" viewBox="0 0 200 170" aria-hidden="true">
+          <ellipse cx="100" cy="158" rx="62" ry="7" fill="rgba(26,23,20,0.10)"/>
+          <path data-dial-top d="M30 92 C30 40 170 40 170 92 Q170 104 156 104 L44 104 Q30 104 30 92Z" fill="#E0A85A"/>
+          <g fill="rgba(26,23,20,0.28)"><circle cx="72" cy="78" r="4"/><circle cx="104" cy="66" r="4.5"/><circle cx="132" cy="82" r="4"/><circle cx="90" cy="90" r="3.5"/></g>
+          <path d="M48 104 L152 104 L140 154 L60 154Z" fill="#FAFAF7" stroke="#1A1714" stroke-width="2"/>
+          <path d="M64 104 L71 154 M82 104 L86 154 M100 104 L100 154 M118 104 L114 154 M136 104 L129 154" stroke="#1A1714" stroke-width="1.2" opacity="0.35"/>
+        </svg>
+        <div class="dial-read">
+          <div class="dial-num"><span>Xanthan</span> <b data-slide-num>0.7%</b></div>
+          <div class="dial-word" data-slide-word>Right for soft bakes</div>
+        </div>
+      </div>
+      <input type="range" min="0" max="3" step="0.1" value="0.7" aria-label="Xanthan as a share of the flour">
+      <div class="dial-ends"><span>None</span><span>Soft bakes</span><span>Too much</span></div>
+      <dl class="dial-facts"><div><dt>Crumb</dt><dd data-slide-fact>Soft and tender. It holds a slice</dd></div><div><dt>Good for</dt><dd data-slide-fact>Cakes, cookies, muffins, brownies</dd></div><div><dt>In 300 g of flour</dt><dd data-slide-calc>2.1 g</dd></div></dl>
+      <script type="application/json">{"suffix": "%", "calc": {"mult": 3}, "bands": [{"max": 0.2, "word": "Not enough", "rise": 0.5, "fill": "#EBD3A4", "facts": ["Crumbly. It falls apart when you cut it", "Nothing yet"], "bad": true}, {"max": 0.4, "word": "A little low", "rise": 0.75, "fill": "#E0A85A", "facts": ["Tender but fragile", "Recipes where eggs or psyllium share the work"]}, {"max": 1, "word": "Right for soft bakes", "rise": 1, "fill": "#E0A85A", "facts": ["Soft and tender. It holds a slice", "Cakes, cookies, muffins, brownies"]}, {"max": 2, "word": "Bread range", "rise": 0.85, "fill": "#E0A85A", "facts": ["Tighter, with more structure", "Breads that need more structure"]}, {"max": 3, "word": "Too much", "rise": 0.55, "fill": "#B9772E", "facts": ["Gummy", "Nothing. Pull it back"], "bad": true}]}</script>
+    </div>
+
     <h2>Psyllium, bake by bake</h2>
     <p>Use psyllium powder, not the whole husk. It gels faster and spreads more evenly. The water column is the least water the psyllium needs to gel, for each gram of psyllium.</p>
     <div class="g-scroll"><table>
@@ -401,9 +423,9 @@
   </div>
 </footer>
 
-<script src="/guides/ph.js?v=19" defer></script>
-<script src="/guides/binders.js?v=19" defer></script>
-<script src="/guides/guides.js?v=19" defer></script>
-<script src="/guides/school.js?v=19" defer></script>
+<script src="/guides/ph.js?v=20" defer></script>
+<script src="/guides/binders.js?v=20" defer></script>
+<script src="/guides/guides.js?v=20" defer></script>
+<script src="/guides/school.js?v=20" defer></script>
 </body>
 </html>

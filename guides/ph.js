@@ -77,6 +77,29 @@
     draw();
   }
 
+  // --- Lesson sliders: same look as the pH dial, driven by the JSON in the tool ---
+  $$("[data-slide]").forEach(function (box) {
+    var cfg;
+    try { cfg = JSON.parse($("script[type='application/json']", box).textContent); } catch (e) { return; }
+    var input = $("input[type='range']", box), top = $("[data-dial-top]", box);
+    var facts = $$("[data-slide-fact]", box), calc = $("[data-slide-calc]", box);
+    var show = function (n) { return (Math.round(n * 10) / 10) + ""; };
+    var draw = function () {
+      var v = parseFloat(input.value);
+      var band = cfg.bands.filter(function (b) { return v <= b.max; })[0] || cfg.bands[cfg.bands.length - 1];
+      var peak = 66 - 30 * band.rise;
+      top.setAttribute("d", "M30 92 C30 " + peak + " 170 " + peak + " 170 92 Q170 104 156 104 L44 104 Q30 104 30 92Z");
+      top.setAttribute("fill", band.fill || "#E0A85A");
+      $("[data-slide-num]", box).textContent = show(v) + (cfg.suffix || "");
+      $("[data-slide-word]", box).textContent = band.word;
+      facts.forEach(function (f, i) { f.textContent = band.facts[i]; });
+      if (calc && cfg.calc) calc.textContent = show((cfg.calc.add || 0) + v * cfg.calc.mult) + " g";
+      box.classList.toggle("is-bad", !!band.bad);
+    };
+    input.addEventListener("input", draw);
+    draw();
+  });
+
   // --- Chart bars grow in when they scroll into view ---------------------
   var chart = $(".ph-chart");
   if (chart && "IntersectionObserver" in window) {
