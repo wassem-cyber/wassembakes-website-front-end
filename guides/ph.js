@@ -87,7 +87,7 @@
     var draw = function () {
       var v = parseFloat(input.value);
       var band = cfg.bands.filter(function (b) { return v <= b.max; })[0] || cfg.bands[cfg.bands.length - 1];
-      var peak = 66 - 30 * band.rise;
+      var peak = 80 - 46 * band.rise;
       top.setAttribute("d", "M30 92 C30 " + peak + " 170 " + peak + " 170 92 Q170 104 156 104 L44 104 Q30 104 30 92Z");
       top.setAttribute("fill", band.fill || "#E0A85A");
       $("[data-slide-num]", box).textContent = show(v) + (cfg.suffix || "");
