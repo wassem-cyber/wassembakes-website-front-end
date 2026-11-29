@@ -1,11 +1,11 @@
 {
   "course": "Baking School",
   "lessons": [
-    {"n": 1, "slug": "", "title": "Gluten-free flours", "blurb": "What each flour and starch does, and how to swap them.", "live": false, "read": [["Our Gluten-Free Flour Blend", "/blog/gluten-free-flour-blend"], ["Flour Handling for Better Texture", "/blog/flour-handling-for-better-texture"]]},
-    {"n": 2, "slug": "", "title": "Binders", "blurb": "Psyllium, flax, chia and xanthan. Which one, and how much.", "live": false, "read": [["Binders for Better Gluten-Free Baking", "/blog/binders-for-better-gluten-free-baking"], ["How to Use Psyllium Husk", "/blog/how-to-use-psyllium-husk"]]},
-    {"n": 3, "slug": "", "title": "Fats and oils", "blurb": "How fat builds structure, and which oil to reach for.", "live": false, "read": [["Fat in Gluten-Free Baking", "/blog/fat-in-gluten-free-baking"], ["Choosing the Right Oils", "/blog/choosing-the-right-oils-for-healthier-baking"]]},
-    {"n": 4, "slug": "", "title": "Sugars and sweeteners", "blurb": "What sugar really does, and how to swap one for another.", "live": false, "read": [["Sugar in Gluten-Free Baking", "/blog/sugar-in-gluten-free-baking"]]},
-    {"n": 5, "slug": "", "title": "Leaveners", "blurb": "Baking soda, baking powder, and how much of each.", "live": false, "read": [["Leaveners in Gluten-Free Baking", "/blog/leaveners-in-gluten-free-baking"], ["Baking Soda vs Baking Powder", "/blog/baking-soda-vs-baking-powder"]]},
+    {"n": 1, "slug": "gluten-free-flour-chart", "title": "Gluten-free flours", "blurb": "What each flour and starch does, and how to swap them.", "live": true, "read": [], "pdf": true},
+    {"n": 2, "slug": "baking-binders-chart", "title": "Binders", "blurb": "Psyllium, flax, chia and xanthan. Which one, and how much.", "live": true, "read": [], "pdf": true},
+    {"n": 3, "slug": "baking-fats-and-oils-chart", "title": "Fats and oils", "blurb": "How fat builds structure, and which oil to reach for.", "live": true, "read": [], "pdf": true},
+    {"n": 4, "slug": "baking-sugars-and-sweeteners-chart", "title": "Sugars and sweeteners", "blurb": "What sugar really does, and how to swap one for another.", "live": true, "read": [], "pdf": true},
+    {"n": 5, "slug": "baking-leaveners-chart", "title": "Leaveners", "blurb": "Baking soda, baking powder, and how much of each.", "live": true, "read": [], "pdf": true},
     {"n": 6, "slug": "baking-ph-chart", "title": "The baking pH chart", "blurb": "The pH of every common baking ingredient, and the pH to aim for in each bake.", "live": true, "pdf": true, "read": []},
     {"n": 7, "slug": "oven-temperature-conversion-chart", "title": "Oven temperatures", "blurb": "Fahrenheit, Celsius, convection and pan size.", "live": true, "pdf": true, "read": []},
     {"n": 8, "slug": "internal-temperature-chart-for-baking", "title": "Internal temperatures", "blurb": "The number that tells you a bake is done.", "live": true, "pdf": true, "read": []},
