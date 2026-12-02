@@ -1,5 +1,23 @@
 [
   {
+    "slug": "gluten-free-pizza-crust",
+    "title": "Double-Baked Pizza Crust (Vegan & Gluten-Free)",
+    "shortTitle": "Double-Baked Pizza Crust",
+    "excerpt": "The one secret to a crisp, chewy pizza crust: bake it twice. My simple bakery recipe with gelled psyllium husk, a little yeast and olive oil, plus the stone and rolling tricks we use.",
+    "date": "2026-12-02",
+    "dateDisplay": "December 2, 2026",
+    "tags": [
+      "Recipes",
+      "Vegan",
+      "Gluten-Free"
+    ],
+    "recipeTags": [
+      "Vegan",
+      "Gluten-Free"
+    ],
+    "image": "gluten-free-pizza-crust-hero-1200w.jpg"
+  },
+  {
     "slug": "bakery-style-chocolate-chip-cookies",
     "title": "Bakery-Style Chocolate Chip Cookies (Vegan & Gluten-Free)",
     "shortTitle": "Chocolate Chip Cookies",
