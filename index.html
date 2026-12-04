@@ -831,7 +831,22 @@
     });
   });
 
-  setTimeout(openPopup, 1200);
+  // Don't cover the page on arrival (Google treats instant full-screen
+  // popups as an intrusive interstitial). Open only once the visitor has
+  // read half the page or stayed 40 seconds.
+  var opened = false;
+  function maybeOpen() {
+    if (opened) return;
+    opened = true;
+    window.removeEventListener('scroll', onScroll);
+    openPopup();
+  }
+  function onScroll() {
+    var h = document.documentElement.scrollHeight - window.innerHeight;
+    if (h > 0 && window.scrollY / h > 0.5) maybeOpen();
+  }
+  window.addEventListener('scroll', onScroll, { passive: true });
+  setTimeout(maybeOpen, 40000);
 })();
 </script>
 </body>

@@ -152,6 +152,8 @@ Don't force a product that doesn't match. Link format: `https://sensiblebakery.c
 
 ## Updating posts.json (REQUIRED)
 
+Then run `python3 .claude/skills/blog-post/prerender.py` from the repo root. It writes the post list into `blog/index.html` and `blog/recipes.html` as plain HTML (Google's ad and search crawlers don't wait for blog.js) and rebuilds `sitemap.xml`. Skipping it leaves the new post out of the sitemap and the crawlable index.
+
 After writing the post HTML, prepend this entry to `blog/posts.json` so it appears at the top of the index and in sidebar "Latest posts":
 
 ```json
