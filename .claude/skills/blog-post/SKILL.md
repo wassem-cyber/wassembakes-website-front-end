@@ -50,7 +50,7 @@ Copy exactly. Replace `{{placeholders}}`. Keep every class, attribute, and wrapp
   <a href="../index.html" class="logo" aria-label="wassem bakes home"><img src="/assets/logo-horizontal.svg" alt="" style="height:clamp(30px,4.2vw,46px);width:auto;display:block"></a>
   <div class="nav-links">
     <a href="index.html">Blog</a>
-    <a href="https://sensiblebakery.com/collections/all" target="_blank" rel="noopener">Shop</a>
+    <a href="https://sensiblebakery.com/shop/" target="_blank" rel="noopener">Shop</a>
     <a href="https://kitchen.wassembakes.com" target="_blank" rel="noopener">My App</a>
     <a href="../about/index.html">About</a>
     <a href="../index.html#press">Connect</a>
@@ -76,7 +76,7 @@ Copy exactly. Replace `{{placeholders}}`. Keep every class, attribute, and wrapp
       <div class="label">{{short label}}</div>
       <h3>{{one-line product headline}}</h3>
       <p>{{why it fits this post}}</p>
-      <a class="btn" href="https://sensiblebakery.com/{{products/handle OR collections/handle}}">Shop at Sensible &rarr;</a>
+      <a class="btn" href="https://sensiblebakery.com/shop/{{category}}/{{handle}}/ OR /shop/{{category}}/">Shop at Sensible &rarr;</a>
     </div>
   </div>
 </article>
@@ -102,7 +102,7 @@ Copy exactly. Replace `{{placeholders}}`. Keep every class, attribute, and wrapp
     <div class="sb-label">Featured</div>
     <h4>{{product name}}</h4>
     <p>{{short pitch, 1 sentence}}</p>
-    <a class="btn" href="https://sensiblebakery.com/products/{{handle}}">Shop now &rarr;</a>
+    <a class="btn" href="https://sensiblebakery.com/shop/{{category}}/{{handle}}/">Shop now &rarr;</a>
   </div>
   -->
 </aside>
@@ -148,7 +148,7 @@ Two optional slots, use any combo:
 - **`.post-footer .product-cta`** — end-of-post block (default for most posts)
 - **`.sb-block.sb-product`** (commented out in template) — sidebar block, uncomment when using
 
-Don't force a product that doesn't match. Link format: `https://sensiblebakery.com/products/{{handle}}` or `/collections/{{handle}}`.
+Don't force a product that doesn't match. Link format: `https://sensiblebakery.com/shop/{{category}}/{{handle}}/` (product) or `https://sensiblebakery.com/shop/{{category}}/` (category). Open the product on sensiblebakery.com to copy its real URL.
 
 ## Updating posts.json (REQUIRED)
 
