@@ -544,3 +544,7 @@ div.school-print { margin: 0 0 1.4rem; }
   .courses { grid-template-columns: 1fr; }
   .hub-sec h2 { font-size: 1.6rem; }
 }
+.course.is-open .tag{background:var(--orange);border-color:var(--orange)}
+.course h3 a:hover{color:var(--orange)}
+.course .go{margin-top:.9rem;align-self:flex-start;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;padding:.5rem .9rem;border-radius:999px;background:var(--ink);color:var(--paper)}
+.course .go:hover{background:var(--orange);color:var(--ink)}
