@@ -1,0 +1,15 @@
+/* Recipe builder promo, shared by every Baking School page */
+.rb-promo{margin:2.2rem 0;padding:1.4rem 1.4rem 1.3rem;border-radius:10px;background:#1A1714;color:#FAFAF7}
+.rb-promo a.rb-promo-link{display:block;color:#FAFAF7;text-decoration:none;border:0}
+.rb-promo .rb-label{display:block;font-size:.66rem;font-weight:600;text-transform:uppercase;letter-spacing:.2em;color:#FFD451;margin-bottom:.45rem}
+.rb-promo strong{display:block;font-family:"bettoni-variable","Fraunces",Georgia,serif;font-weight:400;font-size:1.45rem;line-height:1.2;margin-bottom:.35rem}
+.rb-promo .rb-text{display:block;font-size:.96rem;line-height:1.5;opacity:.88}
+.rb-promo em{display:inline-block;margin-top:.8rem;font-style:normal;font-weight:600;color:#FF8F1C}
+.rb-promo a.rb-promo-link:hover em{text-decoration:underline}
+.wb-badges{display:flex;flex-wrap:wrap;gap:10px;margin-top:1rem}
+.wb-badges a.wb-badge{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 16px 0 12px;background:#000;border:1px solid #A6A6A6;border-radius:9px;color:#fff;text-decoration:none}
+.wb-badge span{display:flex;flex-direction:column;line-height:1.1;text-align:left}
+.wb-badge small{font-size:10px;letter-spacing:.04em}
+.wb-badge b{font-size:19px;font-weight:600;letter-spacing:-.01em}
+.wb-badges a.wb-badge:hover{border-color:#FF8F1C}
+.g-app + .wb-badges{margin:-1rem 0 2rem}
