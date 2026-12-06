@@ -61,6 +61,23 @@
       pn.innerHTML = html;
       if (!html) pn.hidden = true;
     }
+    // "Lesson 5 of 10" in the kicker, and a Next lesson button once the quiz is passed.
+    var liveAll = lessons.filter(function (l) { return l.live; });
+    var at = liveAll.findIndex(function (l) { return l.slug === here; });
+    var kick = document.querySelector(".guide-kicker span");
+    if (kick && at > -1) kick.innerHTML = "&middot; Lesson " + liveAll[at].n + " of " + liveAll.length;
+    document.addEventListener("wb-quiz-done", function (e) {
+      var d = e.detail || {}, score = document.querySelector("[data-quiz-score]");
+      var old = document.querySelector(".quiz-next");
+      if (old) old.parentNode.removeChild(old);
+      if (!score || at < 0 || d.right < Math.ceil(d.total * 0.7)) return;
+      var nx = liveAll[at + 1];
+      var link = document.createElement("a");
+      link.className = "g-btn quiz-next";
+      link.href = nx ? "/guides/" + nx.slug + "/" : "/guides/";
+      link.innerHTML = nx ? "Next lesson: " + esc(nx.title) + " &rarr;" : "You finished the last lesson. Back to Baking School &rarr;";
+      score.parentNode.insertBefore(link, score.nextSibling);
+    });
   }
 
   // Questions and answers. Uses the same comments service as the blog, keyed
@@ -148,4 +165,24 @@
     });
   }
   labelTables();
+  // "In this lesson" jump menu, built from the lesson's own headings.
+  function jumpMenu() {
+    var body = document.querySelector(".post-body"), after = body && body.querySelector(".quick-answer");
+    if (!after || !document.querySelector(".guide-kicker")) return;
+    var heads = Array.prototype.filter.call(body.querySelectorAll("h2"), function (h) {
+      return !h.closest(".g-tool, .comments, .rb-promo, .g-school");
+    });
+    if (heads.length < 3) return;
+    var quiz = body.querySelector("[data-quiz]");
+    var items = heads.map(function (h, i) {
+      if (!h.id) h.id = "s" + (i + 1);
+      return '<li><a href="#' + h.id + '"><span>' + (i + 1) + "</span>" + esc(h.textContent.trim()) + "</a></li>";
+    });
+    if (quiz) { if (!quiz.id) quiz.id = "quiz"; items.push('<li><a href="#' + quiz.id + '"><span>' + (items.length + 1) + "</span>Quiz: check yourself</a></li>"); }
+    var nav = document.createElement("div");
+    nav.className = "g-jump";
+    nav.innerHTML = '<p class="g-jump-h">In this lesson</p><ol>' + items.join("") + "</ol>";
+    after.parentNode.insertBefore(nav, after.nextSibling);
+  }
+  jumpMenu();
 })();
