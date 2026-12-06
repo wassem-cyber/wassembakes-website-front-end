@@ -198,6 +198,10 @@
 .vc .line s{font-size:.8rem;color:var(--muted)}
 .vc .line select{font:inherit;font-size:.9rem;padding:.5rem .6rem;border-radius:8px;border:1.5px solid var(--orange);background:var(--peach);color:var(--ink);width:100%}
 .vc .rc .lbl{font-size:.8rem;font-weight:600}
+.vc .line select:disabled{border-color:var(--line);background:var(--cream);color:var(--muted);opacity:1;-webkit-text-fill-color:var(--muted)}
+.vc .rc .eggn{background:var(--cream);border-radius:10px;padding:.55rem .7rem;margin:.1rem 0 .3rem}
+.vc .rc .eggn .line{border-top:0;padding-top:0}
+.vc .rc .sect{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:.2rem 0 -.1rem}
 .vc .jobs-intro{max-width:620px;margin:0 0 1rem;font-size:.98rem}
 .vc .jobs3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem}
 .vc .job{background:var(--cream);border-radius:10px;padding:1rem 1.05rem}
@@ -343,17 +347,19 @@ const START={egg:"flax",milk:"soyv",fat:"tub"};
           xan:{t:"Xanthan gum",a:n=>[`${frac(n/4)} tsp xanthan gum`]}};
  const M={self:{t:"Covered by the binder"},apple:{t:"Applesauce",a:n=>[`${frac(n/4)} cup applesauce`]},banana:{t:"Mashed banana",a:n=>[`${frac(n/4)} cup mashed banana`]},pumpkin:{t:"Pumpkin puree",a:n=>[`${frac(n/4)} cup pumpkin puree`]},yog:{t:"Plant yogurt",a:n=>[`${frac(n/4)} cup plant yogurt`]}};
  const L={soda:{t:"Baking soda + vinegar",a:n=>[`${tsp(n)} baking soda`,`${tsp(n*3)} vinegar`]},bp:{t:"Baking powder",a:n=>[`${tsp(n)} baking powder`]},aqua:{t:"Aquafaba",a:n=>[`${frac(n/4)} cup aquafaba`]}};
- const sel=(id,obj,v,lab)=>`<div class="line"><span class="lbl">${lab}</span><select id="${id}" aria-label="${lab}">${Object.entries(obj).map(([k,o])=>`<option value="${k}" ${k===v?"selected":""}>${o.t}</option>`).join("")}</select></div>`;
+ const sel=(id,obj,v,lab,dis)=>`<div class="line"><span class="lbl">${lab}</span><select id="${id}" aria-label="${lab}"${dis?" disabled":""}>${Object.entries(obj).map(([k,o])=>`<option value="${k}" ${k===v?"selected":""}>${o.t}</option>`).join("")}</select></div>`;
  function render(){const n=st.n;
-  if(st.m==="self"&&!B[st.b].wet)st.m="apple";
+  const wet=!!B[st.b].wet;
+  if(wet)st.m="self";else if(st.m==="self")st.m="apple";
   const lines=[...B[st.b].a(n),...(st.m==="self"?[]:M[st.m].a(n)),...L[st.l].a(n)];
   let note=`${B[st.b].t} for binding, ${st.m==="self"?"its water for moisture":M[st.m].t.toLowerCase()+" for moisture"}, ${L[st.l].t.toLowerCase()} for lift.`;
   if(st.b==="flax"||st.b==="chia")note+=" Let it gel 10 minutes first.";
   if(st.l==="soda")note+=" Add the vinegar last.";
   if(n>2&&st.b==="flax")note+=" More than 2 flax eggs gets dense and tastes of flax; try chia or psyllium for big batches.";
   el.innerHTML=`<div class="card"><p class="ttl">Your egg swap</p>
-   <div class="line"><span class="lbl">Eggs</span><select id="ec-n" aria-label="How many eggs">${[1,2,3,4,5,6].map(i=>`<option ${i===n?"selected":""}>${i}</option>`).join("")}</select></div>
-   ${sel("ec-b",B,st.b,"Binding")}${sel("ec-m",Object.fromEntries(Object.entries(M).filter(([k])=>k!=="self"||B[st.b].wet)),st.m,"Moisture")}${sel("ec-l",L,st.l,"Lift")}
+   <div class="eggn"><div class="line"><span class="lbl">Eggs</span><select id="ec-n" aria-label="How many eggs">${[1,2,3,4,5,6].map(i=>`<option ${i===n?"selected":""}>${i}</option>`).join("")}</select></div></div>
+   <p class="sect">Replace them with</p>
+   ${sel("ec-b",B,st.b,"Binding")}${sel("ec-m",wet?{self:M.self}:Object.fromEntries(Object.entries(M).filter(([k])=>k!=="self")),st.m,"Moisture",wet)}${sel("ec-l",L,st.l,"Lift")}
    <div class="line" style="border-top:1.5px solid var(--ink);margin-top:.2rem"><s>${n} egg${n>1?"s":""}</s><span class="out">${lines[0]}</span></div>
    ${lines.slice(1).map(t=>`<div class="line"><span></span><span class="out">${t}</span></div>`).join("")}
   </div><p class="fact">${note}</p>`;
