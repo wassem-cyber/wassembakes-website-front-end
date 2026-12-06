@@ -211,6 +211,18 @@
 .vc .job ul{list-style:none;margin:0;padding:0}
 .vc .job li{padding:.45rem 0;border-top:1px dashed var(--line);font-size:.86rem;font-variant-numeric:tabular-nums}
 .vc .job li b{display:block;font-weight:600;font-size:.9rem}
+.vc .jump{margin:2rem 0 0;background:var(--cream);border-radius:10px;padding:1rem 1.2rem}
+.vc .jump-h{margin:0 0 .5rem;font-size:.68rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.vc .jump ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:.1rem 1.2rem}
+.vc .jump a{display:flex;gap:.6rem;align-items:baseline;padding:.35rem 0;color:var(--ink);text-decoration:none;font-weight:500}
+.vc .jump a span{font-family:var(--display);color:var(--orange);font-size:1.15rem;min-width:1ch}
+.vc .jump a:hover{color:var(--orange)}
+.vc .sub-h{font-family:var(--display);font-weight:400;font-size:1.4rem;margin:2rem 0 .4rem}
+.vc .more{margin:1rem 0 0;font-size:.92rem}
+.vc .more a,.vc .next a{font-weight:600;color:var(--ink);text-decoration:none;border-bottom:1.5px solid var(--orange)}
+.vc .more span{color:var(--muted);font-size:.86rem}
+.vc .next{margin:1.6rem 0 0;text-align:right;font-size:.95rem}
+.vc [id]{scroll-margin-top:9rem}
 @media (max-width:700px){.vc .jobs3{grid-template-columns:1fr}}
 
 .vc{max-width:860px;margin:0 auto;padding:max(9rem,calc(var(--nav-h,0px) + 2rem)) 1.5rem 4rem;font-family:var(--body);color:var(--ink);line-height:1.55}
@@ -229,11 +241,19 @@
     <div><b>Plant milk</b>Soy: highest protein, closest to dairy. Almond and rice bake up dry.</div>
   </div>
 
-  <div class="sec"><h2>Veganize a muffin</h2><span>Lesson 6 tool</span></div>
-  <div class="rc" id="vm"></div>
+  <div class="jump" role="navigation" aria-label="Lessons in this course">
+    <p class="jump-h">In this course</p>
+    <ol>
+      <li><a href="#eggs"><span>1</span>Replacing eggs</a></li>
+      <li><a href="#milks"><span>2</span>Plant milks</a></li>
+      <li><a href="#butter"><span>3</span>Vegan butter and fat</a></li>
+      <li><a href="#cream"><span>4</span>Cream, yogurt and condensed milk</a></li>
+      <li><a href="#shine"><span>5</span>Shine without egg wash</a></li>
+      <li><a href="#veganize"><span>6</span>Veganize any recipe</a></li>
+    </ol>
+  </div>
 
-
-  <div class="sec" id="eggs"><h2>What eggs do</h2><span>Lesson 1</span></div>
+  <div class="sec" id="eggs"><h2>Replacing eggs</h2><span>Lesson 1</span></div>
   <p class="jobs-intro">Every egg does 3 jobs at once. Replace only the job your recipe is missing, or all 3 to replace the egg. Amounts are per egg.</p>
   <div class="jobs3">
     <div class="job"><h3>Binding</h3><p>Holds the batter together so it doesn't crumble.</p><ul>
@@ -252,20 +272,83 @@
       <li><b>Aquafaba</b>1/4 cup, also binds</li></ul></div>
   </div>
 
-  <div class="sec"><h2>Replace all 3</h2><span>Build your swap</span></div>
+  <h3 class="sub-h">Replace all 3</h3>
   <p class="jobs-intro">Pick one ingredient for each job. Flax and chia already bring their own water, so they cover moisture too.</p>
   <div class="rc" id="ec"></div>
+  <p class="next"><a href="#milks">Next: Plant milks &rarr;</a></p>
 
-  <div class="sec"><h2>Lessons</h2><span>More coming soon</span></div>
-  <ol class="lessons">
-    <li><span class="n">1</span><div><h3><a class="row" href="#eggs">Replacing eggs</a></h3><p>Flax 1 Tbsp + 3 Tbsp water, rest 5 to 10 min. Max 2 flax eggs per recipe. 1 tsp soda + 1 Tbsp vinegar = 1 egg of lift.</p><a class="toy" href="#ec">Tool: egg replacer calculator</a></div></li>
-    <li><span class="n">2</span><div><h3><a class="row" href="/blog/make-your-own-oat-milk">Plant milks</a></h3><p>Soy for baking. Curdle 1 cup with vinegar for buttermilk. Homemade oat milk: 90 g oats to 960 ml cold water, blend 30 to 45 seconds.</p></div></li>
-    <li><span class="n">3</span><div><h3><a class="row" href="/blog/vegan-baking-tips-from-a-pro">Vegan butter and fat</a></h3><p>70% fat vs 80%, so it spreads faster. Softens in about half the time. Same amount as the recipe, never less.</p></div></li>
-    <li><span class="n">4</span><div><h3><a class="row" href="/blog/whippable-vegan-heavy-cream">Cream, yogurt and condensed milk</a></h3><p>Heavy cream: 40% refined coconut oil, 59% soy milk, 0.5% lecithin. Yogurt: 400 g coconut milk, 8 g psyllium, 14 g cider vinegar.</p></div></li>
-    <li><span class="n">5</span><div><h3><a class="row" href="/guides/egg-wash/">Shine without egg wash</a></h3><p>11 washes tested on identical rolls. Best: maple syrup + olive oil, 1:1. Worst: aquafaba and oat milk.</p></div></li>
-    <li><span class="n">6</span><div><h3><a class="row" href="/guides/vegan-baking/veganize-anything-chart/">Veganize any recipe</a></h3><p>Swap one ingredient at a time and bake a test batch before the next swap.</p><a class="toy" href="#vm">Tool: veganize a muffin</a></div></li>
-  </ol>
-  <p style="margin:1.2rem 0 0"><a href="/guides/vegan-baking/veganize-anything-chart/" style="font-weight:600;border-bottom:1.5px solid var(--orange)">The veganize anything chart &rarr;</a><br><span style="font-size:.86rem;color:var(--muted)">What milk, butter, eggs and cream are made of, and the vegan build that matches each one.</span></p>
+  <div class="sec" id="milks"><h2>Plant milks</h2><span>Lesson 2</span></div>
+  <p class="jobs-intro">Milk brings protein, fat and water. The closer a plant milk gets to dairy on protein, the better it bakes.</p>
+  <div class="jobs3">
+    <div class="job"><h3>Soy milk</h3><p>Use this one for baking.</p><ul>
+      <li><b>Highest protein</b>Behaves the most like dairy</li>
+      <li><b>Curdles best</b>Best for vegan buttermilk</li></ul></div>
+    <div class="job"><h3>Vegan buttermilk</h3><p>For any recipe that calls for buttermilk.</p><ul>
+      <li><b>1 Tbsp vinegar</b>per 1 cup (240 g) plant milk</li>
+      <li><b>Rest 5 to 10 min</b>It thickens and curdles. That&rsquo;s what you want.</li></ul></div>
+    <div class="job"><h3>Homemade oat milk</h3><p>Cold, short, gentle, or it goes slimy.</p><ul>
+      <li><b>90 g oats</b>to 960 ml cold water, plus ice</li>
+      <li><b>Blend 30 to 45 sec</b>Never longer</li>
+      <li><b>Strain, don&rsquo;t squeeze</b>Squeezing pushes the starch through</li></ul></div>
+  </div>
+  <p class="more">Almond and rice milk are too thin, so bakes come out dry and crumbly. <a href="/blog/make-your-own-oat-milk">Make any plant milk at home &rarr;</a></p>
+  <p class="next"><a href="#butter">Next: Vegan butter and fat &rarr;</a></p>
+
+  <div class="sec" id="butter"><h2>Vegan butter and fat</h2><span>Lesson 3</span></div>
+  <p class="jobs-intro">Dairy butter is about 80% fat. Vegan butter is about 70%, so it has more water. It melts faster and spreads more in the oven.</p>
+  <div class="jobs3">
+    <div class="job"><h3>Buy stick or block</h3><p>Never the tub.</p><ul>
+      <li><b>Tub butter</b>Even more water, spreads the most</li></ul></div>
+    <div class="job"><h3>Soften it for less time</h3><p>It warms up fast.</p><ul>
+      <li><b>About half the time</b>of dairy butter before creaming</li></ul></div>
+    <div class="job"><h3>Don&rsquo;t cut the fat</h3><p>Fat equals flavor.</p><ul>
+      <li><b>Same amount</b>as the recipe, never less</li></ul></div>
+  </div>
+  <p class="more"><a href="/blog/vegan-baking-tips-from-a-pro">My everyday vegan baking tips &rarr;</a></p>
+  <p class="next"><a href="#cream">Next: Cream, yogurt and condensed milk &rarr;</a></p>
+
+  <div class="sec" id="cream"><h2>Cream, yogurt and condensed milk</h2><span>Lesson 4</span></div>
+  <p class="jobs-intro">Build each one from fat, protein and water, the same way the dairy version is made. Amounts by weight.</p>
+  <div class="jobs3">
+    <div class="job"><h3>Heavy cream</h3><p>Whips, holds, doesn&rsquo;t split. 500 g.</p><ul>
+      <li><b>200 g refined coconut oil</b>40%</li>
+      <li><b>295 g soy milk</b>59%, unsweetened, high protein</li>
+      <li><b>2.5 g sunflower lecithin</b>Holds fat and water together</li>
+      <li><b>0.75 g xanthan + 1.75 g salt</b>Stream the oil in over 30 to 45 sec, chill 4 hr</li></ul></div>
+    <div class="job"><h3>Yogurt for baking</h3><p>Ready in 10 minutes, no culturing.</p><ul>
+      <li><b>400 g coconut milk</b>Canned, full fat</li>
+      <li><b>8 g psyllium husk</b>Whisk in first, no clumps</li>
+      <li><b>14 g cider vinegar</b>Gives tang and lift with soda</li></ul></div>
+    <div class="job"><h3>Condensed milk</h3><p>About 220 g.</p><ul>
+      <li><b>400 g coconut milk + 150 g sugar</b>Pinch of salt</li>
+      <li><b>Simmer at 180 to 200&deg;F</b>Stir every few minutes</li>
+      <li><b>Reduce to 40% of the weight</b>30 to 45 min. Thickens as it cools.</li></ul></div>
+  </div>
+  <p class="more"><a href="/blog/whippable-vegan-heavy-cream">Cream</a> &middot; <a href="/blog/diy-yogurt-substitute">Yogurt</a> &middot; <a href="/blog/vegan-sweetened-condensed-milk">Condensed milk</a> &middot; <a href="/blog/make-coconut-yogurt-at-home">Real coconut yogurt</a></p>
+  <p class="next"><a href="#shine">Next: Shine without egg wash &rarr;</a></p>
+
+  <div class="sec" id="shine"><h2>Shine without egg wash</h2><span>Lesson 5</span></div>
+  <p class="jobs-intro">I brushed 11 washes on identical rolls. Here&rsquo;s how they ranked.</p>
+  <div class="jobs3">
+    <div class="job"><h3>Best</h3><p>Use these.</p><ul>
+      <li><b>Maple + olive oil, 1:1</b>Best browning and shine. My go-to.</li>
+      <li><b>Oil or vegan butter</b>Shiniest, a little less brown</li>
+      <li><b>Maple syrup</b>Browns well, a little dull</li></ul></div>
+    <div class="job"><h3>Okay</h3><p>If you have to.</p><ul>
+      <li><b>Soy milk</b>Dark but dull</li>
+      <li><b>Milk + oil</b>Light browning, barely shiny</li>
+      <li><b>Aquafaba + maple</b>Browns, still light</li></ul></div>
+    <div class="job"><h3>Skip</h3><p>No color, no shine.</p><ul>
+      <li><b>Oat milk</b>Barely browns</li>
+      <li><b>Aquafaba</b>Alone or with milk</li></ul></div>
+  </div>
+  <p class="more"><a href="/guides/egg-wash/">The vegan egg wash guide &rarr;</a></p>
+  <p class="next"><a href="#veganize">Next: Veganize any recipe &rarr;</a></p>
+
+  <div class="sec" id="veganize"><h2>Veganize any recipe</h2><span>Lesson 6 &middot; Final project</span></div>
+  <p class="jobs-intro">Put it all together. Swap one ingredient at a time and bake a test batch before the next swap. Try it on a muffin.</p>
+  <div class="rc" id="vm"></div>
+  <p class="more"><a href="/guides/vegan-baking/veganize-anything-chart/">The veganize anything chart &rarr;</a><br><span>What milk, butter, eggs and cream are made of, and the vegan build that matches each one.</span></p>
 
   <div class="rb-promo">
   <a class="rb-promo-link" href="/recipe-builder/">
