@@ -262,8 +262,8 @@
       <li><b>Pumpkin puree</b>1/4 cup</li>
       <li><b>Plant yogurt</b>1/4 cup</li></ul></div>
     <div class="job"><h3>Lift</h3><p>Traps air and helps the bake rise.</p><ul>
-      <li><b>Baking soda + vinegar</b>1 tsp + 1 Tbsp</li>
-      <li><b>Baking powder</b>1 tsp</li>
+      <li><b>Baking soda + vinegar</b>1/4 tsp + 1 Tbsp</li>
+      <li><b>Baking powder</b>1/2 tsp</li>
       <li><b>Aquafaba</b>1/4 cup, also binds</li></ul></div>
   </div>
 
@@ -369,11 +369,11 @@
 const OPT={
  egg:{name:"Eggs",orig:"2 eggs",o:[
   {id:"egg",t:"Eggs",ref:1,r:1,m:1,h:1},
-  {id:"combo",t:"Flax + soda + vinegar",r:1,m:.97,h:.96,f:"<b>Flax + soda + vinegar:</b> 2 Tbsp flax + 6 Tbsp water, plus 2 tsp soda + 2 Tbsp vinegar. Covers binding, moisture and lift.",good:1},
+  {id:"combo",t:"Flax + soda + vinegar",r:1,m:.97,h:.96,f:"<b>Flax + soda + vinegar:</b> 2 Tbsp flax + 6 Tbsp water, plus 1/2 tsp soda + 2 Tbsp vinegar. Covers binding, moisture and lift.",good:1},
   {id:"flax",t:"Flax only",r:.82,m:.95,h:.95,f:"<b>Flax only:</b> binds and holds water, but no lift. Denser crumb."},
   {id:"apple",t:"Applesauce",r:.66,m:1,h:.72,f:"<b>Applesauce:</b> 1/4 cup per egg. Water, no structure. Low dome."},
   {id:"aqua",t:"Aquafaba",r:.92,m:.82,h:.88,f:"<b>Aquafaba:</b> 1/4 cup per egg. Binds and lifts. Drier than flax.",good:1},
-  {id:"soda",t:"Soda + vinegar",r:1,m:.7,h:.45,f:"<b>Soda + vinegar:</b> 1 tsp + 1 Tbsp per egg. Lift only, so it crumbles."}]},
+  {id:"soda",t:"Soda + vinegar",r:1,m:.7,h:.45,f:"<b>Soda + vinegar:</b> 1/4 tsp + 1 Tbsp per egg. Lift only, so it crumbles."}]},
  milk:{name:"Milk",orig:"1 cup milk",o:[
   {id:"milk",t:"Dairy milk",ref:1,r:1,m:1,h:1},
   {id:"soyv",t:"Soy + vinegar",r:1.06,m:1.05,h:1,f:"<b>Soy + vinegar:</b> curdles like buttermilk. The acid feeds the baking soda.",good:1},
@@ -436,7 +436,7 @@ const START={egg:"flax",milk:"soyv",fat:"tub"};
           psy:{t:"Psyllium husk",a:n=>[`${tsp(n)} psyllium husk`,`${n*3} Tbsp water`],wet:1},
           xan:{t:"Xanthan gum",a:n=>[`${frac(n/4)} tsp xanthan gum`]}};
  const M={self:{t:"Covered by the binder"},apple:{t:"Applesauce",a:n=>[`${frac(n/4)} cup applesauce`]},banana:{t:"Mashed banana",a:n=>[`${frac(n/4)} cup mashed banana`]},pumpkin:{t:"Pumpkin puree",a:n=>[`${frac(n/4)} cup pumpkin puree`]},yog:{t:"Plant yogurt",a:n=>[`${frac(n/4)} cup plant yogurt`]}};
- const L={soda:{t:"Baking soda + vinegar",a:n=>[`${tsp(Math.min(n/4,1))} baking soda`,`${tsp(Math.min(n,3))} vinegar`]},bp:{t:"Baking powder",a:n=>[`${tsp(Math.min(n/2,2))} baking powder`]},aqua:{t:"Aquafaba",a:n=>[`${frac(n/4)} cup aquafaba`]}};
+ const L={soda:{t:"Baking soda + vinegar",a:n=>[`${tsp(Math.min(n/4,1))} baking soda`,`${tsp(Math.min(n,4)*3)} vinegar`]},bp:{t:"Baking powder",a:n=>[`${tsp(Math.min(n/2,2))} baking powder`]},aqua:{t:"Aquafaba",a:n=>[`${frac(n/4)} cup aquafaba`]}};
  const sel=(id,obj,v,lab,dis)=>`<div class="line"><span class="lbl">${lab}</span><select id="${id}" aria-label="${lab}"${dis?" disabled":""}>${Object.entries(obj).map(([k,o])=>`<option value="${k}" ${k===v?"selected":""}>${o.t}</option>`).join("")}</select></div>`;
  function render(){const n=st.n;
   if(n>2&&st.b==="flax")st.b="chia";
