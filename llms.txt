@@ -7,7 +7,7 @@
 - [Home](https://wassembakes.com/): Featured posts, recent recipes, and an introduction to Wassem
 - [About](https://wassembakes.com/about/): About Wassem Moarsi and the bakery
 - [Blog](https://wassembakes.com/blog/): All recipes, baking tips, and guides
-- [Baking School](https://wassembakes.com/guides/): A free baking course, one chart-based lesson at a time
+- [Baking School](https://wassembakes.com/guides/): A baking course, one chart-based lesson at a time
 - [Gluten-Free Flours](https://wassembakes.com/guides/gluten-free-flour-chart/): Chart of what every gluten-free flour and starch does next to the wheat flours they replace, a gluten-free flour blend calculator, and how to swap one flour for another
 - [Binders](https://wassembakes.com/guides/baking-binders-chart/): Chart of baking binders (gluten, eggs, xanthan gum, psyllium husk, flax, chia) with how much to use by bake, psyllium gel ratios, flax egg ratio and a binder calculator
 - [Fats and Oils](https://wassembakes.com/guides/baking-fats-and-oils-chart/): Chart of baking fats (butter, vegan butter, oil, coconut oil, shortening) with fat content and melting points, how much fat each bake needs, and a butter to oil swap calculator
