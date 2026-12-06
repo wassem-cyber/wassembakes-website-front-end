@@ -57,6 +57,9 @@
   // --- Page --------------------------------------------------------------
   var here = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").split("/").pop() || "";
   var isHub = here === "guides";
+  // One-page courses with a single quiz for the whole course.
+  var isCourse = here === "vegan-baking";
+  var unit = isCourse ? "course" : "lesson";
   var lessons = [];
   var live = function () { return lessons.filter(function (l) { return l.live; }); };
   var doneCount = function () { return live().filter(function (l) { return passed(l.slug); }).length; };
@@ -107,9 +110,9 @@
     var n = live().length, d = doneCount(), all = n > 0 && d === n, next = nextUp(), cur = current();
     var html = '<div class="g-tool-label">Your Baking School</div>';
     if (isHub) html += "<h3>" + (all ? "You finished Baking School." : d ? "Welcome back." : "You're in.") + "</h3>";
-    else html += "<h3>" + (passed(here) ? "Lesson done." : "Pass the quiz to finish this lesson.") + "</h3>";
-    html += bar();
-    if (!isHub && !passed(here)) html += "<p>Get " + Math.ceil(PASS * 10) + " of 10 right on the quiz above and this lesson is checked off.</p>";
+    else html += "<h3>" + (passed(here) ? (isCourse ? "Course done." : "Lesson done.") : "Pass the quiz to finish this " + unit + ".") + "</h3>";
+    if (!isCourse) html += bar();
+    if (!isHub && !passed(here)) html += "<p>Get " + Math.ceil(PASS * 10) + " of 10 right on the quiz above and this " + unit + " is checked off.</p>";
     html += '<div class="school-actions">';
     if (!isHub && cur && cur.pdf) html += '<a class="g-btn" href="/guides/print/' + cur.slug + '.pdf" target="_blank" rel="noopener">Print this chart (PDF)</a>';
     if (next) html += '<a class="g-btn' + (!isHub && cur && cur.pdf ? " ghost" : "") + '" href="/guides/' + next.slug + '/">' + (isHub ? (d ? "Pick up where you left off: " : "Start with: ") : "Next up: ") + esc(next.title) + " &rarr;</a>";
@@ -149,6 +152,9 @@
       var ok = passed(slug);
       li.classList.toggle("is-done", ok);
       if (tag) tag.innerHTML = ok ? "Done &#10003;" : "Start lesson &rarr;";
+    });
+    $$(".course.is-open a.go[href='/guides/vegan-baking/']").forEach(function (a) {
+      if (passed("vegan-baking")) a.innerHTML = "Done &#10003;";
     });
     $$("[data-lesson-list] li").forEach(function (li) {
       var a = $("a", li);
