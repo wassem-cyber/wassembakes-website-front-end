@@ -42,7 +42,7 @@
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,300;1,9..144,400&family=Inter+Tight:wght@400;500;600&display=swap"></noscript>
 <link rel="preload" as="style" href="https://use.typekit.net/vqu6uma.css" onload="this.onload=null;this.rel='stylesheet'"><noscript><link rel="stylesheet" href="https://use.typekit.net/vqu6uma.css"></noscript>
 <link rel="stylesheet" href="/blog/blog.css">
-<link rel="stylesheet" href="/guides/guides.css?v=28">
+<link rel="stylesheet" href="/guides/guides.css?v=29">
 <style>
 @media (max-width: 700px){
   nav{gap:.5rem;}
@@ -69,7 +69,7 @@
 </nav>
 
 <header class="blog-header">
-  <h1>Baking School, <em>on the house.</em></h1>
+  <h1>Baking School, <em>from my bakery.</em></h1>
   <p class="tagline">Everything I've learned in 20 years of running a bakery, one lesson at a time.</p>
 </header>
 
@@ -79,12 +79,29 @@
   <div class="hub-how">
     <div><strong>Go in order</strong>Each lesson builds on the one before it, from flour to the finished bake.</div>
     <div><strong>Or jump in</strong>Need one number? Every lesson stands on its own.</div>
-    <div><strong>Save your place</strong>Join below. I'll save the lessons you finish and unlock the printable charts.</div>
   </div>
+
+  <div class="hub-sec"><h2>Courses</h2><span>2 open now</span></div>
+  <ul class="courses">
+    <li class="course is-open">
+      <span class="tag">10 lessons</span>
+      <h3><a href="#essentials">The essentials</a></h3>
+      <p>What every ingredient does, and the numbers behind a good bake.</p>
+      <ul><li>Flours and binders</li><li>Fats and sugars</li><li>Leaveners and pH</li><li>Temperatures and storage</li></ul>
+      <a class="go" href="#essentials">Start course &darr;</a>
+    </li>
+    <li class="course is-open">
+      <span class="tag">6 lessons</span>
+      <h3><a href="/guides/vegan-baking/">Vegan baking</a></h3>
+      <p>Bake without eggs, butter or milk, and nobody can tell.</p>
+      <ul><li>Egg replacers</li><li>Plant milks and butters</li><li>Vegan cream and yogurt</li><li>Swapping a regular recipe</li></ul>
+      <a class="go" href="/guides/vegan-baking/">Start course &rarr;</a>
+    </li>
+  </ul>
 
 
   <div class="g-tool g-school" id="school" data-school></div>
-  <div class="hub-sec"><h2>The essentials</h2><span>10 lessons</span></div>
+  <div class="hub-sec" id="essentials" style="scroll-margin-top:96px"><h2>The essentials</h2><span>10 lessons</span></div>
   <ol class="lessons">
     <li class="lesson is-live">
       <span class="num">1</span>
@@ -142,13 +159,6 @@
   <div class="hub-sec"><h2>More courses</h2><span>Coming soon</span></div>
   <p class="hub-soon-intro">I'm writing these next. Join above and I'll let you know when each one opens.</p>
   <ul class="courses">
-    <li class="course is-open">
-      <span class="tag">Open now</span>
-      <h3><a href="/guides/vegan-baking/">Vegan baking</a></h3>
-      <p>Bake without eggs, butter or milk, and nobody can tell.</p>
-      <ul><li>Egg replacers</li><li>Plant milks and butters</li><li>Vegan cream and yogurt</li><li>Swapping a regular recipe</li></ul>
-      <a class="go" href="/guides/vegan-baking/">Start course &rarr;</a>
-    </li>
     <li class="course">
       <span class="tag">Coming soon</span>
       <h3>Gluten-free baking</h3>
@@ -229,7 +239,7 @@
   </div>
 </footer>
 
-<script src="/guides/guides.js?v=26" defer></script>
+<script src="/guides/guides.js?v=27" defer></script>
 <script src="/guides/school.js?v=27" defer></script>
 </body>
 </html>
