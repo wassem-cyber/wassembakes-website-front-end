@@ -148,6 +148,8 @@ Two optional slots, use any combo:
 - **`.post-footer .product-cta`** — end-of-post block (default for most posts)
 - **`.sb-block.sb-product`** (commented out in template) — sidebar block, uncomment when using
 
+**Every link to sensiblebakery.com carries tracking tags** so the bakery can see which post drives orders: append `?utm_source=wassembakes&amp;utm_medium=referral&amp;utm_campaign=blog-{{slug}}` to each one (nav, product block and footer).
+
 Don't force a product that doesn't match. Link format: `https://sensiblebakery.com/shop/{{category}}/{{handle}}/` (product) or `https://sensiblebakery.com/shop/{{category}}/` (category). Open the product on sensiblebakery.com to copy its real URL.
 
 ## Updating posts.json (REQUIRED)
