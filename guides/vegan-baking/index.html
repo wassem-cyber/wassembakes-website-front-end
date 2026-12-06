@@ -223,6 +223,17 @@
 .vc .more span{color:var(--muted);font-size:.86rem}
 .vc .next{margin:1.6rem 0 0;text-align:right;font-size:.95rem}
 .vc [id]{scroll-margin-top:9rem}
+/* "Next lesson" links: hidden while the course is one page. Delete this rule to bring them back for a page-by-page version. */
+.vc .next{display:none}
+.vc .reads{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:.6rem;margin:1rem 0 0}
+.vc a.read{display:flex;align-items:center;gap:.8rem;padding:.55rem .8rem .55rem .55rem;border:1.5px solid var(--line);border-radius:10px;background:var(--paper);color:var(--ink);text-decoration:none}
+.vc a.read:hover{border-color:var(--orange)}
+.vc a.read img{width:56px;height:56px;border-radius:7px;object-fit:cover;flex:none}
+.vc a.read span{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.25}
+.vc a.read:not(:has(img)) span{padding-left:.4rem}
+.vc a.read small{font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vc a.read b{font-weight:600;font-size:.95rem}
+.vc a.read i{font-style:normal;font-size:1.1rem;color:var(--orange)}
 @media (max-width:700px){.vc .jobs3{grid-template-columns:1fr}}
 
 .vc{max-width:860px;margin:0 auto;padding:max(9rem,calc(var(--nav-h,0px) + 2rem)) 1.5rem 4rem;font-family:var(--body);color:var(--ink);line-height:1.55}
@@ -286,7 +297,10 @@
       <li><b>Blend 30 to 45 sec</b>Never longer</li>
       <li><b>Strain, don&rsquo;t squeeze</b>Squeezing pushes the starch through</li></ul></div>
   </div>
-  <p class="more">Almond and rice milk are too thin, so bakes come out dry and crumbly. <a href="/blog/make-your-own-oat-milk">Make any plant milk at home &rarr;</a></p>
+  <p class="more">Almond and rice milk are too thin, so bakes come out dry and crumbly.</p>
+  <div class="reads">
+    <a class="read" href="/blog/make-your-own-oat-milk"><img src="/blog/images/make-your-own-oat-milk-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Make any plant milk at home</b></span><i aria-hidden="true">&#8599;</i></a>
+  </div>
   <p class="next"><a href="#butter">Next: Vegan butter and fat &rarr;</a></p>
 
   <div class="sec" id="butter"><h2>Vegan butter and fat</h2><span>Lesson 3</span></div>
@@ -299,7 +313,9 @@
     <div class="job"><h3>Don&rsquo;t cut the fat</h3><p>Fat equals flavor.</p><ul>
       <li><b>Same amount</b>as the recipe, never less</li></ul></div>
   </div>
-  <p class="more"><a href="/blog/vegan-baking-tips-from-a-pro">My everyday vegan baking tips &rarr;</a></p>
+  <div class="reads">
+    <a class="read" href="/blog/vegan-baking-tips-from-a-pro"><img src="/blog/images/vegan-tips-whoopie-pies-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>My everyday vegan baking tips</b></span><i aria-hidden="true">&#8599;</i></a>
+  </div>
   <p class="next"><a href="#cream">Next: Cream, yogurt and condensed milk &rarr;</a></p>
 
   <div class="sec" id="cream"><h2>Cream, yogurt and condensed milk</h2><span>Lesson 4</span></div>
@@ -319,7 +335,12 @@
       <li><b>Simmer at 180 to 200&deg;F</b>Stir every few minutes</li>
       <li><b>Reduce to 40% of the weight</b>30 to 45 min. Thickens as it cools.</li></ul></div>
   </div>
-  <p class="more"><a href="/blog/whippable-vegan-heavy-cream">Cream</a> &middot; <a href="/blog/diy-yogurt-substitute">Yogurt</a> &middot; <a href="/blog/vegan-sweetened-condensed-milk">Condensed milk</a> &middot; <a href="/blog/make-coconut-yogurt-at-home">Real coconut yogurt</a></p>
+  <div class="reads">
+    <a class="read" href="/blog/whippable-vegan-heavy-cream"><img src="/blog/images/vegan-cream-whisk-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Whippable heavy cream</b></span><i aria-hidden="true">&#8599;</i></a>
+    <a class="read" href="/blog/diy-yogurt-substitute"><img src="/blog/images/diy-yogurt-substitute-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Yogurt substitute for baking</b></span><i aria-hidden="true">&#8599;</i></a>
+    <a class="read" href="/blog/vegan-sweetened-condensed-milk"><img src="/blog/images/vegan-condensed-milk-hero-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Sweetened condensed milk</b></span><i aria-hidden="true">&#8599;</i></a>
+    <a class="read" href="/blog/make-coconut-yogurt-at-home"><img src="/blog/images/coconut-yogurt-hero-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Coconut yogurt at home</b></span><i aria-hidden="true">&#8599;</i></a>
+  </div>
   <p class="next"><a href="#shine">Next: Shine without egg wash &rarr;</a></p>
 
   <div class="sec" id="shine"><h2>Shine without egg wash</h2><span>Lesson 5</span></div>
@@ -337,13 +358,17 @@
       <li><b>Oat milk</b>Barely browns</li>
       <li><b>Aquafaba</b>Alone or with milk</li></ul></div>
   </div>
-  <p class="more"><a href="/guides/egg-wash/">The vegan egg wash guide &rarr;</a></p>
+  <div class="reads">
+    <a class="read" href="/guides/egg-wash/"><img src="/blog/images/egg-wash-tray-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Open the guide</small><b>The vegan egg wash guide</b></span><i aria-hidden="true">&#8599;</i></a>
+  </div>
   <p class="next"><a href="#veganize">Next: Veganize any recipe &rarr;</a></p>
 
   <div class="sec" id="veganize"><h2>Veganize any recipe</h2><span>Lesson 6 &middot; Final project</span></div>
   <p class="jobs-intro">Put it all together. Swap one ingredient at a time and bake a test batch before the next swap. Try it on a muffin.</p>
   <div class="rc" id="vm"></div>
-  <p class="more"><a href="/guides/vegan-baking/veganize-anything-chart/">The veganize anything chart &rarr;</a><br><span>What milk, butter, eggs and cream are made of, and the vegan build that matches each one.</span></p>
+  <div class="reads">
+    <a class="read" href="/guides/vegan-baking/veganize-anything-chart/"><span><small>Open the chart</small><b>The veganize anything chart</b></span><i aria-hidden="true">&#8599;</i></a>
+  </div>
 
   <div class="rb-promo">
   <a class="rb-promo-link" href="/recipe-builder/">
