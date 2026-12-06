@@ -548,3 +548,13 @@ div.school-print { margin: 0 0 1.4rem; }
 .course h3 a:hover{color:var(--orange)}
 .course .go{margin-top:.9rem;align-self:flex-start;font-size:.7rem;font-weight:600;text-transform:uppercase;letter-spacing:.16em;padding:.5rem .9rem;border-radius:999px;background:var(--ink);color:var(--paper)}
 .course .go:hover{background:var(--orange);color:var(--ink)}
+/* Course cards: status and topics are plain labels, not buttons; open cards are clickable as a whole */
+.course .tag,.course.is-open .tag{padding:0;border:0;border-radius:0;background:none;color:var(--muted,rgba(26,23,20,.6))}
+.course.is-open .tag{color:var(--orange)}
+.course ul{gap:0;display:block;font-size:.85rem;line-height:1.6;opacity:.8}
+.course ul li{display:inline;padding:0;border-radius:0;background:none;font-size:inherit}
+.course ul li+li::before{content:" · "}
+.course.is-open{position:relative;cursor:pointer}
+.course.is-open h3 a::after{content:"";position:absolute;inset:0;border-radius:8px}
+.course.is-open .go{position:relative;z-index:1}
+.course.is-open:hover h3 a{color:var(--orange)}
