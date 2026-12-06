@@ -12,7 +12,7 @@
     ["muffins or a quick bread", [PWD, 3, 4, 4], [SODA, 0.5, 1, 6], "Use the soda when there's banana, applesauce or yogurt."],
     ["pancakes or waffles", [PWD, 4, 5, 4], null, "The most lift. A thin batter needs it."],
     ["scones or biscuits", [PWD, 4, 6, 4], null, "For a tall, layered jump."],
-    ["cookies", [PWD, 1, 2, 4], [SODA, 0.5, 1, 6], "The soda needs brown sugar or molasses. It gives spread and color."],
+    ["cookies", [PWD, 0, 2, 4], [SODA, 0.5, 1, 6], "The soda needs brown sugar or molasses. It gives spread and color. My chocolate chip cookies use soda only."],
     ["brownies or blondies", [PWD, 0.5, 1, 4], null, "Dense on purpose. Keep the lift small."],
     ["yeasted bread or rolls", ["instant yeast", 1, 2, 3], null, "Let it proof. Don't rush the rise."],
     ["sourdough bread", ["ripe starter", 15, 25, 0], null, "That's the share of starter, not a chemical leavener."]
@@ -39,8 +39,8 @@
     var b = $("[data-lift-" + key + "]", box), label = $("[data-lift-" + key + "-label]", box);
     if (!l) { b.textContent = "None"; label.textContent = "baking soda"; return; }
     var lo = f * l[1] / 100, hi = f * l[2] / 100;
-    b.textContent = range(lo, hi);
-    label.textContent = l[0] + spoons(lo, hi, l[3]) + (l[4] || "");
+    b.textContent = lo === 0 ? "Up to " + fmt(hi) + " g" : range(lo, hi);
+    label.textContent = l[0] + (lo === 0 ? ", up to about " + tsp(hi, l[3]) + " tsp" : spoons(lo, hi, l[3])) + (l[4] || "");
   };
   var run = function () {
     var bake = BAKES[kind.value], f = Math.max(0, parseFloat(grams.value) || 0);

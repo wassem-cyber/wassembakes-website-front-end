@@ -32,6 +32,10 @@
       parts: [["tapioca", 216], ["potato", 198], ["rice", 168], ["oat", 108], ["psyllium", 30], ["xanthan", 8]],
       note: "The blend in my cinnamon rolls and cheesy rolls. Keep the psyllium out of the jar. Whisk it into the recipe's water first and let it gel."
     },
+    pizza: {
+      parts: [["potato", 167], ["tapioca", 154], ["oat", 91], ["rice", 89], ["psyllium", 15]],
+      note: "The blend in my double-baked pizza crust. Keep the psyllium out of the jar. Whisk it into the recipe's warm water first and let it gel."
+    },
     sourdough: {
       parts: [["potato", 280], ["tapioca", 200], ["rice", 174], ["oat", 100], ["psyllium", 16], ["xanthan", 3]],
       note: "The blend in my sourdough bread. Keep the psyllium out of the jar. Whisk it into the recipe's water first and let it gel."

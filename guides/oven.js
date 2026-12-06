@@ -29,7 +29,7 @@
       { max: 337, word: "Moderately low", home: "Cakes, loaf cakes, fudgy brownies" },
       { max: 362, word: "Moderate", home: "Cakes, brownies, most cookies" },
       { max: 387, word: "Moderately hot", home: "Muffins, cookies with crisp edges, pies" },
-      { max: 437, word: "Hot", home: "Pies, scones, biscuits, puff pastry" },
+      { max: 437, word: "Hot", home: "Pies, scones, biscuits, puff pastry, cookies baked from frozen" },
       { max: 487, word: "Very hot", home: "Crusty bread, pizza" },
       { max: 999, word: "As hot as it goes", home: "Bread in a Dutch oven, pizza on a steel" }
     ];
