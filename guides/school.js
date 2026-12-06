@@ -1,5 +1,5 @@
 (function () {
-  // Baking School free account. The lessons stay open to everyone; an account
+  // Baking School account. The lessons stay open to everyone; an account
   // (just an email) saves which lessons are finished, unlocks the printable
   // charts and earns the badge. Progress is always kept on this device and is
   // synced to the account once someone joins.
@@ -97,9 +97,9 @@
   }
   function joinBox() {
     return '<div class="g-tool-label">Baking School account</div>' +
-      "<h3>Save your place. It's free.</h3>" +
+      "<h3>Save your place.</h3>" +
       "<p>Join with your email. I'll save the lessons you finish so you can pick up where you left off, unlock the printable charts, and give you a badge when you finish the course. You'll get my newsletter too.</p>" +
-      '<form class="school-form" data-school-form novalidate><input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address"><button type="submit">Join free</button></form>' +
+      '<form class="school-form" data-school-form novalidate><input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address"><button type="submit">Join</button></form>' +
       '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
       '<p class="school-small">The lessons stay open either way.</p>';
   }
@@ -164,7 +164,7 @@
       if (!cur || !cur.pdf) { el.innerHTML = ""; return; }
       el.innerHTML = member()
         ? '<a class="g-btn" href="/guides/print/' + cur.slug + '.pdf" target="_blank" rel="noopener">Print the chart (PDF)</a>'
-        : '<a class="g-btn" href="#school">Print the chart (PDF)</a><span class="school-print-note">Free with a Baking School account.</span>';
+        : '<a class="g-btn" href="#school">Print the chart (PDF)</a><span class="school-print-note">With a Baking School account.</span>';
     });
   }
 
