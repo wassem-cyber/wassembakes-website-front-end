@@ -10,7 +10,7 @@
   var BAKES = [
     ["a cake or cupcakes", [PWD, 3, 4, 4.6], [SODA, 0.5, 0.5, 4.6, ", only if the batter is acidic"], "Add the soda only when there's buttermilk, cocoa or citrus in the mix."],
     ["muffins or a quick bread", [PWD, 3, 4, 4.6], [SODA, 0.5, 1, 4.6], "Use the soda when there's banana, applesauce or yogurt."],
-    ["banana muffins or banana bread", [PWD, 0, 2, 4.6], [SODA, 2, 3, 4.6], "For bakes with more banana than flour. My banana walnut muffins use soda only, 3% of the flour. My banana maple cake uses 2.3% soda and 1.7% baking powder."],
+    ["banana muffins or banana bread", [PWD, 0, 2, 4.6], [SODA, 2, 3, 4.6], "For bakes with more banana than flour. My banana walnut muffins use soda only, 3% of the flour. My banana maple cake uses about 2% soda and 1.7% baking powder."],
     ["pancakes or waffles", [PWD, 4, 5, 4.6], null, "The most lift. A thin batter needs it."],
     ["scones or biscuits", [PWD, 4, 6, 4.6], null, "For a tall, layered jump."],
     ["cookies", [PWD, 0, 2, 4.6], [SODA, 0.5, 1, 4.6], "The soda needs brown sugar or molasses. It gives spread and color. My chocolate chip cookies use soda only."],
