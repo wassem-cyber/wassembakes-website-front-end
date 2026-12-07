@@ -67,7 +67,8 @@
   var here = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").split("/").pop() || "";
   var isHub = here === "guides";
   // One-page courses with a single quiz for the whole course.
-  var isCourse = here === "vegan-baking";
+  var COURSES = ["vegan-baking", "gluten-free-baking"];
+  var isCourse = COURSES.indexOf(here) > -1;
   var unit = isCourse ? "course" : "lesson";
   var lessons = [];
   var live = function () { return lessons.filter(function (l) { return l.live; }); };
@@ -171,8 +172,10 @@
       if (tag) tag.innerHTML = ok ? "Done &#10003;" : l && !canOpen(l) ? "Unlock &rarr;" : "Start lesson &rarr;";
     });
     document.documentElement.classList.toggle("is-enrolled", paid());
-    $$(".course.is-open a.go[href='/guides/vegan-baking/']").forEach(function (a) {
-      if (passed("vegan-baking")) a.innerHTML = "Done &#10003;";
+    COURSES.forEach(function (c) {
+      $$(".course.is-open a.go[href='/guides/" + c + "/']").forEach(function (a) {
+        if (passed(c)) a.innerHTML = "Done &#10003;";
+      });
     });
     $$("[data-lesson-list] li").forEach(function (li) {
       var a = $("a", li);
