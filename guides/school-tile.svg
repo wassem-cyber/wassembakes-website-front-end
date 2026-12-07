@@ -1,20 +1,20 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" preserveAspectRatio="xMidYMax slice">
-<rect width="400" height="300" fill="#FBE6CB"/>
+<rect width="400" height="300" fill="#FBF0CF"/>
 <g transform="translate(33 45) scale(.85)">
-<ellipse cx="205" cy="279" rx="170" ry="8" fill="#EBCFA6"/>
+<ellipse cx="205" cy="279" rx="170" ry="8" fill="#EBDCA8"/>
 <path d="M150 230 L132 278 M270 230 L288 278 M210 230 V272" stroke="#1A1714" stroke-width="4" stroke-linecap="round"/>
-<rect x="96" y="84" width="228" height="150" rx="8" fill="#FF8F1C"/>
+<rect x="96" y="84" width="228" height="150" rx="8" fill="#FFD451"/>
 <rect x="107" y="95" width="206" height="128" rx="3" fill="#1A1714"/>
 <g fill="none" stroke="#FFFDF8" stroke-width="2.4" stroke-linecap="round">
 <circle cx="162" cy="158" r="34"/><path d="M162 158 V124 M162 158 L191 175 M162 158 L137 181"/>
 <path d="M222 132 h70 M222 152 h52 M222 172 h62"/>
 </g>
-<path d="M162 158 V124 A34 34 0 0 1 191.4 175Z" fill="#FF8F1C"/>
+<path d="M162 158 V124 A34 34 0 0 1 191.4 175Z" fill="#FFD451"/>
 <path d="M222 194 l7 7 l14 -16" fill="none" stroke="#FF8F1C" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
 <rect x="100" y="234" width="220" height="7" rx="2" fill="#1A1714"/><rect x="262" y="228" width="22" height="6" rx="2" fill="#FFFDF8"/>
 <rect x="28" y="264" width="66" height="14" rx="2" fill="#1A1714"/><rect x="33" y="267" width="56" height="8" fill="#FFFDF8"/>
-<rect x="34" y="250" width="56" height="14" rx="2" fill="#FF8F1C"/><rect x="38" y="253" width="48" height="8" fill="#FFFDF8"/>
+<rect x="34" y="250" width="56" height="14" rx="2" fill="#FFD451"/><rect x="38" y="253" width="48" height="8" fill="#FFFDF8"/>
 <path d="M62 250 c-17 0 -19 -26 -6 -27 c3 0 4 1.500 6 1.500 c2 0 3 -1.500 6 -1.500 c13 1 11 27 -6 27z" fill="#FF8F1C"/><path d="M62 224 c0 -5 3 -9 7 -10" fill="none" stroke="#1A1714" stroke-width="2.2" stroke-linecap="round"/>
-<rect x="336" y="254" width="26" height="24" rx="3" fill="#FFFDF8"/><path d="M349 254 c-2 -18 -14 -22 -18 -22 c0 10 6 20 18 22z M349 254 c2 -18 14 -22 18 -22 c0 10 -6 20 -18 22z M349 254 V224" fill="#FF8F1C" stroke="#FF8F1C" stroke-width="1.500"/>
+<rect x="336" y="254" width="26" height="24" rx="3" fill="#FFFDF8"/><path d="M349 254 c-2 -18 -14 -22 -18 -22 c0 10 6 20 18 22z M349 254 c2 -18 14 -22 18 -22 c0 10 -6 20 -18 22z M349 254 V224" fill="#FFD451" stroke="#FFD451" stroke-width="1.500"/>
 </g>
 </svg>
