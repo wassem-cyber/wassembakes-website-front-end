@@ -24,6 +24,16 @@
       $("[data-bind-xan]", box).textContent = b[1] === 0 ? "Up to " + fmt(f * b[2] / 100) + " g" : range(f * b[1] / 100, f * b[2] / 100);
       $("[data-bind-psy]", box).textContent = b[3] === 0 ? "Up to " + fmt(f * b[4] / 100) + " g" : range(f * b[3] / 100, f * b[4] / 100);
       $("[data-bind-water]", box).textContent = b[3] === 0 ? "Up to " + fmt(f * b[4] / 100 * b[6]) + " g" : range(f * b[3] / 100 * b[5], f * b[4] / 100 * b[6]);
+      // Xanthan is about 3 g a teaspoon, psyllium powder about 6 g. Small amounts get measured by the spoon.
+      var spoon = function (lo, hi, per) {
+        var q = function (g) { var n = Math.round(g / per * 4); return n < 1 ? "a pinch" : (Math.floor(n / 4) || "") + ["", "¼", "½", "¾"][n % 4] + " tsp"; };
+        if (hi / per > 12) return "";
+        var a = q(lo), z = q(hi);
+        return (lo === 0 ? ", up to about " + z : ", about " + ( a === z ? a : a.replace(" tsp", "") + " to " + z));
+      };
+      var lab = function (key, text) { var el = $("[data-bind-" + key + "]", box); if (el && el.parentNode) { var sp = el.parentNode.querySelector("span"); if (sp) sp.textContent = text; } };
+      lab("xan", "xanthan gum" + spoon(f * b[1] / 100, f * b[2] / 100, 3));
+      lab("psy", "psyllium husk powder" + spoon(f * b[3] / 100, f * b[4] / 100, 6));
       $("[data-bind-note]", box).textContent = b[7] + " If your flour blend already has xanthan in it, don't add more.";
     };
     kind.addEventListener("change", run);
