@@ -6,7 +6,7 @@
   if (!box) return;
 
   // Grams per cup, spooned and leveled. Same numbers as the cups to grams lesson.
-  var CUP = { rice: 142, oat: 92, potato: 152, tapioca: 113, xanthan: 144, psyllium: 144 };
+  var CUP = { rice: 142, oat: 92, potato: 152, tapioca: 113, xanthan: 144, psyllium: 288 };
   var NAMES = { rice: "white rice flour", oat: "oat flour", potato: "potato starch", tapioca: "tapioca flour", xanthan: "xanthan gum", psyllium: "psyllium husk powder" };
   var COLORS = { rice: "#FF8F1C", oat: "#C96A0B", potato: "#FFD451", tapioca: "#8DB9CA", xanthan: "#1A1714", psyllium: "#B9A98C" };
 
