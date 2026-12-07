@@ -1,8 +1,9 @@
 (function () {
-  // Baking School account. The lessons stay open to everyone; an account
-  // (just an email) saves which lessons are finished, unlocks the printable
-  // charts and earns the badge. Progress is always kept on this device and is
-  // synced to the account once someone joins.
+  // Baking School account. An account (just an email) saves which lessons are
+  // finished, unlocks the printable charts of the open lessons and earns the
+  // badge. Progress is always kept on this device and is synced to the account
+  // once someone joins. Lessons marked "locked" in guides.json are for enrolled
+  // (paid) members: gate.js opens them, and state.paid mirrors the account.
   var API = "https://us-central1-wassembakes-app.cloudfunctions.net/school";
   var KEY = "wb-school";
   var PASS = 0.7;
@@ -26,6 +27,14 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
   var state = load();
   var member = function () { return !!(state.email && state.token); };
+  var paid = function () { return member() && state.paid === true; };
+  // Printable chart: a public file for an open lesson, served to enrolled members for a locked one.
+  var pdfUrl = function (l) {
+    return l.locked
+      ? API + "?pdf=" + encodeURIComponent(l.slug) + "&m=" + encodeURIComponent(state.email || "") + "&k=" + encodeURIComponent(state.token || "")
+      : "/guides/print/" + l.slug + ".pdf";
+  };
+  var canOpen = function (l) { return !l.locked || paid(); };
   var passed = function (slug) {
     var d = state.done[slug];
     return !!d && d.total > 0 && d.score / d.total >= PASS;
@@ -49,7 +58,7 @@
   function sync() {
     if (!member()) return Promise.resolve();
     return call({ action: "sync", email: state.email, token: state.token, progress: progress() })
-      .then(function (d) { if (d && d.ok) { merge(d.progress); save(); } })
+      .then(function (d) { if (d && d.ok) { merge(d.progress); state.paid = d.paid === true; save(); } })
       .catch(function () {});
   }
   function track(name) { try { if (window.gtag) window.gtag("event", name); } catch (e) {} }
@@ -69,6 +78,12 @@
     var l = live(), open = l.filter(function (x) { return !passed(x.slug); });
     if (!open.length) return null;
     var last = open.filter(function (x) { return x.slug === state.last; })[0];
+    if (!paid()) {
+      // Not enrolled: only point at lessons they can read.
+      var free = open.filter(function (x) { return !x.locked; });
+      if (isHub) return (last && !last.locked ? last : free[0]) || null;
+      return free.filter(function (x) { return x.slug !== here; })[0] || null;
+    }
     if (isHub) return last || open[0];
     var i = l.findIndex(function (x) { return x.slug === here; });
     return l.slice(i + 1).filter(function (x) { return !passed(x.slug); })[0] || open.filter(function (x) { return x.slug !== here; })[0] || null;
@@ -101,10 +116,10 @@
   function joinBox() {
     return '<div class="g-tool-label">Baking School account</div>' +
       "<h3>Save your place.</h3>" +
-      "<p>Join with your email. I'll save the lessons you finish so you can pick up where you left off, unlock the printable charts, and give you a badge when you finish the course. You'll get my newsletter too.</p>" +
+      "<p>Join with your email. I'll save the lessons you finish so you can pick up where you left off, and give you the printable charts for the open lessons. You'll get my newsletter too.</p>" +
       '<form class="school-form" data-school-form novalidate><input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address"><button type="submit">Join</button></form>' +
       '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
-      '<p class="school-small">The lessons stay open either way.</p>';
+      '<p class="school-small">Enrolled already? Enter the same email and I\'ll send your link.</p>';
   }
   function memberBox() {
     var n = live().length, d = doneCount(), all = n > 0 && d === n, next = nextUp(), cur = current();
@@ -114,14 +129,15 @@
     if (!isCourse) html += bar();
     if (!isHub && !passed(here)) html += "<p>Get " + Math.ceil(PASS * 10) + " of 10 right on the quiz above and this " + unit + " is checked off.</p>";
     html += '<div class="school-actions">';
-    if (!isHub && cur && cur.pdf) html += '<a class="g-btn" href="/guides/print/' + cur.slug + '.pdf" target="_blank" rel="noopener">Print this chart (PDF)</a>';
+    if (!isHub && cur && cur.pdf && canOpen(cur)) html += '<a class="g-btn" href="' + esc(pdfUrl(cur)) + '" target="_blank" rel="noopener">Print this chart (PDF)</a>';
     if (next) html += '<a class="g-btn' + (!isHub && cur && cur.pdf ? " ghost" : "") + '" href="/guides/' + next.slug + '/">' + (isHub ? (d ? "Pick up where you left off: " : "Start with: ") : "Next up: ") + esc(next.title) + " &rarr;</a>";
     if (!isHub) html += '<a class="g-btn ghost" href="/guides/">All lessons</a>';
     html += "</div>";
     if (isHub) {
-      var pdfs = live().filter(function (l) { return l.pdf; });
+      if (!paid()) html += '<p class="school-small" style="margin-top:1rem">You have the open lessons. <a href="/guides/enroll/" style="border-bottom:1px solid currentColor">Enroll for $99</a> to open every lesson and each new course as it\'s released.</p>';
+      var pdfs = live().filter(function (l) { return l.pdf && canOpen(l); });
       if (pdfs.length) html += '<div class="school-pdfs"><strong>Your printable charts</strong><p>One PDF per lesson. Tap to open, then print or save.</p><ul>' +
-        pdfs.map(function (l) { return '<li><a href="/guides/print/' + l.slug + '.pdf" target="_blank" rel="noopener"><i>PDF</i><span>' + esc(l.title) + '</span><b aria-hidden="true">&darr;</b></a></li>'; }).join("") + "</ul></div>";
+        pdfs.map(function (l) { return '<li><a href="' + esc(pdfUrl(l)) + '" target="_blank" rel="noopener"><i>PDF</i><span>' + esc(l.title) + '</span><b aria-hidden="true">&darr;</b></a></li>'; }).join("") + "</ul></div>";
     }
     if (isHub || all) {
       html += '<div class="school-grad' + (all ? " is-earned" : "") + '"><div class="school-badge-wrap">' + BADGE.replace("%YEAR%", String(new Date().getFullYear())) + (all ? "" : '<span class="school-lock">' + d + " of " + n + "</span>") + "</div>" +
@@ -130,7 +146,7 @@
           : "<strong>Your badge</strong><p>Pass every lesson and this badge is yours to save and share.</p>") +
         "</div></div>";
     }
-    html += '<p class="school-small">Signed in as ' + esc(state.email) + '. <button type="button" class="school-link" data-school-out>Sign out</button></p>';
+    html += '<p class="school-small">Signed in as ' + esc(state.email) + (paid() ? ", enrolled" : "") + '. <button type="button" class="school-link" data-school-out>Sign out</button></p>';
     return html;
   }
 
@@ -151,8 +167,10 @@
       var slug = a.getAttribute("href").replace(/\/$/, "").split("/").pop();
       var ok = passed(slug);
       li.classList.toggle("is-done", ok);
-      if (tag) tag.innerHTML = ok ? "Done &#10003;" : "Start lesson &rarr;";
+      var l = lessons.filter(function (x) { return x.slug === slug; })[0];
+      if (tag) tag.innerHTML = ok ? "Done &#10003;" : l && !canOpen(l) ? "Unlock &rarr;" : "Start lesson &rarr;";
     });
+    document.documentElement.classList.toggle("is-enrolled", paid());
     $$(".course.is-open a.go[href='/guides/vegan-baking/']").forEach(function (a) {
       if (passed("vegan-baking")) a.innerHTML = "Done &#10003;";
     });
@@ -168,8 +186,8 @@
     var cur = current();
     $$("[data-school-print]").forEach(function (el) {
       if (!cur || !cur.pdf) { el.innerHTML = ""; return; }
-      el.innerHTML = member()
-        ? '<a class="g-btn" href="/guides/print/' + cur.slug + '.pdf" target="_blank" rel="noopener">Print the chart (PDF)</a>'
+      el.innerHTML = member() && canOpen(cur)
+        ? '<a class="g-btn" href="' + esc(pdfUrl(cur)) + '" target="_blank" rel="noopener">Print the chart (PDF)</a>'
         : '<a class="g-btn" href="#school">Print the chart (PDF)</a><span class="school-print-note">With a Baking School account.</span>';
     });
   }
@@ -206,7 +224,7 @@
       call({ action: "join", email: email, progress: progress() })
         .then(function (d) {
           if (d && d.ok && d.token) {
-            state.email = email; state.token = d.token; merge(d.progress); save();
+            state.email = email; state.token = d.token; state.paid = false; merge(d.progress); save();
             track("school_join");
             render("You're in. I emailed you a link, so you can open Baking School on any device.");
           } else if (d && d.ok && d.existing) {
@@ -219,7 +237,7 @@
     });
     box.addEventListener("click", function (e) {
       if (e.target.closest("[data-school-out]")) {
-        delete state.email; delete state.token; save(); render();
+        delete state.email; delete state.token; delete state.paid; save(); render();
       } else if (e.target.closest("[data-school-badge]")) {
         saveBadge(); track("school_badge");
       }
@@ -261,7 +279,7 @@
     return call({ action: "get", email: m, token: k })
       .then(function (d) {
         if (!d || !d.ok) return false;
-        state.email = m; state.token = k; merge(d.progress);
+        state.email = m; state.token = k; state.paid = d.paid === true; merge(d.progress);
         if (d.progress && d.progress.last) state.last = d.progress.last;
         save();
         return true;
