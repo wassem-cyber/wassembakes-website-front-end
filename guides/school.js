@@ -169,7 +169,7 @@
       var ok = passed(slug);
       li.classList.toggle("is-done", ok);
       var l = lessons.filter(function (x) { return x.slug === slug; })[0];
-      if (tag) tag.innerHTML = ok ? "Done &#10003;" : l && !canOpen(l) ? "Unlock &rarr;" : "Start lesson &rarr;";
+      if (tag) tag.innerHTML = ok ? "Done &#10003;" : l && !canOpen(l) ? "Preview &rarr;" : "Start lesson &rarr;";
     });
     document.documentElement.classList.toggle("is-enrolled", paid());
     COURSES.forEach(function (c) {
