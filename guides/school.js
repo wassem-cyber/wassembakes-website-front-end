@@ -67,7 +67,7 @@
   var here = location.pathname.replace(/\/index\.html$/, "").replace(/\/$/, "").split("/").pop() || "";
   var isHub = here === "guides";
   // One-page courses with a single quiz for the whole course.
-  var COURSES = ["vegan-baking", "gluten-free-baking"];
+  var COURSES = ["vegan-baking", "gluten-free-baking", "bake-it-right"];
   var isCourse = COURSES.indexOf(here) > -1;
   var unit = isCourse ? "course" : "lesson";
   var lessons = [];
