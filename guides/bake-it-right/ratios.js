@@ -91,7 +91,7 @@ function render(){
   el.innerHTML=`<div class="bt-pick" role="group" aria-label="Pick a bake">${Object.keys(D).map(x=>`<button type="button" class="bt-b${x===k?" on":""}" data-k="${x}">${D[x].short}</button>`).join("")}</div>
   <div class="bt-card">
     <div class="bt-res${ok?" ok":Object.values(st).some(x=>Math.abs(x)>1)?" far":""}">${draw(st)}<div><p class="bt-v">${v}</p>${more?`<p class="bt-m">${more}</p>`:""}</div></div>
-    <div class="bt-mode"><button type="button" data-m="gfv" class="${mode==="gfv"?"on":""}">Gluten-free vegan</button><button type="button" data-m="std" class="${mode==="std"?"on":""}">Regular</button></div>
+    <div class="bt-mode"><button type="button" data-m="gfv" class="${mode==="gfv"?"on":""}">Gluten-free vegan</button><button type="button" data-m="std" class="${mode==="std"?"on":""}">Wheat, eggs, dairy</button></div>
     <p class="bt-flour"><b>Flour</b><span>100%</span></p>
     ${ROWS.map(([key,lab,step])=>{const s=st[key],c=s===0?"in":Math.abs(s)>1?"far":"off";
       return`<div class="bt-row ${c}"><b>${lab}</b><button type="button" data-d="-${step}" data-r="${key}" aria-label="Less ${lab.toLowerCase()}">&minus;</button><output>${fmt(val[key])}%</output><button type="button" data-d="${step}" data-r="${key}" aria-label="More ${lab.toLowerCase()}">+</button><span>${r[key][0]===r[key][1]?fmt(r[key][0]):fmt(r[key][0])+"&ndash;"+fmt(r[key][1])}%</span></div>`}).join("")}
