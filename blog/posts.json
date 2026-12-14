@@ -1,5 +1,83 @@
 [
   {
+    "slug": "types-of-cinnamon",
+    "title": "You're Using Cinnamon Wrong: The 4 Types and How to Bloom Them",
+    "shortTitle": "Types of Cinnamon",
+    "excerpt": "Not all cinnamon is the same. The four types, which one goes where, and the one step that makes any cinnamon taste twice as strong.",
+    "date": "2026-12-14",
+    "dateDisplay": "December 14, 2026",
+    "tags": [
+      "Baking Tips"
+    ],
+    "image": "cinnamon-roll-header.jpg"
+  },
+  {
+    "slug": "its-not-your-recipe-its-your-mixing",
+    "title": "It's Not Your Recipe. It's Your Mixing.",
+    "shortTitle": "It's Your Mixing",
+    "excerpt": "Most failed bakes aren't formula problems, they're mixing problems. Our bakery mixing guide for cakes, muffins, cookies, scones and brownies.",
+    "date": "2026-12-14",
+    "dateDisplay": "December 14, 2026",
+    "tags": [
+      "Baking Tips",
+      "Gluten-Free"
+    ],
+    "image": "creaming-butter-sugar.jpg"
+  },
+  {
+    "slug": "water-activity-in-baking",
+    "title": "Water Activity: The Bakery Tool That Tells You When a Recipe Is Right",
+    "shortTitle": "Water Activity",
+    "excerpt": "Water activity tells you if your bake time, hydration and shelf life are right. What it is, the meter we use, and target numbers by bake.",
+    "date": "2026-12-14",
+    "dateDisplay": "December 14, 2026",
+    "tags": [
+      "Baking Tips",
+      "Gluten-Free"
+    ],
+    "image": "bp-loaf-crumb.jpg"
+  },
+  {
+    "slug": "five-overlooked-baking-ingredients",
+    "title": "The 5 Overlooked Ingredients I Put in Almost Every Bake",
+    "shortTitle": "5 Overlooked Ingredients",
+    "excerpt": "Salt, acid, psyllium, aquafaba and invert sugars. The quiet ingredients that fix flat flavor, dense crumb and bakes that dry out too fast.",
+    "date": "2026-12-14",
+    "dateDisplay": "December 14, 2026",
+    "tags": [
+      "Baking Tips",
+      "Vegan",
+      "Gluten-Free"
+    ],
+    "image": "salt-hero.jpg"
+  },
+  {
+    "slug": "turn-muffin-batter-into-cookies",
+    "title": "How to Turn Any Muffin Batter Into Cookie Dough",
+    "shortTitle": "Muffin Batter to Cookies",
+    "excerpt": "Muffins and cookies use the same ingredients in different amounts. How to thicken any muffin batter into a scoopable cookie dough.",
+    "date": "2026-12-14",
+    "dateDisplay": "December 14, 2026",
+    "tags": [
+      "Baking Tips"
+    ],
+    "image": "blueberry-rosemary-tray.jpg"
+  },
+  {
+    "slug": "tips-for-healthier-baking",
+    "title": "Tips for Healthier Baking (That Still Taste Like Dessert)",
+    "shortTitle": "Healthier Baking Tips",
+    "excerpt": "Simple swaps we use at the bakery to make desserts that are better for you: whole-grain flours, less refined sugar, better fats, more fiber and protein.",
+    "date": "2026-12-14",
+    "dateDisplay": "December 14, 2026",
+    "tags": [
+      "Baking Tips",
+      "Vegan",
+      "Gluten-Free"
+    ],
+    "image": "oils-hero.jpg"
+  },
+  {
     "slug": "am-i-vegan-progress-over-perfection",
     "title": "Am I a Vegan? Why Progress Beats Perfection",
     "shortTitle": "Am I a Vegan?",
