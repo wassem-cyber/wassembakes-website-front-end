@@ -29,11 +29,11 @@
   }
 
   var q = new URLSearchParams(location.search), sid = q.get("paid") || "";
-  if (q.get("canceled") && msg) msg.textContent = "No charge was made. You can enroll whenever you're ready.";
+  if (q.get("canceled") && msg) msg.textContent = "No charge was made. You can pre-order whenever you're ready.";
   if (sid || q.get("canceled")) { try { history.replaceState(null, "", location.pathname); } catch (e) {} }
 
   if (/^cs_[A-Za-z0-9_]{10,200}$/.test(sid)) {
-    if (msg) msg.textContent = "Finishing your enrollment…";
+    if (msg) msg.textContent = "Finishing your pre-order…";
     var tries = 0;
     (function claim() {
       post(API, { action: "claim", session: sid })
@@ -54,7 +54,7 @@
         });
     })();
   } else if (state.email && state.token && state.paid === true) {
-    showDone("You're signed in as " + state.email + ". Every lesson that's out is open to you, and each new part opens the day it's released.");
+    showDone("You're signed in as " + state.email + ". The essentials are open to you now, and the full school opens on March 15, 2027.");
   }
 
   if (form) form.addEventListener("submit", function (e) {
@@ -67,7 +67,7 @@
     post(PAY, { action: "checkout", email: email })
       .then(function (d) {
         if (d && d.ok && d.url) { location.href = d.url; return; }
-        if (d && d.ok && d.already) { post(API, { action: "link", email: email }).catch(function () {}); form.reset(); msg.textContent = "That email is already enrolled. I just sent your link. Open it on this device."; btn.disabled = false; return; }
+        if (d && d.ok && d.already) { post(API, { action: "link", email: email }).catch(function () {}); form.reset(); msg.textContent = "That email has already pre-ordered. I just sent your link. Open it on this device."; btn.disabled = false; return; }
         throw new Error("bad");
       })
       .catch(function () { msg.textContent = "Sorry, checkout didn't open. Please try again."; btn.disabled = false; });
