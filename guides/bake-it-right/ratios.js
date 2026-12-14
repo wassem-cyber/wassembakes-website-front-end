@@ -1,4 +1,4 @@
-/* Bake it right: check any recipe. Pick a bake, change grams per 100 g flour, watch the bake change. */
+/* Bake it right: check any recipe. Pick a bake, change each % of flour, watch the bake change. */
 (()=>{
 const el=document.getElementById("bt");if(!el)return;
 const D={"muffins":{"short":"Muffins","std":{"l":[70,122],"f":[19,59],"s":[43,77],"v":[2.5,6],"b":[0,8.5]},"gfv":{"l":[96,126],"f":[31,41],"s":[57,72],"v":[5,8],"b":[0,2]}},"cookies":{"short":"Cookies","std":{"l":[0,30],"f":[36,85],"s":[40,85],"v":[1,6],"b":[0,5]},"gfv":{"l":[1,20],"f":[36,76],"s":[40,85],"v":[3,3.7],"b":[0.2,5]}},"cake":{"short":"Cake","std":{"l":[73,122],"f":[25,59],"s":[69,115],"v":[2.5,6],"b":[0.8,8.5]},"gfv":{"l":[96,122],"f":[34,58],"s":[67,82],"v":[3.6,7.8],"b":[1.8,8]}},"brownies":{"short":"Brownies","std":{"l":[25,139],"f":[28,55],"s":[65,110],"v":[0,3],"b":[0.5,1]},"gfv":{"l":[30,139],"f":[35,43],"s":[82,101],"v":[0,0],"b":[0.5,1.5]}},"scones":{"short":"Scones","std":{"l":[45,88],"f":[30,48],"s":[15,36],"v":[3,5.5],"b":[0.5,4.5]},"gfv":{"l":[78,95],"f":[42,52],"s":[32,39],"v":[4.1,5.1],"b":[3.6,4.6]}},"rolls":{"short":"Rolls","std":{"l":[65,85],"f":[8,18],"s":[4,12],"v":[2.5,3.5],"b":[2,4]},"gfv":{"l":[85,105],"f":[8,18],"s":[4,12],"v":[1.5,3],"b":[3,5]}}};
@@ -90,11 +90,11 @@ function render(){
   const v=ok?GOOD[k]:list[0][1], more=list.length>1?list.slice(1,3).map(x=>x[1]).join(" "):"";
   el.innerHTML=`<div class="bt-pick" role="group" aria-label="Pick a bake">${Object.keys(D).map(x=>`<button type="button" class="bt-b${x===k?" on":""}" data-k="${x}">${D[x].short}</button>`).join("")}</div>
   <div class="bt-card">
-    <div class="bt-res${ok?" ok":""}">${draw(st)}<div><p class="bt-v">${v}</p>${more?`<p class="bt-m">${more}</p>`:""}</div></div>
+    <div class="bt-res${ok?" ok":Object.values(st).some(x=>Math.abs(x)>1)?" far":""}">${draw(st)}<div><p class="bt-v">${v}</p>${more?`<p class="bt-m">${more}</p>`:""}</div></div>
     <div class="bt-mode"><button type="button" data-m="gfv" class="${mode==="gfv"?"on":""}">Gluten-free vegan</button><button type="button" data-m="std" class="${mode==="std"?"on":""}">Regular</button></div>
-    <p class="bt-flour"><b>Flour</b><span>100 g</span></p>
+    <p class="bt-flour"><b>Flour</b><span>100%</span></p>
     ${ROWS.map(([key,lab,step])=>{const s=st[key],c=s===0?"in":Math.abs(s)>1?"far":"off";
-      return`<div class="bt-row ${c}"><b>${lab}</b><button type="button" data-d="-${step}" data-r="${key}" aria-label="Less ${lab.toLowerCase()}">&minus;</button><output>${fmt(val[key])} g</output><button type="button" data-d="${step}" data-r="${key}" aria-label="More ${lab.toLowerCase()}">+</button><span>${r[key][0]===r[key][1]?fmt(r[key][0]):fmt(r[key][0])+"&ndash;"+fmt(r[key][1])}</span></div>`}).join("")}
+      return`<div class="bt-row ${c}"><b>${lab}</b><button type="button" data-d="-${step}" data-r="${key}" aria-label="Less ${lab.toLowerCase()}">&minus;</button><output>${fmt(val[key])}%</output><button type="button" data-d="${step}" data-r="${key}" aria-label="More ${lab.toLowerCase()}">+</button><span>${r[key][0]===r[key][1]?fmt(r[key][0]):fmt(r[key][0])+"&ndash;"+fmt(r[key][1])}%</span></div>`}).join("")}
     <p class="bt-foot"><button type="button" data-reset>Reset to my ratio</button><span>Range on the right. Green is in it.</span></p>
   </div>`;
 }
@@ -106,6 +106,7 @@ el.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
   render()});
 reset();render();
 })();
+
 
 (function(){var a=document.querySelector("[data-bir-pdf]");if(!a)return;var s={};try{s=JSON.parse(localStorage.getItem("wb-school")||"{}")||{}}catch(e){}
 a.href="https://us-central1-wassembakes-app.cloudfunctions.net/school?pdf=bake-it-right&m="+encodeURIComponent(s.email||"")+"&k="+encodeURIComponent(s.token||"")})();
