@@ -120,7 +120,7 @@
       "<p>Join with your email. I'll save the lessons you finish so you can pick up where you left off, and give you the printable charts for the open lessons. You'll get my newsletter too.</p>" +
       '<form class="school-form" data-school-form novalidate><input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address"><button type="submit">Join</button></form>' +
       '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
-      '<p class="school-small">Enrolled already? Enter the same email and I\'ll send your link.</p>';
+      '<p class="school-small">Pre-ordered already? Enter the same email and I\'ll send your link.</p>';
   }
   function memberBox() {
     var n = live().length, d = doneCount(), all = n > 0 && d === n, next = nextUp(), cur = current();
@@ -135,7 +135,7 @@
     if (!isHub) html += '<a class="g-btn ghost" href="/guides/">All lessons</a>';
     html += "</div>";
     if (isHub) {
-      if (!paid()) html += '<p class="school-small" style="margin-top:1rem">You have the open lessons. <a href="/guides/enroll/" style="border-bottom:1px solid currentColor">Enroll for $99</a> to open every lesson and each new course as it\'s released.</p>';
+      if (!paid()) html += '<p class="school-small" style="margin-top:1rem">You have the open lessons. <a href="/guides/enroll/" style="border-bottom:1px solid currentColor">Pre-order for $99</a> to open the essentials today and the full school on March 15.</p>';
       var pdfs = live().filter(function (l) { return l.pdf && canOpen(l); });
       if (pdfs.length) html += '<div class="school-pdfs"><strong>Your printable charts</strong><p>One PDF per lesson. Tap to open, then print or save.</p><ul>' +
         pdfs.map(function (l) { return '<li><a href="' + esc(pdfUrl(l)) + '" target="_blank" rel="noopener"><i>PDF</i><span>' + esc(l.title) + '</span><b aria-hidden="true">&darr;</b></a></li>'; }).join("") + "</ul></div>";
@@ -147,7 +147,7 @@
           : "<strong>Your badge</strong><p>Pass every lesson and this badge is yours to save and share.</p>") +
         "</div></div>";
     }
-    html += '<p class="school-small">Signed in as ' + esc(state.email) + (paid() ? ", enrolled" : "") + '. <button type="button" class="school-link" data-school-out>Sign out</button></p>';
+    html += '<p class="school-small">Signed in as ' + esc(state.email) + (paid() ? ", pre-ordered" : "") + '. <button type="button" class="school-link" data-school-out>Sign out</button></p>';
     return html;
   }
 

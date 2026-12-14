@@ -40,7 +40,7 @@
       btn.disabled = true;
       msg.textContent = "Sending…";
       post({ action: "link", email: email })
-        .then(function () { form.reset(); msg.textContent = "If that email is enrolled, your link is on its way. Open it on this device."; })
+        .then(function () { form.reset(); msg.textContent = "If that email has pre-ordered, your link is on its way. Open it on this device."; })
         .catch(function () { msg.textContent = "Sorry, that didn't go through. Please try again."; })
         .then(function () { btn.disabled = false; });
     });
@@ -78,7 +78,7 @@
       }
       if (d && d.paid === false) {
         if (state.paid) { state.paid = false; save(); }
-        shut("You're signed in as " + state.email + ", but that email isn't enrolled yet.");
+        shut("You're signed in as " + state.email + ", but that email hasn't pre-ordered yet.");
       } else shut();
     })
     .catch(function () { shut("I couldn't open the lesson. Check your connection and reload the page."); });
