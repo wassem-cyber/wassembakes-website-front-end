@@ -388,6 +388,24 @@
 .vc .mx-btns button{font:inherit;font-size:.85rem;font-weight:700;padding:.5rem .9rem;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
 .vc .mx-btns .mx-hold,.vc .mx-btns .mx-rest{background:#FF8F1C}
 .vc .mx-btns .mx-reset{margin-left:auto;background:none;border-color:transparent;text-decoration:underline}
+/* Fizz it */
+.vc .fz-top{display:grid;grid-template-columns:170px 1fr;gap:.8rem;align-items:center;padding:.8rem .9rem;background:#FFE7CC;border-bottom:2px solid var(--ink)}
+.vc .fz-top canvas{width:170px;height:auto;display:block}
+.vc .fz-need{margin:.4rem 0 0;font-size:.86rem}.vc .fz-need span{color:var(--muted)}
+.vc .fz-note{margin:.25rem 0 0;font-size:.8rem;color:var(--muted)}
+.vc .fz-ctl{padding:.6rem .9rem .9rem}
+.vc .fz-l{margin:.4rem 0 .3rem;font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.vc .fz-acids{display:flex;flex-wrap:wrap;gap:.35rem}
+.vc .fz-acids button{font:inherit;font-size:.8rem;font-weight:600;padding:.35rem .6rem;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);cursor:pointer}
+.vc .fz-acids button.on{background:#1A1714;color:#fff}
+.vc .fz-btns{display:flex;gap:.5rem;margin-top:.7rem}
+.vc .fz-btns button{font:inherit;font-size:.9rem;font-weight:700;padding:.55rem 1rem;border:1.5px solid var(--ink);border-radius:8px;background:#FF8F1C;cursor:pointer}
+.vc .fz-btns .fz-empty{margin-left:auto;background:none;border-color:transparent;text-decoration:underline;font-weight:600}
+@media(max-width:420px){.vc .fz-top{grid-template-columns:128px 1fr}.vc .fz-top canvas{width:128px}}
+.vc .rise3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:0 0 1rem}
+.vc .rise3 figure{margin:0;border:1.5px solid var(--ink);border-radius:10px;background:var(--paper);padding:.5rem .5rem .6rem;text-align:center}
+.vc .rise3 svg{width:100%;height:auto;display:block}
+.vc .rise3 figcaption{font-size:.78rem;line-height:1.3}.vc .rise3 figcaption b{display:block;font-size:.9rem}
 
 .vc .gf-open{margin:1.2rem 0 0;font-size:1.02rem;line-height:1.55;max-width:38rem}
 .vc .gf-in{background:var(--cream);border-radius:10px;padding:1rem 1.2rem 1.1rem;margin:0 0 1rem}
