@@ -22,6 +22,9 @@ const say={su:["Dry and pale. It'll go stale fast.","Sticky top, dark crust."],s
 const fix={su:["Add a little sugar.","Use a little less sugar."],st:["Add binder or starch.","Use less binder."],fa:["Add a little fat.","Use less fat."],le:["Add leavener.","Use less leavener."]};
 const v={su:50,st:50,fa:50,le:50};
 const d=x=>(x-50)/50; /* -1..1 */
+/* My gluten-free muffin ranges, % of flour weight (recipe builder benchmarks). 40-60 on the lever = my range. */
+const RG={su:[57,72],st:[1,2],fa:[31,41],le:[5,8]};
+function pct(k,x){const [lo,hi]=RG[k],p=Math.max(0,lo+(x-40)/20*(hi-lo));return(p<10?Math.round(p*10)/10:Math.round(p))+"%"}
 function word(x){return x<20?"Way too little":x<40?"A little low":x<=60?"Just right":x<=80?"A little high":"Way too much"}
 function draw(){
   const su=d(v.su),st=d(v.st),fa=d(v.fa),le=d(v.le),R=SB.rnd(5);
@@ -47,8 +50,8 @@ function render(){
   el.querySelector("[data-lv-pic]").innerHTML=draw();
   const V=el.querySelector("[data-lv-v]"),M=el.querySelector("[data-lv-m]"),res=el.querySelector(".lvb-res");
   if(!bad.length){V.textContent="Tall dome, soft crumb.";M.textContent="All 4 in the middle.";res.className="lvb-res ok"}
-  else{const [k,x]=bad[0],i=x<0?0:1;V.textContent=say[k][i];M.textContent="Fix: "+fix[k][i]+(bad[1]?" Then check the "+L[bad[1][0]].toLowerCase()+".":"");res.className="lvb-res"+(Math.abs(x)>.6?" far":"")}
-  el.querySelectorAll("[data-lv]").forEach(r=>{r.querySelector("output").textContent=word(v[r.dataset.lv])});
+  else{const [k,x]=bad[0],i=x<0?0:1;V.textContent=say[k][i];M.textContent="Fix: "+fix[k][i]+" Aim for "+RG[k][0]+" to "+RG[k][1]+"%."+(bad[1]?" Then check the "+L[bad[1][0]].toLowerCase()+".":"");res.className="lvb-res"+(Math.abs(x)>.6?" far":"")}
+  el.querySelectorAll("[data-lv]").forEach(r=>{const k=r.dataset.lv;r.querySelector("output").textContent=pct(k,v[k])+" \u00b7 "+word(v[k])});
 }
 el.querySelectorAll("[data-lv]").forEach(r=>{const i=r.querySelector("input");i.addEventListener("input",()=>{v[r.dataset.lv]=+i.value;el.querySelector("[data-lv-hint]").hidden=true;render()})});
 el.querySelector("[data-lv-reset]").addEventListener("click",()=>{Object.keys(v).forEach(k=>v[k]=50);el.querySelectorAll("[data-lv] input").forEach(i=>i.value=50);render()});
