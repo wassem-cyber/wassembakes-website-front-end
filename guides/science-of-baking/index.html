@@ -372,6 +372,22 @@
 .vc .pics figure{margin:0}
 .vc .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
 .vc .pics figcaption{font-size:.76rem;line-height:1.3;color:var(--muted);margin-top:.3rem}
+/* Stir the bowl */
+.vc .mx-top{display:flex;justify-content:space-between;align-items:center;padding:.7rem .9rem 0;flex-wrap:wrap;gap:.4rem}
+.vc .mx-time{font-weight:700;font-size:.9rem;font-variant-numeric:tabular-nums}
+.vc .mx-stage{padding:.5rem .9rem}.vc .mx-bowl{max-width:260px;margin:0 auto}
+.vc .mx-bowl{position:relative}
+.vc .mx-bowl canvas{width:100%;height:auto;display:block;touch-action:none;cursor:grab}
+.vc .mx-bowl canvas:active{cursor:grabbing}
+.vc .mx-hint{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);margin:0;background:#1A1714;color:#fff;font-size:.8rem;font-weight:700;padding:.3rem .65rem;border-radius:99px;pointer-events:none;animation:mxp 1.4s ease-in-out infinite}
+@keyframes mxp{50%{transform:translate(-50%,-50%) scale(1.08)}}
+.vc .mx-pull canvas{width:100%;height:auto;display:block;border-top:1.5px dashed #D9CFBF;margin-top:.4rem}
+.vc .mx-cap{margin:.2rem 0 0;text-align:center;font-size:.66rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.vc .mx-out{padding:.2rem .9rem .3rem;min-height:3.4rem}
+.vc .mx-btns{display:flex;gap:.5rem;flex-wrap:wrap;padding:0 .9rem .9rem}
+.vc .mx-btns button{font:inherit;font-size:.85rem;font-weight:700;padding:.5rem .9rem;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:none}
+.vc .mx-btns .mx-hold,.vc .mx-btns .mx-rest{background:#FF8F1C}
+.vc .mx-btns .mx-reset{margin-left:auto;background:none;border-color:transparent;text-decoration:underline}
 
 .vc .gf-open{margin:1.2rem 0 0;font-size:1.02rem;line-height:1.55;max-width:38rem}
 .vc .gf-in{background:var(--cream);border-radius:10px;padding:1rem 1.2rem 1.1rem;margin:0 0 1rem}
@@ -385,14 +401,14 @@
 <a href="/guides/" style="font-size:.85rem;border-bottom:1.5px solid var(--orange)">&larr; Baking School</a>
 <div class="wrap">
   <h1>The science of baking, <em>in plain words.</em></h1>
-  <p class="lede">What heat, water, acid and air are really doing inside the bowl and the oven. Know why, and you can fix almost anything.</p>
+  <p class="lede">What happens in the bowl and the oven, and how to fix a bake.</p>
   <div class="facts"><span><b>6 lessons</b></span><span><b>About 60 minutes</b></span></div>
 
-  <p class="gf-open">Six lessons on why bakes rise, brown, set and go stale, so you can fix a bake instead of guessing. Ends inside the oven with a muffin you bake by the minute.</p>
+  <p class="gf-open">Why bakes rise, brown, set and go stale.</p>
   <div class="g-locked" data-school-lock="science-of-baking">
     <div class="gf-in">
       <p class="jump-h">In this course</p>
-      <ol><li>The four levers</li><li>Gluten and starch</li><li>How bakes rise</li><li>Browning</li><li>Why bakes set, and go stale</li><li>Inside the oven</li><li>A 10-question quiz and a printable chart</li></ol>
+      <ol><li>The four levers</li><li>Gluten and starch</li><li>How bakes rise</li><li>Browning</li><li>Setting and staling</li><li>Inside the oven</li><li>A 10-question quiz and a printable chart</li></ol>
     </div>
     <p class="g-lock-wait" data-school-wait>Opening your course…</p>
     <div class="g-tool g-pay" data-school-pay>
@@ -410,7 +426,7 @@
   <a class="rb-promo-link" href="/recipe-builder/">
     <span class="rb-label">The recipe builder</span>
     <strong>Put the science to work</strong>
-    <span class="rb-text">The tool I built to run my bakery. It shows the sugar, fat, leavener and binder in any recipe as a percent of the flour, and the center temperature to bake it to.</span>
+    <span class="rb-text">See the sugar, fat, leavener and binder in any recipe.</span>
     <em>Try it free &rarr;</em>
   </a>
   <div class="wb-badges"><a class="wb-badge" href="https://apps.apple.com/app/recipe-builder-for-bakers/id6817920070" target="_blank" rel="noopener" aria-label="Download on the App Store"><svg aria-hidden="true" width="20" height="24" viewBox="0 0 20 24"><path d="M16.4 12.7c0-2.9 2.4-4.3 2.5-4.4-1.4-2-3.5-2.3-4.2-2.3-1.8-.2-3.5 1-4.4 1-.9 0-2.3-1-3.8-1C4.6 6 2.8 7.2 1.8 9c-2.1 3.6-.5 8.9 1.5 11.8 1 1.4 2.2 3 3.7 3 1.5-.1 2-1 3.8-1s2.3 1 3.8.9c1.6 0 2.6-1.4 3.5-2.9 1.1-1.6 1.6-3.2 1.6-3.3 0 0-3.3-1.3-3.3-4.8zM13.5 4.2c.8-1 1.3-2.3 1.2-3.7-1.2.1-2.6.8-3.4 1.8-.7.8-1.4 2.2-1.2 3.5 1.3.1 2.6-.7 3.4-1.6z" fill="#FFFFFF"></path></svg><span><small>Download on the</small><b>App Store</b></span></a><a class="wb-badge" href="https://play.google.com/store/apps/details?id=com.wassembakes.recipebuilder" target="_blank" rel="noopener" aria-label="Get it on Google Play"><svg aria-hidden="true" width="22" height="24" viewBox="0 0 24 26"><path d="M2 1.5l12.2 11.5L2 24.5c-.6-.3-1-1-1-1.8V3.3c0-.8.4-1.5 1-1.8z" fill="#00D7FE"></path><path d="M18.3 9.1L14.2 13 2 1.5c.3-.2.8-.2 1.2 0z" fill="#32BB6A"></path><path d="M18.3 16.9L3.2 25.5c-.4.2-.9.2-1.2 0L14.2 13z" fill="#F43249"></path><path d="M18.3 9.1l4 2.3c1 .6 1 2 0 2.6l-4 2.9L14.2 13z" fill="#FFC100"></path></svg><span><small>GET IT ON</small><b>Google Play</b></span></a></div>

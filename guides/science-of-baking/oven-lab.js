@@ -5,13 +5,6 @@ document.querySelectorAll("[data-vin]").forEach(v=>{const i=v.querySelector("inp
 document.querySelectorAll("[data-say]").forEach(b=>b.addEventListener("click",()=>{
   const a=b.getAttribute("data-audio");if(a){new Audio(a).play().catch(()=>{});return}
   try{const u=new SpeechSynthesisUtterance(b.getAttribute("data-say"));u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}));
-/* Vinegar for your soda: 14 g of 5% vinegar uses up 1 g of baking soda. */
-document.querySelectorAll("[data-vin]").forEach(v=>{const i=v.querySelector("input"),o=v.querySelector("[data-vin-out]");
-  const set=()=>{const g=Math.max(0,parseFloat(i.value)||0);o.textContent=(Math.round(g*14*10)/10)+" g"};i.addEventListener("input",set);set()});
-/* Say it: plays a recording if the button has data-audio, else the browser voice. */
-document.querySelectorAll("[data-say]").forEach(b=>b.addEventListener("click",()=>{
-  const a=b.getAttribute("data-audio");if(a){new Audio(a).play().catch(()=>{});return}
-  try{const u=new SpeechSynthesisUtterance(b.getAttribute("data-say"));u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}));
 /* Levers: slide less / right / more, the matching result lights up. */
 document.querySelectorAll("[data-lv]").forEach(l=>{const i=l.querySelector("input"),p=l.querySelectorAll(".lv-ends p");
   const set=()=>p.forEach((x,k)=>x.classList.toggle("on",k==+i.value));i.addEventListener("input",set);set()});
@@ -53,7 +46,7 @@ function render(){
   const bad=Object.keys(v).map(k=>[k,d(v[k])]).filter(([k,x])=>Math.abs(x)>.2).sort((a,b)=>Math.abs(b[1])-Math.abs(a[1]));
   el.querySelector("[data-lv-pic]").innerHTML=draw();
   const V=el.querySelector("[data-lv-v]"),M=el.querySelector("[data-lv-m]"),res=el.querySelector(".lvb-res");
-  if(!bad.length){V.textContent="Tall dome, soft crumb.";M.textContent="Every lever in the middle. That's my muffin.";res.className="lvb-res ok"}
+  if(!bad.length){V.textContent="Tall dome, soft crumb.";M.textContent="All 4 in the middle.";res.className="lvb-res ok"}
   else{const [k,x]=bad[0],i=x<0?0:1;V.textContent=say[k][i];M.textContent="Fix: "+fix[k][i]+(bad[1]?" Then check the "+L[bad[1][0]].toLowerCase()+".":"");res.className="lvb-res"+(Math.abs(x)>.6?" far":"")}
   el.querySelectorAll("[data-lv]").forEach(r=>{r.querySelector("output").textContent=word(v[r.dataset.lv])});
 }
@@ -62,33 +55,104 @@ el.querySelector("[data-lv-reset]").addEventListener("click",()=>{Object.keys(v)
 render();
 })();
 
-/* Lesson 2: mix it. Wheat builds a gluten net with time; gluten-free builds nothing to toughen. */
+/* Lesson 2: stir the bowl. Stir with your finger; a pull test shows what the stirring built.
+   Wheat: stirring builds gluten, the dough stretches further. Gluten-free: stirring only clears clumps; the rest builds the hold. */
 (()=>{const el=document.getElementById("mix");if(!el)return;
-let flour="wheat",t=1;
-el.innerHTML=`<div class="tl-card"><div class="tl-res"><div data-mx-pic></div><div><p class="tl-v" data-mx-v></p><p class="tl-m" data-mx-m></p></div></div>
- <div class="tl-ctl"><div class="tl-seg" role="group" aria-label="Flour"><button type="button" data-f="wheat" class="on">Wheat flour</button><button type="button" data-f="gf">Gluten-free</button></div>
- <label for="mx-r">Mixing time <output data-mx-t></output></label><input id="mx-r" type="range" min="0" max="10" step="0.1" value="1">
- <div class="tl-ticks"><span>0</span><span>5</span><span>10 min</span></div></div></div>`;
-function pic(){const R=SB.rnd(9);let s=`<ellipse cx="100" cy="70" rx="72" ry="46" fill="${flour==="gf"?"#EFE6D2":"#EADBB8"}" stroke="#1A1714" stroke-width="1.5"/>`;
-  if(flour==="wheat"){const n=Math.round(4+t*5),w=.6+t*.35;for(let i=0;i<n;i++){const x1=40+R()*120,y1=36+R()*68,x2=40+R()*120,y2=36+R()*68;
-    s+=`<path d="M${x1.toFixed(1)} ${y1.toFixed(1)} Q${(100+(R()-.5)*60).toFixed(1)} ${(70+(R()-.5)*50).toFixed(1)} ${x2.toFixed(1)} ${y2.toFixed(1)}" stroke="#B5853F" stroke-width="${w.toFixed(2)}" fill="none" opacity="${(.35+t*.06).toFixed(2)}"/>`}}
-  else{for(let i=0;i<34;i++)s+=`<circle cx="${(40+R()*120).toFixed(1)}" cy="${(36+R()*68).toFixed(1)}" r="${(1.5+R()*2.5).toFixed(1)}" fill="#D8C9A6" opacity="${Math.max(.15,1-t*.4).toFixed(2)}"/>`;
-    s+=`<ellipse cx="100" cy="70" rx="${40+Math.min(t,3)*8}" ry="${22+Math.min(t,3)*5}" fill="#C9D9B8" opacity="${Math.min(.45,t*.15).toFixed(2)}"/>`}
-  return`<svg viewBox="20 18 160 106" role="img" aria-label="What mixing builds in the dough">${s}</svg>`}
-function render(){let v,m;
-  if(flour==="wheat"){if(t<.5){v="Lumpy. Not mixed yet.";m="Dry pockets of flour."}
-    else if(t<=1.5){v="Tender muffin.";m="Just a few gluten strands. Stop here for muffins and cakes."}
-    else if(t<=3){v="A cookie with chew.";m="More strands, more chew. Too much for a cake."}
-    else if(t<7){v="Tough muffin, tunnels inside.";m="The net is getting strong. Good for bread, bad for anything tender."}
-    else{v="Bread dough.";m="A strong, stretchy net that traps gas. 8 to 10 minutes of kneading builds it."}}
-  else{if(t<.5){v="Clumps of dry flour.";m="Mix on low and scrape the bowl."}
-    else if(t<3){v="Smooth, no clumps.";m="There's no gluten, so nothing gets tough. Now let it rest so the starch and binder can drink."}
-    else{v="Still fine.";m="Mixing longer doesn't toughen gluten-free. The rest builds the structure, not the mixer."}}
+el.innerHTML=`<div class="tl-card mx">
+ <div class="mx-top"><div class="tl-seg" role="group" aria-label="Flour"><button type="button" data-f="wheat" class="on">Wheat flour</button><button type="button" data-f="gf">Gluten-free</button></div><span class="mx-time" data-mx-t>0 min</span></div>
+ <div class="mx-stage"><div class="mx-bowl"><canvas width="440" height="440" aria-label="Mixing bowl. Stir it with your finger or mouse."></canvas><p class="mx-hint" data-mx-hint>Stir me &#8635;</p></div>
+  <div class="mx-pull"><canvas width="600" height="170" aria-label="Pull test"></canvas></div></div>
+ <div class="mx-out"><p class="tl-v" data-mx-v></p><p class="tl-m" data-mx-m></p></div>
+ <div class="mx-btns"><button type="button" class="mx-hold" data-mx-hold>Hold to mix</button><button type="button" class="mx-rest" data-mx-rest hidden>Rest 20 min</button><button type="button" class="mx-reset" data-mx-reset>Start over</button></div>
+</div>`;
+const bc=el.querySelector(".mx-bowl canvas"),pc=el.querySelector(".mx-pull canvas"),b=bc.getContext("2d"),p=pc.getContext("2d");
+let flour="wheat",mix=0,rest=0,resting=false,phase=0,last=null,holding=false,seen=false,tPull=0,spoon={x:220,y:150};
+const R=(s=>()=>(s=(s*16807)%2147483647)/2147483647);
+const MAXMIN=10; /* mix 0..1 = 0..10 min */
+function stir(da){const add=Math.abs(da)/(2*Math.PI)*0.035;mix=Math.min(1,mix+add);phase+=da;if(!seen){seen=true;el.querySelector("[data-mx-hint]").hidden=true}}
+/* pointer stirring */
+bc.addEventListener("pointerdown",e=>{bc.setPointerCapture(e.pointerId);last=ang(e)});
+bc.addEventListener("pointermove",e=>{const r=bc.getBoundingClientRect();spoon={x:(e.clientX-r.left)/r.width*440,y:(e.clientY-r.top)/r.height*440};
+  if(last===null)return;const a=ang(e);let d=a-last;if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;stir(d);last=a});
+["pointerup","pointercancel","pointerleave"].forEach(t=>bc.addEventListener(t,()=>last=null));
+function ang(e){const r=bc.getBoundingClientRect();return Math.atan2(e.clientY-r.top-r.height/2,e.clientX-r.left-r.width/2)}
+const hold=el.querySelector("[data-mx-hold]");
+["pointerdown"].forEach(t=>hold.addEventListener(t,e=>{e.preventDefault();holding=true}));
+["pointerup","pointerleave","pointercancel"].forEach(t=>hold.addEventListener(t,()=>holding=false));
+hold.addEventListener("keydown",e=>{if(e.key===" "||e.key==="Enter"){e.preventDefault();holding=true}});hold.addEventListener("keyup",()=>holding=false);
+el.querySelector("[data-mx-rest]").addEventListener("click",()=>{if(rest<1)resting=true});
+el.querySelector("[data-mx-reset]").addEventListener("click",()=>{mix=0;rest=0;resting=false;text()});
+el.querySelectorAll("[data-f]").forEach(x=>x.addEventListener("click",()=>{flour=x.dataset.f;mix=0;rest=0;resting=false;el.querySelectorAll("[data-f]").forEach(y=>y.classList.toggle("on",y===x));text()}));
+
+function drawBowl(){const c=b,W=440,cx=220,cy=220;c.clearRect(0,0,W,W);
+  /* bowl */
+  c.fillStyle="#1A171412";c.beginPath();c.ellipse(cx+6,cy+10,200,200,0,0,7);c.fill();
+  c.fillStyle="#F4F1EA";c.strokeStyle="#1A1714";c.lineWidth=4;c.beginPath();c.arc(cx,cy,200,0,7);c.fill();c.stroke();
+  c.fillStyle="#E4DCCB";c.beginPath();c.arc(cx,cy,176,0,7);c.fill();
+  /* batter */
+  const gf=flour==="gf",smooth=Math.min(1,mix*6);
+  const base=gf?SB.hex("#EFE3C6","#E9DCC0",rest):SB.hex("#EAD6AA","#E2C88F",mix);
+  c.save();c.beginPath();c.arc(cx,cy,166,0,7);c.clip();c.fillStyle=base;c.fillRect(0,0,W,W);
+  /* swirl */
+  c.lineCap="round";
+  for(let k=0;k<5;k++){c.beginPath();for(let t=0;t<=1;t+=.02){const rr=20+t*140,a=phase*.6+k*1.256+t*4.2;const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;t?c.lineTo(x,y):c.moveTo(x,y)}
+    c.strokeStyle=gf?"#D7C6A0":"#CDAE70";c.globalAlpha=.35;c.lineWidth=6;c.stroke()}
+  c.globalAlpha=1;
+  /* gluten strands (wheat): more, thicker, glossier as you mix */
+  if(!gf&&mix>.05){const n=Math.round(4+mix*40),rnd=R(7);c.strokeStyle="#A87632";
+    for(let i=0;i<n;i++){const r0=30+rnd()*120,a0=rnd()*6.28+phase*.6,len=.6+rnd()*1.6;c.beginPath();
+      for(let t=0;t<=1;t+=.1){const rr=r0+Math.sin(t*3)*12,a=a0+t*len;const x=cx+Math.cos(a)*rr,y=cy+Math.sin(a)*rr;t?c.lineTo(x,y):c.moveTo(x,y)}
+      c.globalAlpha=Math.min(.85,.2+mix*.7);c.lineWidth=1+mix*3.5;c.stroke()}
+    c.globalAlpha=Math.min(.5,mix*.6);c.fillStyle="#fff";c.beginPath();c.ellipse(cx-50,cy-60,60*mix+10,14,-.5,0,7);c.fill();c.globalAlpha=1}
+  /* dry flour clumps: stirred away */
+  const rc=R(3),clumps=Math.round(26*(1-smooth));
+  for(let i=0;i<clumps;i++){const a=rc()*6.28+phase*.6,rr=20+rc()*135,s=5+rc()*9;c.fillStyle="#FBF7EE";c.strokeStyle="#CBB993";c.lineWidth=1.5;
+    c.beginPath();c.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,s,0,7);c.fill();c.stroke()}
+  /* gluten-free resting: starch grains swell and go clear */
+  if(gf){const rg=R(11);for(let i=0;i<60;i++){const a=rg()*6.28+phase*.6,rr=10+rg()*150,s=2+rg()*2+rest*5;
+    c.fillStyle=SB.hex("#FFFDF7","#E9D9B4",rest);c.globalAlpha=.9-rest*.5;c.beginPath();c.arc(cx+Math.cos(a)*rr,cy+Math.sin(a)*rr,s,0,7);c.fill()}c.globalAlpha=1}
+  c.restore();
+  /* spoon */
+  const sx=Math.max(60,Math.min(380,spoon.x)),sy=Math.max(60,Math.min(380,spoon.y)),ra=Math.atan2(sy-cy,sx-cx);
+  c.save();c.translate(sx,sy);c.rotate(ra);c.fillStyle="#C9A26B";c.strokeStyle="#1A1714";c.lineWidth=3;
+  c.beginPath();c.ellipse(0,0,26,18,0,0,7);c.fill();c.stroke();c.fillRect(24,-6,200,12);c.strokeRect(24,-6,200,12);c.restore();
+}
+/* pull test: two pieces pulled apart; the strand holds until it reaches what the dough can take */
+function drawPull(dt){const c=p,W=600,H=170,cx=300,y=95;c.clearRect(0,0,W,H);tPull=(tPull+dt/2600)%1;
+  const gf=flour==="gf",ready=mix>=.05;
+  const hold=gf?(ready?30+rest*330:8):(10+Math.pow(mix,.8)*380);
+  const pull=Math.min(1,tPull/.7)*400,d=Math.min(pull,hold),torn=pull>hold;
+  const off=torn?Math.min(pull,hold+60):d,lx=cx-30-off/2,rx=cx+30+off/2;
+  const col=gf?SB.hex("#EFE3C6","#E3D2AE",rest):SB.hex("#EAD6AA","#DDBF83",mix);
+  c.lineWidth=3;c.strokeStyle="#1A1714";c.fillStyle=col;
+  if(!torn&&d>2){const th=Math.max(2.5,34-d*.075);c.beginPath();c.moveTo(lx,y-th);c.quadraticCurveTo(cx,y-th*.3,rx,y-th);c.lineTo(rx,y+th);c.quadraticCurveTo(cx,y+th*.3,lx,y+th);c.closePath();
+    c.globalAlpha=!gf&&mix>.6?.7:1;c.fill();c.globalAlpha=1;c.stroke()}
+  if(torn){const e=Math.min(34,hold*.25+8);[[lx,1],[rx,-1]].forEach(([x,s])=>{c.beginPath();c.moveTo(x,y-20);for(let k=0;k<=5;k++)c.lineTo(x+s*(e+(k%2?-7:5)),y-20+k*8);c.lineTo(x,y+20);c.closePath();c.fill();c.stroke()});
+    if(gf&&!ready){c.fillStyle="#FBF7EE";for(let k=0;k<7;k++){c.beginPath();c.arc(cx-30+k*10,y+30+(k%3)*8,4,0,7);c.fill();c.stroke()}}}
+  [lx,rx].forEach((x,i)=>{c.beginPath();c.ellipse(x+(i?32:-32),y,40,36,0,0,7);c.fill();c.stroke()});
+  const lab=torn?(gf&&!ready?"Crumbles":"Tears"):(pull>=399?"Stretches":"");
+  if(lab){c.fillStyle=torn?"#C2410C":"#2F7D32";c.font="700 26px system-ui,sans-serif";c.textAlign="center";c.fillText(lab,cx,32)}
+  c.fillStyle="#6B6259";c.font="600 18px system-ui,sans-serif";c.textAlign="left";c.fillText("PULL TEST",10,H-10);
+}
+function text(){let v,m;const t=mix*MAXMIN;
+  if(flour==="wheat"){if(t<.5){v="Lumpy.";m="Dry flour pockets."}
+    else if(t<=1.5){v="Muffin batter.";m="A few strands. Stop here for tender."}
+    else if(t<=3){v="Cookie dough.";m="More strands, more chew."}
+    else if(t<7){v="Tough muffin.";m="Too strong for tender bakes."}
+    else{v="Bread dough.";m="A strong net that holds gas."}}
+  else{if(t<.5){v="Clumps.";m="Mix on low, scrape the bowl."}
+    else if(rest<.05){v="Smooth.";m="Mixing more won't toughen it. Now rest it."}
+    else if(rest<1){v="Resting...";m="Starch and binder drink the water."}
+    else{v="Ready.";m="Resting made it hold together."}}
   el.querySelector("[data-mx-v]").textContent=v;el.querySelector("[data-mx-m]").textContent=m;
-  el.querySelector("[data-mx-t]").textContent=(Math.round(t*2)/2)+" min";el.querySelector("[data-mx-pic]").innerHTML=pic()}
-el.querySelector("input").addEventListener("input",e=>{t=+e.target.value;render()});
-el.querySelectorAll("[data-f]").forEach(b=>b.addEventListener("click",()=>{flour=b.dataset.f;el.querySelectorAll("[data-f]").forEach(x=>x.classList.toggle("on",x===b));render()}));
-render();
+  el.querySelector("[data-mx-t]").textContent=(Math.round(t*2)/2)+" min"+(flour==="gf"&&rest>0?" + "+Math.round(rest*20)+" min rest":"");
+  const rb=el.querySelector("[data-mx-rest]");rb.hidden=!(flour==="gf"&&t>=.5&&rest<1)}
+let on=true,prev=0;new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(el);
+function loop(ts){const dt=prev?Math.min(60,ts-prev):16;prev=ts;
+  if(holding){stir(dt/1000*5);const a=phase*.6;spoon={x:220+Math.cos(a)*110,y:220+Math.sin(a)*110}}
+  if(resting){rest=Math.min(1,rest+dt/2500);if(rest>=1)resting=false}
+  drawBowl();drawPull(dt);text();if(on)requestAnimationFrame(loop);else prev=0}
+text();drawBowl();drawPull(16);
 })();
 
 /* Lesson 4: brown it. Sugar, pH and oven heat move the crust color. */
