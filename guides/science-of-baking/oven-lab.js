@@ -33,18 +33,18 @@ function word(x){return x<20?"Way too little":x<40?"A little low":x<=60?"Just ri
 function draw(){
   const su=d(v.su),st=d(v.st),fa=d(v.fa),le=d(v.le),R=SB.rnd(5);
   const rise=le<0?1+le*.8:1-Math.max(0,le-.4)*.6, sink=Math.max(0,le-.35)*1.4+Math.max(0,-st-.3)*1.2;
-  const h=10+38*rise*(st<-.3?.85:1), w=44+fa*5+su*2, top=96, mid=top-h+sink*h*.9;
+  const h=10+38*rise*(st<-.3?.85:1)*(fa>0?1-fa*.4:1+fa*.25), w=44+fa*12+su*2, top=96, mid=top-h+sink*h*.9;
   const crust=SB.hex(SB.hex("#F2E2BD","#C98A3D",.5+su*.5+(fa>0?fa*.1:0)),"#7A4520",Math.max(0,su-.5)*1.2);
   const crumb=st>.3?SB.hex("#F1DFB8","#D9BE86",(st-.3)/.7):fa<-.3?SB.hex("#F1DFB8","#F7EBD2",(-fa-.3)/.7):"#F1DFB8";
   let s=`<ellipse cx="100" cy="130" rx="70" ry="5" fill="#1A1714" opacity=".08"/>`;
-  if(fa>.35)s+=`<ellipse cx="100" cy="129" rx="${52+fa*22}" ry="6" fill="#E9B949" opacity="${(fa-.35)*1.1}"/>`;
+  if(fa>.15)s+=`<ellipse cx="100" cy="129" rx="${52+fa*26}" ry="${4+fa*5}" fill="#E9B949" opacity="${Math.min(.9,(fa-.15)*1.3)}"/>`;
   s+=`<path d="M66 128 L58 ${top} L142 ${top} L134 128 Z" fill="#F4F1EA" stroke="#1A1714" stroke-width="1.5"/>`;
   for(let i=-3;i<=3;i++)s+=`<line x1="${100+i*12}" y1="${top}" x2="${100+i*9.6}" y2="128" stroke="#1A1714" stroke-width=".7" opacity=".45"/>`;
   const dome=`M${100-w} ${top+1} C${100-w} ${top-h*.95},${100-w*.42} ${mid},100 ${mid} C${100+w*.42} ${mid},${100+w} ${top-h*.95},${100+w} ${top+1} Z`;
   s+=`<path d="${dome}" fill="${crumb}"/><path d="${dome}" fill="none" stroke="${crust}" stroke-width="7"/><path d="${dome}" fill="none" stroke="#1A1714" stroke-width="1.5"/>`;
   if(st>.3)s+=`<path d="M${100-w*.65} ${top-3} Q100 ${top-9} ${100+w*.65} ${top-3}" stroke="#A8864E" stroke-width="${3+st*4}" fill="none" opacity=".75"/>`;
-  if(fa<-.3||su<-.5)s+=`<path d="M84 ${mid+5} l7 5 l5 -4 l7 6 M108 ${mid+4} l6 6 l7 -3" stroke="#6B3F1D" stroke-width="1.4" fill="none" opacity="${Math.min(1,(Math.max(-fa,-su)-.3)*2)}"/>`;
-  if(fa>.4||su>.5)s+=`<ellipse cx="88" cy="${mid+7}" rx="12" ry="3" fill="#fff" opacity="${Math.min(.7,Math.max(fa,su)-.3)}"/>`;
+  if(fa<-.15||su<-.5)s+=`<path d="M84 ${mid+5} l7 5 l5 -4 l7 6 M108 ${mid+4} l6 6 l7 -3 M70 ${mid+14} l6 3 l4 -3 M120 ${mid+13} l5 4 l6 -2" stroke="#6B3F1D" stroke-width="1.6" fill="none" opacity="${Math.min(1,(Math.max(-fa,-su)-.15)*2)}"/>`;
+  if(fa>.2||su>.5)s+=`<ellipse cx="88" cy="${mid+7}" rx="${12+Math.max(0,fa)*8}" ry="3" fill="#fff" opacity="${Math.min(.8,Math.max(fa,su)-.15)}"/>`;
   if(st<-.3)for(let i=0;i<6;i++)s+=`<rect x="${56+i*16+R()*6}" y="${124+R()*6}" width="${3+R()*3}" height="${3+R()*2}" fill="${crumb}" stroke="#7A4A22" stroke-width=".6" opacity="${Math.min(1,(-st-.3)*2)}"/>`;
   if(le<-.3){/* tight crumb dots */for(let i=0;i<8;i++)s+=`<circle cx="${80+R()*40}" cy="${top-4-R()*h*.5}" r=".9" fill="#A8864E"/>`}
   return`<svg viewBox="36 30 128 106" role="img" aria-label="The muffin your levers make">${s}</svg>`;
