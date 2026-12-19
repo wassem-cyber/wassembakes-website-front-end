@@ -11,8 +11,8 @@ function crustNote(c){return c<212?"Heating up":c<=213?"Held at 212&deg;F by wat
 function centerNote(c){return c<140?"Still batter":c<180?"Gas expands":c<205?"Set, still gummy":"Done"}
 function verdict(t,ce,cr){
   if(t>=26)return["over","Over. It's drying out.","Done at 205&deg;F. Every extra minute dries the crumb."];
-  if(ce>=205)return["ok","Done. Pull it.","Center 205 to 210&deg;F. Golden outside, set inside."];
-  if(ce>=180&&cr>=300)return["","Golden, but not done.","The top looks ready. The center isn't. Pull it now and it sinks."];
+  if(ce>=205)return["ok","Done. Take it out.","Center 205 to 210&deg;F. Golden outside, set inside."];
+  if(ce>=180&&cr>=300)return["","Golden, but not done.","The top looks ready. The center isn't. Take it out now and it sinks."];
   if(ce>=180)return["","Set, but gummy.","The rise has stopped. Starch still needs heat to firm up."];
   if(ce>=140)return["","Rising.","Every bubble grows as it heats. Baking powder gives its second burst."];
   if(cr>=212)return["","The crust is stuck at 212&deg;F.","Water on the surface boils off first. Only a dry crust can brown."];
