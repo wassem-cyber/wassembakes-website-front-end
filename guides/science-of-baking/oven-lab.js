@@ -66,14 +66,16 @@ breakIt();
    per = g of that ingredient to use up 1 g of baking soda (approximate). */
 (()=>{const el=document.getElementById("fz");if(!el)return;
 const A=[
- {n:"Vinegar 5%",per:14,step:15,u:"Tbsp",sp:1,m:"Fast. No taste once baked."},
- {n:"Lemon juice",per:14,step:15,u:"Tbsp",sp:1,m:"Fast. A little lemon flavor."},
- {n:"Cream of tartar",per:2.2,step:3,u:"tsp",sp:.9,m:"Fast. It's the acid in homemade baking powder."},
- {n:"Yogurt, buttermilk",per:100,step:60,u:"\u00bc cup",sp:.6,m:"Medium. Adds tang and moisture."},
- {n:"Natural cocoa",per:25,step:5.4,u:"Tbsp",sp:.5,m:"Slow. Dutch cocoa has no acid."},
- {n:"Applesauce",per:100,step:60,u:"\u00bc cup",sp:.4,m:"Weak. Mostly adds moisture."},
- {n:"Brown sugar",per:170,step:12.5,u:"Tbsp",sp:.3,m:"Very weak. Mostly adds color."},
- {n:"Maple syrup",per:0,step:20,u:"Tbsp",sp:0,m:"Almost no acid. It browns, it doesn't lift."}];
+ {n:"Vinegar 5%",per:14,d:5,sp:1,m:"Fast. No taste once baked."},
+ {n:"Lemon juice",per:14,d:5,sp:1,m:"Fast. A little lemon flavor."},
+ {n:"Cream of tartar",per:2.2,d:3,sp:.9,m:"Fast. It's the acid in homemade baking powder."},
+ {n:"Yogurt, buttermilk",per:100,d:5,sp:.6,m:"Medium. Adds tang and moisture."},
+ {n:"Natural cocoa",per:25,d:1.8,sp:.5,m:"Slow. Dutch cocoa has no acid."},
+ {n:"Applesauce",per:100,d:5,sp:.4,m:"Weak. Mostly adds moisture."},
+ {n:"Brown sugar",per:170,d:4.2,sp:.3,m:"Very weak. Mostly adds color."},
+ {n:"Maple syrup",per:0,d:6.6,sp:0,m:"Almost no acid. It browns, it doesn't lift."}];
+/* spoon sizes in tsp */
+const U=[[.25,"\u00bc tsp"],[.5,"\u00bd tsp"],[1,"1 tsp"],[3,"1 Tbsp"],[12,"\u00bc cup"],[24,"\u00bd cup"],[48,"1 cup"]];
 const S=[["\u00bc tsp",1.2],["\u00bd tsp",2.4],["1 tsp",4.8]];
 let ai=0,si=2,g=0,burst=0,pour=0,bub=[];
 el.innerHTML=`<div class="tl-card fz-card">
@@ -84,26 +86,27 @@ el.innerHTML=`<div class="tl-card fz-card">
  <div class="fz-btns"><button type="button" class="fz-pour" data-fz-pour></button><button type="button" class="fz-empty" data-fz-empty>Start over</button></div></div></div>`;
 const cv=el.querySelector("canvas"),c=cv.getContext("2d"),$=q=>el.querySelector(q);
 const fr=x=>{const r=Math.round(x*4)/4,w=Math.floor(r),q=r-w,f=q===.25?"\u00bc":q===.5?"\u00bd":q===.75?"\u00be":"";return(w?w:"")+(w&&f?" ":"")+(f||(w?"":"0"))};
-function amt(a,grams){const n=grams/a.step;if(a.u==="\u00bc cup")return fr(n/4)+" cup";if(a.u==="Tbsp"&&n>=8)return fr(n/16)+" cup";if(a.u==="tsp"&&n>=6)return fr(n/3)+" Tbsp";return fr(n)+" "+a.u}
+function amt(a,grams){const t=grams/a.d;if(t<2.9)return fr(Math.max(.25,t))+" tsp";if(t<11.9)return fr(t/3)+" Tbsp";const c=t/48;return fr(c)+(c>1.1?" cups":" cup")}
+function stepOf(){const {a,need}=state();const tsp=(a.per?need:20*S[si][1])/a.d/2.5;let u=U[0];for(const x of U)if(x[0]<=tsp)u=x;return u}
 function state(){const a=A[ai],soda=S[si][1],need=a.per*soda,f=a.per?Math.min(1,g/need):0,ex=a.per?g/need-1:0;return{a,soda,need,f,ex}}
 function text(){const {a,need,f,ex}=state();let v,m;
   if(!a.per&&g>0){v="No fizz.";m="Maple has almost no acid."}
   else if(g===0){v="No acid, no gas.";m="Soda alone tastes soapy."}
   else if(f<.5){v="A little fizz.";m="Most of the soda is left. Soapy, dark spots."}
-  else if(f<.95){v="Almost.";m="About "+amt(a,need-g)+" more."}
+  else if(f<.95){v="Almost.";m="Add about "+amt(a,need-g)+" more."}
   else if(ex<=.5){v="All the soda is used.";m="Full lift. Clean taste."}
   else{v="Extra acid.";m="No more lift. Tangier and paler."}
   $("[data-fz-v]").textContent=v;$("[data-fz-m]").textContent=m;
   $("[data-fz-need]").innerHTML=a.per?`To use all ${S[si][0]} soda: <b>${amt(a,need)}</b> <span>(${Math.round(need)}&nbsp;g)</span>`:`Can't use up soda on its own.`;
-  $("[data-fz-note]").textContent=a.m;$("[data-fz-pour]").textContent="Pour "+(a.u==="\u00bc cup"?"\u00bc cup":"1 "+a.u);}
-$("[data-fz-pour]").addEventListener("click",()=>{const {a,need,f}=state();const before=f;g+=a.step;const after=state().f;burst=Math.min(1.6,burst+(after-before)*3*(a.sp||0)+.05);pour=1;text()});
+  $("[data-fz-note]").textContent=a.m;$("[data-fz-pour]").textContent="Pour "+stepOf()[1];}
+$("[data-fz-pour]").addEventListener("click",()=>{const {a,need,f}=state();const before=f;g+=stepOf()[0]*a.d;const after=state().f;burst=Math.min(1.6,burst+(after-before)*3*(a.sp||0)+.05);pour=1;text()});
 $("[data-fz-empty]").addEventListener("click",()=>{g=0;burst=0;bub=[];text()});
 $("[data-fz-a]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ai=+b.dataset.i;g=0;burst=0;bub=[];el.querySelectorAll("[data-fz-a] button").forEach(x=>x.classList.toggle("on",x===b));text()});
 $("[data-fz-s]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;si=+b.dataset.i;g=0;burst=0;bub=[];el.querySelectorAll("[data-fz-s] button").forEach(x=>x.classList.toggle("on",x===b));text()});
 function draw(dt){const {a,f,ex}=state();c.clearRect(0,0,360,380);
   const L=70,R=290,T=60,B=340;
   /* liquid level */
-  const lv=Math.min(1,g/(a.step*10)),top=B-30-lv*150,foam=f*(a.sp?1:0)*120*Math.min(1,.4+a.sp);
+  const lv=Math.min(1,g/(stepOf()[0]*a.d*8)),top=B-30-lv*150,foam=f*(a.sp?1:0)*120*Math.min(1,.4+a.sp);
   const tint=a.n.startsWith("Natural")?"#8A5A3C":a.n.startsWith("Brown")?"#C79A5B":a.n.startsWith("Maple")?"#C7863A":a.n.startsWith("Apple")?"#E7C98A":a.n.startsWith("Yog")?"#F7F3EA":"#F3E9C6";
   c.save();c.beginPath();c.moveTo(L,T);c.lineTo(L+6,B-10);c.quadraticCurveTo(L+8,B,L+22,B);c.lineTo(R-22,B);c.quadraticCurveTo(R-8,B,R-6,B-10);c.lineTo(R,T);c.clip();
   if(g>0){c.fillStyle=tint;c.globalAlpha=.85;c.fillRect(0,top,360,B-top);c.globalAlpha=1}
