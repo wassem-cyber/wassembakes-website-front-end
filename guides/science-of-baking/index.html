@@ -307,19 +307,71 @@
 .vc .io-s label output{font-variant-numeric:tabular-nums}
 .vc .io-s input{width:100%;accent-color:#FF8F1C;margin:.35rem 0 0}
 .vc .io-ticks{display:flex;justify-content:space-between;font-size:.66rem;color:var(--muted)}
-/* levers */
-.vc .levers{display:grid;gap:.7rem;max-width:620px}
-.vc .lv{border:1.5px solid var(--ink);border-radius:10px;padding:.75rem .9rem .8rem;background:var(--paper)}
-.vc .lv-h{display:flex;align-items:baseline;gap:.6rem;flex-wrap:wrap}
-.vc .lv-h b{font-family:var(--display);font-weight:400;font-size:1.25rem}
-.vc .lv-h span{font-size:.82rem;color:var(--muted)}
-.vc .lv-track{display:grid;grid-template-columns:auto 1fr auto;gap:.6rem;align-items:center;margin:.45rem 0 .3rem;font-size:.7rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-.vc .lv-track input{width:100%;accent-color:#FF8F1C;margin:0;height:28px}
-.vc .lv-ends{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.4rem}
-.vc .lv-ends p{margin:0;padding:.35rem .4rem;border-radius:6px;font-size:.82rem;line-height:1.3;text-align:center;color:var(--muted)}
-.vc .lv-ends p:first-child{text-align:left}.vc .lv-ends p:last-child{text-align:right}
-.vc .lv-ends p.on{background:#FFE7CC;color:var(--ink);font-weight:600}
-.vc .lv-ends p.on:nth-child(2){background:#E3EFD9}
+/* deeper lessons */
+.vc .sub-h{margin:1.4rem 0 .55rem}
+.vc .jobs-intro+.sub-h{margin-top:.4rem}
+.vc .fx{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:0 0 .8rem}
+.vc .fx p{margin:0;background:var(--cream);border-radius:10px;padding:.75rem .85rem;font-size:.88rem;line-height:1.45}
+.vc .fx p b{display:block;font-weight:700;margin:0 0 .15rem}
+@media(max-width:560px){.vc .fx{grid-template-columns:1fr}}
+.vc .bir-table{margin:0 0 .8rem}
+.vc .chem{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:.6rem;margin:0 0 .6rem}
+.vc .chem .fx{grid-template-columns:1fr;margin:0}
+@media(max-width:700px){.vc .chem{grid-template-columns:1fr}}
+.vc .chem-main{border:1.5px solid var(--ink);border-radius:10px;padding:.9rem 1rem;background:var(--paper)}
+.vc .chem-main p{margin:0 0 .5rem;font-size:.92rem}
+.vc .chem-big{font-family:var(--display);font-size:1.2rem!important;line-height:1.3;margin:0 0 .5rem}
+.vc .chem-big b{color:#C25E00;font-weight:600}
+.vc .eq{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem;font-weight:700}
+.vc .eq span{background:#FFE7CC;border-radius:6px;padding:.2rem .45rem;font-weight:600;font-size:.84rem}
+.vc .acids{display:flex;flex-wrap:wrap;gap:.35rem;margin:.4rem 0 0}
+.vc .acids span{border:1px solid var(--line);background:#F1F7EA;border-radius:6px;padding:.2rem .5rem;font-size:.8rem}
+.vc .vin{margin:0 0 .8rem;max-width:520px}
+.vc .vin label{font-size:.8rem;font-weight:600}
+.vc .vin-row{display:flex;align-items:center;gap:.4rem;margin:.3rem 0 .5rem}
+.vc .vin-row input{font:inherit;font-size:16px;width:6rem;padding:.45rem .6rem;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink)}
+.vc .vin-out{margin:0;font-size:1rem}.vc .vin-out b{font-family:var(--display);font-size:1.5rem;font-weight:400}
+.vc .vin-note{margin:.3rem 0 0;font-size:.8rem;color:var(--muted)}
+.vc .can{display:grid;gap:.7rem;margin:.2rem 0 .8rem}
+.vc .can-row>p{margin:0 0 .3rem;font-size:.8rem;color:var(--muted)}.vc .can-row>p b{color:var(--ink);font-size:.95rem;margin-right:.4rem}
+.vc .can-bar{display:flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;min-height:40px}
+.vc .can-bar i{display:grid;place-items:center;font-style:normal;font-size:.72rem;font-weight:600;padding:.2rem;text-align:center;line-height:1.1;border-left:1.5px solid var(--ink)}
+.vc .can-bar i:first-child{border-left:0}
+.vc .c-soda{background:#FFFFFF}.vc .c-fast{background:#FFD451}.vc .c-slow{background:#FF8F1C}.vc .c-starch{background:#E9E2D3}
+.vc .can-row>span{display:block;margin:.3rem 0 0;font-size:.82rem;color:var(--muted);line-height:1.4}
+.vc .say{font:inherit;font-family:'Inter Tight',system-ui,sans-serif;font-size:.78rem;font-weight:600;margin-left:.3rem;padding:.2rem .5rem;border:1.5px solid var(--ink);border-radius:999px;background:var(--paper);color:var(--ink);cursor:pointer;vertical-align:middle}
+.vc .sc2 b{display:flex;flex-wrap:wrap;align-items:center;gap:.2rem}
+/* lever board */
+.vc .lvb{border:2px solid var(--ink);border-radius:12px;background:var(--paper);overflow:hidden;max-width:560px;margin:0 0 1rem}
+.vc .lvb-res,.vc .tl-res{display:grid;grid-template-columns:170px 1fr;gap:.7rem;align-items:center;padding:.7rem .9rem;background:#FFE7CC;border-bottom:2px solid var(--ink);min-height:120px}
+.vc .lvb-res.ok{background:#E3EFD9}.vc .lvb-res.far{background:#F6D3C4}
+.vc .lvb-res svg,.vc .tl-res svg{width:170px;height:auto;display:block}
+.vc .lvb-v,.vc .tl-v{margin:0;font-family:var(--display);font-size:1.25rem;line-height:1.2}
+.vc .lvb-m,.vc .tl-m{margin:.3rem 0 0;font-size:.84rem;line-height:1.35;color:var(--muted)}
+.vc .lv{padding:.6rem .9rem .5rem;border-bottom:1px solid var(--line)}
+.vc .lv-h{display:flex;align-items:baseline;gap:.5rem;flex-wrap:wrap}
+.vc .lv-h b{font-family:var(--display);font-weight:400;font-size:1.15rem}
+.vc .lv-h span{font-size:.78rem;color:var(--muted)}
+.vc .lv-h output{margin-left:auto;font-size:.78rem;font-weight:700}
+.vc .lv input,.vc .tl-ctl input[type=range]{width:100%;accent-color:#FF8F1C;margin:.3rem 0 .1rem;height:30px;cursor:grab}
+.vc .lv-ends{display:flex;justify-content:space-between;gap:.5rem;font-size:.74rem;color:var(--muted)}
+.vc .lv-ends p{margin:0}.vc .lv-ends p:last-child{text-align:right}
+.vc .lvb-hint{margin:0;padding:.55rem .9rem 0;font-size:.82rem;font-weight:600;color:#C25E00}
+.vc .lvb-reset{font:inherit;font-size:.8rem;font-weight:600;margin:.5rem .9rem .8rem;padding:.35rem .8rem;border:1.5px solid var(--ink);border-radius:8px;background:var(--paper);color:var(--ink);cursor:pointer}
+@media(max-width:420px){.vc .lvb-res,.vc .tl-res{grid-template-columns:118px 1fr}.vc .lvb-res svg,.vc .tl-res svg{width:118px}}
+/* small tool cards (mix, brown) */
+.vc .tl-card{border:2px solid var(--ink);border-radius:12px;background:var(--paper);overflow:hidden;max-width:560px;margin:0 0 1rem}
+.vc .tl-ctl{padding:.7rem .9rem .9rem}
+.vc .tl-ctl label{display:flex;justify-content:space-between;font-size:.82rem;font-weight:600;margin-top:.5rem}
+.vc .tl-ticks{display:flex;justify-content:space-between;font-size:.68rem;color:var(--muted)}
+.vc .tl-seg{display:inline-flex;border:1.5px solid var(--ink);border-radius:8px;overflow:hidden;margin:0 .4rem .4rem 0}
+.vc .tl-seg button{font:inherit;font-size:.82rem;font-weight:600;padding:.4rem .75rem;border:0;background:var(--paper);color:var(--ink);cursor:pointer}
+.vc .tl-seg button.on{background:#FF8F1C;color:#1A1714}
+/* photos */
+.vc .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem;margin:.2rem 0 1rem}
+.vc .pics figure{margin:0}
+.vc .pics img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block}
+.vc .pics figcaption{font-size:.76rem;line-height:1.3;color:var(--muted);margin-top:.3rem}
 
 .vc .gf-open{margin:1.2rem 0 0;font-size:1.02rem;line-height:1.55;max-width:38rem}
 .vc .gf-in{background:var(--cream);border-radius:10px;padding:1rem 1.2rem 1.1rem;margin:0 0 1rem}
@@ -334,7 +386,7 @@
 <div class="wrap">
   <h1>The science of baking, <em>in plain words.</em></h1>
   <p class="lede">What heat, water, acid and air are really doing inside the bowl and the oven. Know why, and you can fix almost anything.</p>
-  <div class="facts"><span><b>6 lessons</b></span><span><b>About 40 minutes</b></span></div>
+  <div class="facts"><span><b>6 lessons</b></span><span><b>About 60 minutes</b></span></div>
 
   <p class="gf-open">Six lessons on why bakes rise, brown, set and go stale, so you can fix a bake instead of guessing. Ends inside the oven with a muffin you bake by the minute.</p>
   <div class="g-locked" data-school-lock="science-of-baking">
