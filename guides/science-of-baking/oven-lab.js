@@ -1,3 +1,6 @@
+/* Levers: slide less / right / more, the matching result lights up. */
+document.querySelectorAll("[data-lv]").forEach(l=>{const i=l.querySelector("input"),p=l.querySelectorAll(".lv-ends p");
+  const set=()=>p.forEach((x,k)=>x.classList.toggle("on",k==+i.value));i.addEventListener("input",set);set()});
 /* The science of baking: inside the oven. A gluten-free muffin at 375F, slide the time, watch crust and center. */
 (()=>{
 const el=document.getElementById("io");if(!el)return;
