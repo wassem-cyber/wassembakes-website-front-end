@@ -410,6 +410,20 @@
 .vc .num2 th:nth-child(2),.vc .num2 td:nth-child(2){width:1%;white-space:nowrap;padding-right:1.2rem}
 .vc .pics img{height:auto;max-height:240px}.vc .pics{max-width:720px}.vc .rise3{max-width:560px}.vc .rise3 figcaption{font-size:.8rem}
 .vc .lvb-rb{display:block;margin:.2rem .9rem .6rem;padding:.6rem .75rem;border-radius:8px;background:#1A1714;color:#fff;font-size:.84rem;line-height:1.35;text-decoration:none}.vc .lvb-rb b{color:#FF8F1C}.vc .lvb-rb[hidden]{display:none}
+.vc .rise3 figure{border:0;padding:0;background:none}
+.vc .rz{position:relative;overflow:hidden;border-radius:8px}
+.vc .rz img{display:block;width:100%;height:auto}
+.vc .rz-fx{position:absolute;inset:0;pointer-events:none}
+.vc .rz-fx i{position:absolute;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);border-radius:50%;background:rgba(255,255,255,.85);border:1px solid rgba(190,150,70,.8);opacity:0}
+.vc .rz-b{animation:rzUp var(--d) linear var(--dl) infinite paused}
+.vc .rz-slow{background:rgba(255,248,230,.7)!important}
+.vc .rz-pop{animation:rzPop var(--d) ease-in-out var(--dl) infinite paused}
+.vc .rz-ring{position:absolute;left:12%;top:20%;width:76%;height:auto;fill:none;stroke:#1A1714;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:6 7;opacity:.45;animation:rzSpin 2.4s linear infinite paused}
+.vc .rise3.on .rz-fx *{animation-play-state:running}
+@keyframes rzUp{0%{top:var(--t0);transform:scale(.5);opacity:0}15%{opacity:1}80%{opacity:.9}100%{top:var(--t1);transform:scale(1);opacity:0}}
+@keyframes rzPop{0%,100%{transform:scale(0);opacity:0}45%{transform:scale(1);opacity:1}60%{transform:scale(1.15);opacity:0}}
+@keyframes rzSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.vc .rz-fx{display:none}}
 
 .vc .gf-open{margin:1.2rem 0 0;font-size:1.02rem;line-height:1.55;max-width:38rem}
 .vc .gf-in{background:var(--cream);border-radius:10px;padding:1rem 1.2rem 1.1rem;margin:0 0 1rem}

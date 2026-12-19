@@ -337,6 +337,7 @@ function render(){
 q("input").addEventListener("input",e=>{t=+e.target.value;render()});
 render();
 })();
+(()=>{const r=document.querySelector('[data-rise]');if(!r)return;new IntersectionObserver(es=>r.classList.toggle('on',es[0].isIntersecting)).observe(r)})();
 
 (function(){var a=document.querySelector("[data-sci-pdf]");if(!a)return;var s={};try{s=JSON.parse(localStorage.getItem("wb-school")||"{}")||{}}catch(e){}
 a.href="https://us-central1-wassembakes-app.cloudfunctions.net/school?pdf=science-of-baking&m="+encodeURIComponent(s.email||"")+"&k="+encodeURIComponent(s.token||"")})();
