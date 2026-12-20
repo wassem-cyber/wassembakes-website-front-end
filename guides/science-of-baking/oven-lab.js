@@ -70,8 +70,8 @@ const fmt=t=>t<2.9?fr(Math.max(.25,t))+" tsp":(t<11.9||(t<47.9&&Math.abs(t/12-Ma
 const LMIN=Math.log(.25),LMAX=Math.log(384),W=360,X0=118,X1=330,RH=40,T=10,H=T+R.length*RH+52;
 const gx=v=>X0+(Math.log(Math.max(.25,v))-LMIN)/(LMAX-LMIN)*(X1-X0),tx=x=>Math.exp(LMIN+(x-X0)/(X1-X0)*(LMAX-LMIN));
 let gi=1,t=0;
-el.innerHTML=`<div class="fz-g"><div class="fz-hd"><canvas width="200" height="240" aria-label="Glass with 1 tsp baking soda"></canvas><p class="fz-rd" data-fz-rd></p></div><svg viewBox="0 0 ${W} ${H}" data-fz-gr role="img" aria-label="Bar chart: how much of each acid uses up 1 tsp baking soda"></svg><p class="fz-hint">Tap a bar, then drag along it to pour.</p></div>`;
-const sv=el.querySelector("[data-fz-gr]"),rd=el.querySelector("[data-fz-rd]"),cv=el.querySelector("canvas"),c=cv.getContext("2d");
+el.innerHTML=`<div class="fz-g"><div class="fz-hd"><canvas width="200" height="240" aria-label="Glass with 1 tsp baking soda"></canvas></div><svg viewBox="0 0 ${W} ${H}" data-fz-gr role="img" aria-label="Bar chart: how much of each acid uses up 1 tsp baking soda"></svg><p class="fz-hint">Tap a bar, then drag along it to pour.</p></div>`;
+const sv=el.querySelector("[data-fz-gr]"),cv=el.querySelector("canvas"),c=cv.getContext("2d");
 function glass(F,E){F=Math.max(0,Math.min(1,F));E=Math.max(0,E);const L=24,Rr=176,B=196;
  const shape=()=>{c.beginPath();c.moveTo(L,20);c.lineTo(L,B);c.quadraticCurveTo(L,B+12,L+12,B+12);c.lineTo(Rr-12,B+12);c.quadraticCurveTo(Rr,B+12,Rr,B);c.lineTo(Rr,20)};
  c.clearRect(0,0,200,240);c.fillStyle="#fff";shape();c.fill();
@@ -90,7 +90,7 @@ function draw(){let h="";const B=T+R.length*RH;
   if(on&&t>0)h+=`<rect x="${X0}" y="${y+9}" width="${Math.min(w,gx(t)-X0)}" height="${RH-18}" rx="4" class="br-f"/><line x1="${gx(t)}" x2="${gx(t)}" y1="${y+4}" y2="${y+RH-4}" stroke="#1A1714" stroke-width="2"/>`;
   const vx=gx(n)+5,end=vx>X1-38;h+=`<text x="${end?gx(n)-5:vx}" y="${y+RH/2+4}" text-anchor="${end?"end":"start"}" class="br-v">${fmt(n)}</text></g>`});
  sv.innerHTML=h;const a=R[gi],n=NR(a),u=Math.min(1,t/n);
- rd.innerHTML=t<=0?`<b>${fmt(n)}</b> ${a.nm} = 1 tsp soda`:`<b>${fmt(t)}</b> ${a.nm}: <b>${fr(u)} tsp</b> soda used`+(t>n*1.5?`<br><span class="fz-x">Extra acid</span>`:u>=1?`<br><span class="fz-ok">All of it</span>`:"");
+
  glass(t>0?u:0,t>0?t/n-1:0)}
 const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
 let drag=false;const setX=x=>{t=x<X0+2?0:tx(Math.max(X0,Math.min(X1,x)));const n=NR(R[gi]);if(t&&Math.abs(Math.log(t/n))<.08)t=n;draw()};
