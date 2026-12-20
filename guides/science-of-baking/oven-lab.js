@@ -60,80 +60,40 @@ let bi=0;function breakIt(){const b=BROKEN[bi++%BROKEN.length];Object.keys(v).fo
 breakIt();
 })();
 
-/* Lesson 3: fizz it. 1 tsp soda stays the same. Pick an acid, slide in how much, see how much soda it uses.
+/* Lesson 3: soda vs acid graph. 1 tsp soda in the bowl. Each line: how much of it an acid uses up as you add more.
    per = g of that ingredient to use up 1 g of baking soda (approximate). d = g per tsp. */
 (()=>{const el=document.getElementById("fz");if(!el)return;
-const A=[
- {n:"Vinegar 5%",per:14,d:5,m:"Fast. No taste once baked."},
- {n:"Lemon juice",per:14,d:5,m:"Fast. A little lemon flavor."},
- {n:"Cream of tartar",per:2.2,d:3,m:"Strong. A little goes a long way."},
- {n:"Yogurt, buttermilk",per:100,d:5,m:"Medium. Adds tang and moisture."},
- {n:"Natural cocoa",per:25,d:1.8,m:"Slow. Dutch cocoa has no acid."},
- {n:"Applesauce",per:100,d:5,m:"Weak. Mostly adds moisture."},
- {n:"Brown sugar",per:170,d:4.2,m:"Very weak. Mostly adds color."},
- {n:"Maple syrup",per:0,d:6.6,m:"Almost no acid. It browns, it doesn't lift."}];
-const SODA=4.8;let ai=0,F=0,E=0,tF=0,tE=0,kick=0,last=0,bub=[];
-const AM=[0,.25,.5,.75,1,1.5,2,3,4.5,6,9,12,15,18,24,36,48,72,96,144,192,240,288,384];
-const near=(t,n)=>AM.concat(n?[Math.round(n*4)/4]:[]).reduce((b,x)=>Math.abs(x-t)<Math.abs(b-t)?x:b,0);
+const G=[{lab:"Cream of tartar",nm:"cream of tartar",per:2.2,d:3},{lab:"Vinegar, lemon",nm:"vinegar or lemon juice",per:14,d:5},{lab:"Natural cocoa",nm:"natural cocoa",per:25,d:1.8},{lab:"Yogurt, buttermilk, applesauce",nm:"yogurt, buttermilk or applesauce",per:100,d:5},{lab:"Brown sugar",nm:"brown sugar",per:170,d:4.2},{lab:"Maple syrup",per:0,d:6.6}];
+const SODA=4.8,need=a=>a.per*SODA/a.d;let gi=1,t=6;
 const fr=x=>{const r=Math.round(x*4)/4,w=Math.floor(r),q=r-w,f=q===.25?"\u00bc":q===.5?"\u00bd":q===.75?"\u00be":"";return(w?w:"")+(w&&f?" ":"")+(f||(w?"":"0"))};
-const fmt=t=>t<=0?"None":t<2.9?fr(Math.max(.25,t))+" tsp":(t<11.9||(t<47.9&&Math.abs(t/12-Math.round(t/12))>.1))?fr(t/3)+" Tbsp":fr(t/48)+(t/48>1.1?" cups":" cup");
-el.innerHTML=`<div class="tl-card fz-card">
- <div class="fz-top"><canvas width="360" height="390" aria-label="Baking soda fizzing with the acid you add"></canvas>
-  <div class="fz-read"><p class="tl-v" data-fz-v></p><p class="tl-m" data-fz-m></p><div class="fz-gauge"><b data-fz-g></b></div><p class="fz-gl" data-fz-gl></p></div></div>
- <div class="fz-ctl"><p class="fz-l">Baking soda: <span class="fz-amt">1 tsp</span></p>
- <p class="fz-l">Acid</p><div class="fz-acids" data-fz-a>${A.map((a,i)=>`<button type="button" data-i="${i}"${i===ai?' class="on"':''}>${a.n}</button>`).join("")}</div>
- <p class="fz-l">How much: <span class="fz-amt" data-fz-amt></span></p><input type="range" min="0" max="100" value="0" data-fz-r aria-label="How much acid"><div class="fz-tk"><span>&#9650; uses all the soda</span></div>
- <p class="fz-l">Soda used vs acid added</p><svg class="fz-gr" viewBox="0 0 360 266" data-fz-gr role="img" aria-label="Graph: percent of 1 tsp baking soda used as you add each acid"></svg>
- <p class="fz-note" data-fz-note></p></div></div>`;
-const cv=el.querySelector("canvas"),c=cv.getContext("2d"),$=q=>el.querySelector(q);
-function need(a){return a.per?a.per*SODA/a.d:48}
-function upd(){const a=A[ai],n=need(a),t=near(+$("[data-fz-r]").value/50*n,a.per&&n),f=a.per?Math.min(1,t/(Math.round(n*4)/4)):0,ex=a.per?t/(Math.round(n*4)/4)-1:0;let v,m;
-  if(t<=0){v="No acid, no gas.";m="Soda alone tastes soapy."}
-  else if(!a.per){v="No fizz.";m="Maple has almost no acid."}
-  else if(f<.5){v="A little fizz.";m="Most of the soda is left. Soapy taste, dark spots."}
-  else if(f<.95){v="Almost.";m="Some soda is left over."}
-  else if(ex<=.5){v="All the soda is used.";m="Full lift. Clean taste."}
-  else{v="Extra acid.";m="No more lift. Tangier and paler."}
-  $("[data-fz-v]").textContent=v;$("[data-fz-m]").textContent=m;$("[data-fz-amt]").textContent=fmt(t);
-  $("[data-fz-g]").style.width=f*100+"%";$("[data-fz-g]").style.background=ex>.5?"#C2410C":"#2F7D32";
-  $("[data-fz-gl]").textContent=Math.round(f*100)+"% of the soda used";
-  $("[data-fz-note]").innerHTML=a.per?`${a.m} To use all 1 tsp soda: <b>${fmt(Math.round(n*4)/4)}</b>.`:a.m;
-  graph(t);tF=f;tE=Math.max(0,ex);kick=Math.min(1.5,kick+Math.max(0,f-last)*2);last=f}
-$("[data-fz-r]").addEventListener("input",upd);
-$("[data-fz-a]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ai=+b.dataset.i;el.querySelectorAll("[data-fz-a] button").forEach(x=>x.classList.toggle("on",x===b));$("[data-fz-r]").value=0;last=0;upd()});
-let on=true,prev=0;new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(el);
-function loop(ts){const dt=prev?Math.min(50,ts-prev):16;prev=ts;F+=(tF-F)*Math.min(1,dt/400);E+=(tE-E)*Math.min(1,dt/400);kick*=Math.pow(.5,dt/700);
-  const L=60,R=300,B=340;c.clearRect(0,0,360,390);
-  const shape=()=>{c.beginPath();c.moveTo(L,40);c.lineTo(L,B);c.quadraticCurveTo(L,B+14,L+14,B+14);c.lineTo(R-14,B+14);c.quadraticCurveTo(R,B+14,R,B);c.lineTo(R,40)};
-  c.fillStyle="#fff";shape();c.fill();
-  const lt=B-20-110*Math.min(1.6,F+E);c.fillStyle="#FFE9B8";c.fillRect(L+3,lt,R-L-6,B+11-lt);
-  const foam=F*120;if(foam>3){c.fillStyle="#fff";c.fillRect(L+3,lt-foam,R-L-6,foam);c.strokeStyle="#E2D6BF";c.lineWidth=2;for(let i=0;i<11;i++){const x=L+18+i*22,r=11+(i*5)%6;c.beginPath();c.arc(x,lt-foam,r+Math.sin(ts/350+i)*2,0,7);c.fill();c.stroke()}}
-  const pile=Math.max(0,1-F)*36;if(pile>1){c.fillStyle="#F4F1EA";c.strokeStyle="#BDB3A2";c.lineWidth=2;c.beginPath();c.moveTo(L+60,B+11);c.quadraticCurveTo(180,B+11-pile*2,R-60,B+11);c.fill();c.stroke()}
-  const rate=(F*.5+kick)*14;for(let k=0;k<rate*dt/60;k++)bub.push({x:L+20+Math.random()*(R-L-40),y:B,r:2+Math.random()*6,v:.8+Math.random()*2});
-  c.strokeStyle="#C9A86A";c.lineWidth=2;c.fillStyle="rgba(255,255,255,.85)";bub=bub.filter(b=>{b.y-=b.v*dt/16;b.x+=Math.sin(b.y/12)*.4;if(b.y<lt-foam+6)return false;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();c.stroke();return true});
-  c.strokeStyle="#1A1714";c.lineWidth=5;shape();c.stroke();
-  c.fillStyle="#1A1714";c.font="700 30px Inter Tight,sans-serif";c.textAlign="center";c.fillText(Math.round(Math.min(1,F)*100)+"% soda used",180,384);
-  if(on)requestAnimationFrame(loop);else prev=0}
-const GX0=52,GX1=344,GY0=214,GY1=66,LMIN=Math.log(.25),LMAX=Math.log(384);
-const gx=t=>GX0+(Math.log(Math.max(.25,t))-LMIN)/(LMAX-LMIN)*(GX1-GX0),gy=p=>GY0-p/100*(GY0-GY1);
-const tx=x=>Math.exp(LMIN+(x-GX0)/(GX1-GX0)*(LMAX-LMIN));
-const GROUP=[{ix:[2],lab:"Cream of tartar",r:0,lx:157,an:"middle",lk:157},{ix:[0,1],lab:"Vinegar, lemon",r:1,lx:211,an:"middle",lk:211},{ix:[4],lab:"Cocoa",r:0,lx:258,an:"middle",lk:258},{ix:[3,5],lab:"Yogurt, applesauce",r:1,lx:344,an:"end",lk:296},{ix:[6],lab:"Brown sugar",r:0,lx:344,an:"end",lk:326},{ix:[7],lab:"Maple"}];
-function graph(t){const sv=$("[data-fz-gr]"),ns="http://www.w3.org/2000/svg";let h="";
- for(const p of [0,50,100])h+=`<line x1="${GX0}" x2="${GX1}" y1="${gy(p)}" y2="${gy(p)}" class="gr-grid"/><text x="${GX0-6}" y="${gy(p)+4}" text-anchor="end" class="gr-ax">${p}%</text>`;
- for(const [v,l] of [[.25,"\u00bc tsp"],[1,"1 tsp"],[3,"1 Tbsp"],[12,"\u00bc cup"],[48,"1 cup"],[192,"4 cups"]])h+=`<line x1="${gx(v)}" x2="${gx(v)}" y1="${GY0}" y2="${GY0+4}" class="gr-tk"/><text x="${gx(v)}" y="${GY0+17}" text-anchor="middle" class="gr-ax">${l}</text>`;
- h+=`<text x="${(GX0+GX1)/2}" y="${GY0+38}" text-anchor="middle" class="gr-at">Acid added (log scale)</text><text transform="translate(12 ${(GY0+GY1)/2}) rotate(-90)" text-anchor="middle" class="gr-at">Soda used</text>`;
- let row=0;GROUP.forEach(G=>{const a=A[G.ix[0]],sel=G.ix.includes(ai),cls=sel?"gr-l on":"gr-l";
-  if(!a.per){h+=`<path d="M${GX0} ${gy(0)}H${GX1}" class="${cls}"/><text x="${GX1}" y="${gy(0)-6}" text-anchor="end" class="gr-lb${sel?" on":""}">${G.lab}: no lift</text>`;return}
-  const n=need(a);let d="";for(let k=0;k<=40;k++){const x=Math.exp(LMIN+(Math.log(n)-LMIN)*k/40);d+=(k?"L":"M")+gx(x).toFixed(1)+" "+gy(x/n*100).toFixed(1)}d+="H"+GX1;
-  const ly=30+G.r*16;
-  h+=`<path d="${d}" class="${cls}"/><line x1="${gx(n)}" x2="${G.lk}" y1="${gy(100)-4}" y2="${ly+4}" class="gr-ld"/><circle cx="${gx(n)}" cy="${gy(100)}" r="3.5" class="gr-k${sel?" on":""}"/><text x="${G.lx}" y="${ly}" text-anchor="${G.an}" class="gr-lb${sel?" on":""}">${G.lab}</text>`});
- const a=A[ai],n=need(a),p=a.per?Math.min(100,t/(Math.round(n*4)/4)*100):0;
- if(t>0)h+=`<line x1="${gx(t)}" x2="${gx(t)}" y1="${GY0}" y2="${gy(p)}" class="gr-g"/><circle cx="${gx(t)}" cy="${gy(p)}" r="7" class="gr-d"/>`;
- sv.innerHTML=h}
-(()=>{const sv=$("[data-fz-gr]");let drag=false;const set=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*360;if(x<GX0-10||x>GX1+10)return;
- const a=A[ai],n=need(a),t=tx(Math.max(GX0,Math.min(GX1,x)));$("[data-fz-r]").value=Math.max(0,Math.min(100,Math.round(t/n*50)));upd()};
- sv.addEventListener("pointerdown",e=>{drag=true;sv.setPointerCapture(e.pointerId);set(e)});sv.addEventListener("pointermove",e=>{if(drag)set(e)});sv.addEventListener("pointerup",()=>drag=false)})();
-upd();requestAnimationFrame(loop);
+const fmt=t=>t<2.9?fr(Math.max(.25,t))+" tsp":(t<11.9||(t<47.9&&Math.abs(t/12-Math.round(t/12))>.1))?fr(t/3)+" Tbsp":fr(t/48)+(t/48>1.1?" cups":" cup");
+const W=360,H=330,X0=50,X1=346,Y0=280,Y1=64,LMIN=Math.log(.25),LMAX=Math.log(384);
+const gx=v=>X0+(Math.log(Math.max(.25,v))-LMIN)/(LMAX-LMIN)*(X1-X0),gy=s=>Y0-s*(Y0-Y1),tx=x=>Math.exp(LMIN+(x-X0)/(X1-X0)*(LMAX-LMIN));
+const used=(a,v)=>a.per?Math.min(1,v/need(a)):0;
+el.innerHTML=`<div class="fz-g"><p class="fz-rd" data-fz-rd></p><svg viewBox="0 0 ${W} ${H}" data-fz-gr role="img" aria-label="Graph: how much of 1 tsp baking soda each acid uses up as you add more"></svg><p class="fz-hint">Tap a line, then drag along it.</p></div>`;
+const sv=el.querySelector("[data-fz-gr]"),rd=el.querySelector("[data-fz-rd]");
+const LB=[[157,0,"middle"],[211,1,"middle"],[258,0,"middle"],[346,2,"end"],[346,1,"end"]];
+function draw(){let h="";
+ for(const [s,l] of [[0,"0"],[.25,"\u00bc tsp"],[.5,"\u00bd tsp"],[.75,"\u00be tsp"],[1,"1 tsp"]])h+=`<line x1="${X0}" x2="${X1}" y1="${gy(s)}" y2="${gy(s)}" class="gr-grid"/><text x="${X0-6}" y="${gy(s)+4}" text-anchor="end" class="gr-ax">${l}</text>`;
+ for(const [v,l] of [[.25,"\u00bc tsp"],[1,"1 tsp"],[3,"1 Tbsp"],[12,"\u00bc cup"],[48,"1 cup"],[192,"4 cups"]])h+=`<line x1="${gx(v)}" x2="${gx(v)}" y1="${Y0}" y2="${Y0+4}" class="gr-tk"/><text x="${gx(v)}" y="${Y0+17}" text-anchor="middle" class="gr-ax">${l}</text>`;
+ h+=`<text x="${(X0+X1)/2}" y="${Y0+40}" text-anchor="middle" class="gr-at">Acid added</text><text transform="translate(11 ${(Y0+Y1)/2}) rotate(-90)" text-anchor="middle" class="gr-at">Baking soda used up</text>`;
+ G.forEach((a,i)=>{const on=i===gi,c=on?"gr-l on":"gr-l";
+  if(!a.per){h+=`<path d="M${X0} ${gy(0)}H${X1}" class="${c}"/><text x="${X1}" y="${gy(0)-6}" text-anchor="end" class="gr-lb${on?" on":""}">Maple syrup: none</text>`;return}
+  const n=need(a);let d="";for(let k=0;k<=40;k++){const x=Math.exp(LMIN+(Math.log(n)-LMIN)*k/40);d+=(k?"L":"M")+gx(x).toFixed(1)+" "+gy(x/n).toFixed(1)}d+="H"+X1;
+  const [lx,r,an]=LB[i],ly=16+r*12,lk=an==="end"?Math.min(lx-30,Math.max(gx(n),lx-60)):lx;
+  h+=`<path d="${d}" class="${c}"/><line x1="${gx(n)}" x2="${lk}" y1="${gy(1)-4}" y2="${ly+3}" class="gr-ld"/><circle cx="${gx(n)}" cy="${gy(1)}" r="3.5" class="gr-k${on?" on":""}"/><text x="${lx}" y="${ly}" text-anchor="${an}" class="gr-lb${on?" on":""}">${a.lab.replace(", applesauce","")}</text>`});
+ const a=G[gi];if(t>0){const s=used(a,t);h+=`<line x1="${gx(t)}" x2="${gx(t)}" y1="${Y0}" y2="${gy(s)}" class="gr-g"/><line x1="${X0}" x2="${gx(t)}" y1="${gy(s)}" y2="${gy(s)}" class="gr-g"/><circle cx="${gx(t)}" cy="${gy(s)}" r="7" class="gr-d"/>`}
+ sv.innerHTML=h;
+ const n=need(a),nm=a.nm;
+ rd.innerHTML=!a.per?`<b>Maple syrup</b> uses up no soda. It browns, it doesn't lift.`:t<=0?`<b>${a.lab}</b>: <b>${fmt(Math.round(n*4)/4)}</b> uses up 1 tsp soda.`:
+  `<b>${fmt(t)}</b> ${nm} uses up <b>${fr(used(a,t))==="0"?"almost no":fr(used(a,t))+" tsp"}</b> soda.`+(t<n*.97?` ${fmt(Math.max(.25,n-t))} more to use it all.`:t>n*1.5?` The rest is extra acid: tangier, paler.`:` All of it. Full lift.`)}
+let drag=false;
+function pt(e){const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]}
+function setX(x){t=tx(Math.max(X0,Math.min(X1,x)));const a=G[gi];if(a.per){const n=need(a);if(Math.abs(Math.log(t/n))<.08)t=Math.round(n*4)/4}draw()}
+sv.addEventListener("pointerdown",e=>{const [x,y]=pt(e);const v=tx(Math.max(X0,Math.min(X1,x)));let best=gi,bd=Math.abs(gy(used(G[gi],v))-y)-6;
+ G.forEach((a,i)=>{const dd=Math.abs(gy(used(a,v))-y);if(dd<bd){bd=dd;best=i}});if(bd<40)gi=best;drag=true;sv.setPointerCapture(e.pointerId);setX(x)});
+sv.addEventListener("pointermove",e=>{if(drag)setX(pt(e)[0])});sv.addEventListener("pointerup",()=>drag=false);sv.addEventListener("pointercancel",()=>drag=false);
+draw();
 })();
 
 /* Lesson 2: stir the bowl. Stir with your finger; a pull test shows what the stirring built.
