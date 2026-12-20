@@ -70,18 +70,18 @@ const fmt=t=>t<2.9?fr(Math.max(.25,t))+" tsp":(t<11.9||(t<47.9&&Math.abs(t/12-Ma
 const LMIN=Math.log(.25),LMAX=Math.log(384),W=360,X0=118,X1=330,RH=40,T=10,H=T+R.length*RH+52;
 const gx=v=>X0+(Math.log(Math.max(.25,v))-LMIN)/(LMAX-LMIN)*(X1-X0),tx=x=>Math.exp(LMIN+(x-X0)/(X1-X0)*(LMAX-LMIN));
 let gi=1,t=0;
-el.innerHTML=`<div class="fz-g"><div class="fz-hd"><canvas width="200" height="240" aria-label="Glass with 1 tsp baking soda"></canvas></div><svg viewBox="0 0 ${W} ${H}" data-fz-gr role="img" aria-label="Bar chart: how much of each acid uses up 1 tsp baking soda"></svg><p class="fz-hint">Tap a bar, then drag along it to pour.</p></div>`;
+el.innerHTML=`<div class="fz-g"><div class="fz-hd"><canvas width="200" height="220" aria-label="Glass with 1 tsp baking soda"></canvas><p class="fz-u" data-fz-u></p></div><svg viewBox="0 0 ${W} ${H}" data-fz-gr role="img" aria-label="Bar chart: how much of each acid uses up 1 tsp baking soda"></svg><p class="fz-hint">Tap a bar, then drag along it to pour.</p></div>`;
 const sv=el.querySelector("[data-fz-gr]"),cv=el.querySelector("canvas"),c=cv.getContext("2d");
 function glass(F,E){F=Math.max(0,Math.min(1,F));E=Math.max(0,E);const L=24,Rr=176,B=196;
  const shape=()=>{c.beginPath();c.moveTo(L,20);c.lineTo(L,B);c.quadraticCurveTo(L,B+12,L+12,B+12);c.lineTo(Rr-12,B+12);c.quadraticCurveTo(Rr,B+12,Rr,B);c.lineTo(Rr,20)};
- c.clearRect(0,0,200,240);c.fillStyle="#fff";shape();c.fill();
+ c.clearRect(0,0,200,220);c.fillStyle="#fff";shape();c.fill();
  const lt=B-10-60*Math.min(1.8,.25+F+E);c.fillStyle="#FFE9B8";c.fillRect(L+3,lt,Rr-L-6,B+9-lt);
  const foam=F*70;if(foam>2){c.fillStyle="#fff";c.fillRect(L+3,lt-foam,Rr-L-6,foam);c.strokeStyle="#E2D6BF";c.lineWidth=2;for(let i=0;i<7;i++){c.beginPath();c.arc(L+14+i*21,lt-foam,9+(i*5)%5,0,7);c.fill();c.stroke()}}
  const pile=(1-F)*26;if(pile>1){c.fillStyle="#F4F1EA";c.strokeStyle="#BDB3A2";c.lineWidth=2;c.beginPath();c.moveTo(L+30,B+9);c.quadraticCurveTo(100,B+9-pile*2,Rr-30,B+9);c.fill();c.stroke()}
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;c.strokeStyle="#C9A86A";c.lineWidth=1.5;c.fillStyle="rgba(255,255,255,.9)";
  for(let k=0;k<Math.round(F*40);k++){c.beginPath();c.arc(L+12+rnd()*(Rr-L-24),lt-foam+8+rnd()*(B-lt+foam-8),2+rnd()*4,0,7);c.fill();c.stroke()}
  c.strokeStyle="#1A1714";c.lineWidth=5;shape();c.stroke();
- c.fillStyle="#1A1714";c.font="800 22px Inter Tight,sans-serif";c.textAlign="center";c.fillText(fr(F)+" tsp used",100,234)}
+ el.querySelector("[data-fz-u]").textContent=fr(F)+" tsp soda used"}
 function draw(){let h="";const B=T+R.length*RH;
  for(const [v,l] of [[.25,"\u00bc tsp"],[1,"1 tsp"],[3,"1 Tbsp"],[12,"\u00bc cup"],[48,"1 cup"],[192,"4 cups"]])h+=`<line x1="${gx(v)}" x2="${gx(v)}" y1="${T-4}" y2="${B}" class="gr-grid"/><text x="${gx(v)}" y="${B+15}" text-anchor="middle" class="gr-ax">${l}</text>`;
  h+=`<text x="${(X0+X1)/2}" y="${B+36}" text-anchor="middle" class="gr-at">Acid to use up 1 tsp soda</text>`;
