@@ -83,6 +83,7 @@ el.innerHTML=`<div class="tl-card fz-card">
  <div class="fz-ctl"><p class="fz-l">Baking soda: <span class="fz-amt">1 tsp</span></p>
  <p class="fz-l">Acid</p><div class="fz-acids" data-fz-a>${A.map((a,i)=>`<button type="button" data-i="${i}"${i===ai?' class="on"':''}>${a.n}</button>`).join("")}</div>
  <p class="fz-l">How much: <span class="fz-amt" data-fz-amt></span></p><input type="range" min="0" max="100" value="0" data-fz-r aria-label="How much acid"><div class="fz-tk"><span>&#9650; uses all the soda</span></div>
+ <p class="fz-l">Soda used vs acid added</p><svg class="fz-gr" viewBox="0 0 360 266" data-fz-gr role="img" aria-label="Graph: percent of 1 tsp baking soda used as you add each acid"></svg>
  <p class="fz-note" data-fz-note></p></div></div>`;
 const cv=el.querySelector("canvas"),c=cv.getContext("2d"),$=q=>el.querySelector(q);
 function need(a){return a.per?a.per*SODA/a.d:48}
@@ -97,7 +98,7 @@ function upd(){const a=A[ai],n=need(a),t=near(+$("[data-fz-r]").value/50*n,a.per
   $("[data-fz-g]").style.width=f*100+"%";$("[data-fz-g]").style.background=ex>.5?"#C2410C":"#2F7D32";
   $("[data-fz-gl]").textContent=Math.round(f*100)+"% of the soda used";
   $("[data-fz-note]").innerHTML=a.per?`${a.m} To use all 1 tsp soda: <b>${fmt(Math.round(n*4)/4)}</b>.`:a.m;
-  tF=f;tE=Math.max(0,ex);kick=Math.min(1.5,kick+Math.max(0,f-last)*2);last=f}
+  graph(t);tF=f;tE=Math.max(0,ex);kick=Math.min(1.5,kick+Math.max(0,f-last)*2);last=f}
 $("[data-fz-r]").addEventListener("input",upd);
 $("[data-fz-a]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ai=+b.dataset.i;el.querySelectorAll("[data-fz-a] button").forEach(x=>x.classList.toggle("on",x===b));$("[data-fz-r]").value=0;last=0;upd()});
 let on=true,prev=0;new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(el);
@@ -113,6 +114,25 @@ function loop(ts){const dt=prev?Math.min(50,ts-prev):16;prev=ts;F+=(tF-F)*Math.m
   c.strokeStyle="#1A1714";c.lineWidth=5;shape();c.stroke();
   c.fillStyle="#1A1714";c.font="700 30px Inter Tight,sans-serif";c.textAlign="center";c.fillText(Math.round(Math.min(1,F)*100)+"% soda used",180,384);
   if(on)requestAnimationFrame(loop);else prev=0}
+const GX0=52,GX1=344,GY0=214,GY1=66,LMIN=Math.log(.25),LMAX=Math.log(384);
+const gx=t=>GX0+(Math.log(Math.max(.25,t))-LMIN)/(LMAX-LMIN)*(GX1-GX0),gy=p=>GY0-p/100*(GY0-GY1);
+const tx=x=>Math.exp(LMIN+(x-GX0)/(GX1-GX0)*(LMAX-LMIN));
+const GROUP=[{ix:[2],lab:"Cream of tartar",r:0,lx:157,an:"middle",lk:157},{ix:[0,1],lab:"Vinegar, lemon",r:1,lx:211,an:"middle",lk:211},{ix:[4],lab:"Cocoa",r:0,lx:258,an:"middle",lk:258},{ix:[3,5],lab:"Yogurt, applesauce",r:1,lx:344,an:"end",lk:296},{ix:[6],lab:"Brown sugar",r:0,lx:344,an:"end",lk:326},{ix:[7],lab:"Maple"}];
+function graph(t){const sv=$("[data-fz-gr]"),ns="http://www.w3.org/2000/svg";let h="";
+ for(const p of [0,50,100])h+=`<line x1="${GX0}" x2="${GX1}" y1="${gy(p)}" y2="${gy(p)}" class="gr-grid"/><text x="${GX0-6}" y="${gy(p)+4}" text-anchor="end" class="gr-ax">${p}%</text>`;
+ for(const [v,l] of [[.25,"\u00bc tsp"],[1,"1 tsp"],[3,"1 Tbsp"],[12,"\u00bc cup"],[48,"1 cup"],[192,"4 cups"]])h+=`<line x1="${gx(v)}" x2="${gx(v)}" y1="${GY0}" y2="${GY0+4}" class="gr-tk"/><text x="${gx(v)}" y="${GY0+17}" text-anchor="middle" class="gr-ax">${l}</text>`;
+ h+=`<text x="${(GX0+GX1)/2}" y="${GY0+38}" text-anchor="middle" class="gr-at">Acid added (log scale)</text><text transform="translate(12 ${(GY0+GY1)/2}) rotate(-90)" text-anchor="middle" class="gr-at">Soda used</text>`;
+ let row=0;GROUP.forEach(G=>{const a=A[G.ix[0]],sel=G.ix.includes(ai),cls=sel?"gr-l on":"gr-l";
+  if(!a.per){h+=`<path d="M${GX0} ${gy(0)}H${GX1}" class="${cls}"/><text x="${GX1}" y="${gy(0)-6}" text-anchor="end" class="gr-lb${sel?" on":""}">${G.lab}: no lift</text>`;return}
+  const n=need(a);let d="";for(let k=0;k<=40;k++){const x=Math.exp(LMIN+(Math.log(n)-LMIN)*k/40);d+=(k?"L":"M")+gx(x).toFixed(1)+" "+gy(x/n*100).toFixed(1)}d+="H"+GX1;
+  const ly=30+G.r*16;
+  h+=`<path d="${d}" class="${cls}"/><line x1="${gx(n)}" x2="${G.lk}" y1="${gy(100)-4}" y2="${ly+4}" class="gr-ld"/><circle cx="${gx(n)}" cy="${gy(100)}" r="3.5" class="gr-k${sel?" on":""}"/><text x="${G.lx}" y="${ly}" text-anchor="${G.an}" class="gr-lb${sel?" on":""}">${G.lab}</text>`});
+ const a=A[ai],n=need(a),p=a.per?Math.min(100,t/(Math.round(n*4)/4)*100):0;
+ if(t>0)h+=`<line x1="${gx(t)}" x2="${gx(t)}" y1="${GY0}" y2="${gy(p)}" class="gr-g"/><circle cx="${gx(t)}" cy="${gy(p)}" r="7" class="gr-d"/>`;
+ sv.innerHTML=h}
+(()=>{const sv=$("[data-fz-gr]");let drag=false;const set=e=>{const r=sv.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*360;if(x<GX0-10||x>GX1+10)return;
+ const a=A[ai],n=need(a),t=tx(Math.max(GX0,Math.min(GX1,x)));$("[data-fz-r]").value=Math.max(0,Math.min(100,Math.round(t/n*50)));upd()};
+ sv.addEventListener("pointerdown",e=>{drag=true;sv.setPointerCapture(e.pointerId);set(e)});sv.addEventListener("pointermove",e=>{if(drag)set(e)});sv.addEventListener("pointerup",()=>drag=false)})();
 upd();requestAnimationFrame(loop);
 })();
 
