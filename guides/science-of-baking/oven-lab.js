@@ -60,76 +60,60 @@ let bi=0;function breakIt(){const b=BROKEN[bi++%BROKEN.length];Object.keys(v).fo
 breakIt();
 })();
 
-/* Lesson 3: fizz it. Pick an acid, pour it on the soda, see how much gas you get.
-   per = g of that ingredient to use up 1 g of baking soda (approximate). */
+/* Lesson 3: fizz it. 1 tsp soda stays the same. Pick an acid, slide in how much, see how much soda it uses.
+   per = g of that ingredient to use up 1 g of baking soda (approximate). d = g per tsp. */
 (()=>{const el=document.getElementById("fz");if(!el)return;
 const A=[
- {n:"Vinegar 5%",per:14,d:5,sp:1,m:"Fast. No taste once baked."},
- {n:"Lemon juice",per:14,d:5,sp:1,m:"Fast. A little lemon flavor."},
- {n:"Cream of tartar",per:2.2,d:3,sp:.9,m:"Fast. It's the acid in homemade baking powder."},
- {n:"Yogurt, buttermilk",per:100,d:5,sp:.6,m:"Medium. Adds tang and moisture."},
- {n:"Natural cocoa",per:25,d:1.8,sp:.5,m:"Slow. Dutch cocoa has no acid."},
- {n:"Applesauce",per:100,d:5,sp:.4,m:"Weak. Mostly adds moisture."},
- {n:"Brown sugar",per:170,d:4.2,sp:.3,m:"Very weak. Mostly adds color."},
- {n:"Maple syrup",per:0,d:6.6,sp:0,m:"Almost no acid. It browns, it doesn't lift."}];
-/* spoon sizes in tsp */
-const U=[[.25,"\u00bc tsp"],[.5,"\u00bd tsp"],[1,"1 tsp"],[3,"1 Tbsp"],[12,"\u00bc cup"],[24,"\u00bd cup"],[48,"1 cup"]];
-const S=[["\u00bc tsp",1.2],["\u00bd tsp",2.4],["1 tsp",4.8]];
-let ai=0,si=2,g=0,burst=0,pour=0,bub=[];
-el.innerHTML=`<div class="tl-card fz-card">
- <div class="fz-top"><canvas width="360" height="380" aria-label="Baking soda fizzing with the acid you add"></canvas>
-  <div class="fz-read"><p class="tl-v" data-fz-v></p><p class="tl-m" data-fz-m></p><p class="fz-need" data-fz-need></p><p class="fz-note" data-fz-note></p></div></div>
- <div class="fz-ctl"><p class="fz-l">Baking soda</p><div class="tl-seg" data-fz-s>${S.map((s,i)=>`<button type="button" data-i="${i}"${i===si?' class="on"':''}>${s[0]}</button>`).join("")}</div>
- <p class="fz-l">Acid</p><div class="fz-acids" data-fz-a>${A.map((a,i)=>`<button type="button" data-i="${i}"${i===ai?' class="on"':''}>${a.n}</button>`).join("")}</div>
- <div class="fz-btns"><button type="button" class="fz-pour" data-fz-pour></button><button type="button" class="fz-empty" data-fz-empty>Start over</button></div></div></div>`;
-const cv=el.querySelector("canvas"),c=cv.getContext("2d"),$=q=>el.querySelector(q);
+ {n:"Vinegar 5%",per:14,d:5,m:"Fast. No taste once baked."},
+ {n:"Lemon juice",per:14,d:5,m:"Fast. A little lemon flavor."},
+ {n:"Cream of tartar",per:2.2,d:3,m:"Strong. A little goes a long way."},
+ {n:"Yogurt, buttermilk",per:100,d:5,m:"Medium. Adds tang and moisture."},
+ {n:"Natural cocoa",per:25,d:1.8,m:"Slow. Dutch cocoa has no acid."},
+ {n:"Applesauce",per:100,d:5,m:"Weak. Mostly adds moisture."},
+ {n:"Brown sugar",per:170,d:4.2,m:"Very weak. Mostly adds color."},
+ {n:"Maple syrup",per:0,d:6.6,m:"Almost no acid. It browns, it doesn't lift."}];
+const SODA=4.8;let ai=0,F=0,E=0,tF=0,tE=0,kick=0,last=0,bub=[];
+const AM=[0,.25,.5,.75,1,1.5,2,3,4.5,6,9,12,15,18,24,36,48,72,96,144,192,240,288,384];
+const near=(t,n)=>AM.concat(n?[Math.round(n*4)/4]:[]).reduce((b,x)=>Math.abs(x-t)<Math.abs(b-t)?x:b,0);
 const fr=x=>{const r=Math.round(x*4)/4,w=Math.floor(r),q=r-w,f=q===.25?"\u00bc":q===.5?"\u00bd":q===.75?"\u00be":"";return(w?w:"")+(w&&f?" ":"")+(f||(w?"":"0"))};
-function amt(a,grams){const t=grams/a.d;if(t<2.9)return fr(Math.max(.25,t))+" tsp";if(t<11.9)return fr(t/3)+" Tbsp";const c=t/48;return fr(c)+(c>1.1?" cups":" cup")}
-function stepOf(){const {a,need}=state();const tsp=(a.per?need:20*S[si][1])/a.d/2.5;let u=U[0];for(const x of U)if(x[0]<=tsp)u=x;return u}
-function state(){const a=A[ai],soda=S[si][1],need=a.per*soda,f=a.per?Math.min(1,g/need):0,ex=a.per?g/need-1:0;return{a,soda,need,f,ex}}
-function text(){const {a,need,f,ex}=state();let v,m;
-  if(!a.per&&g>0){v="No fizz.";m="Maple has almost no acid."}
-  else if(g===0){v="No acid, no gas.";m="Soda alone tastes soapy."}
-  else if(f<.5){v="A little fizz.";m="Most of the soda is left. Soapy, dark spots."}
-  else if(f<.95){v="Almost.";m="Add about "+amt(a,need-g)+" more."}
+const fmt=t=>t<=0?"None":t<2.9?fr(Math.max(.25,t))+" tsp":(t<11.9||(t<47.9&&Math.abs(t/12-Math.round(t/12))>.1))?fr(t/3)+" Tbsp":fr(t/48)+(t/48>1.1?" cups":" cup");
+el.innerHTML=`<div class="tl-card fz-card">
+ <div class="fz-top"><canvas width="360" height="390" aria-label="Baking soda fizzing with the acid you add"></canvas>
+  <div class="fz-read"><p class="tl-v" data-fz-v></p><p class="tl-m" data-fz-m></p><div class="fz-gauge"><b data-fz-g></b></div><p class="fz-gl" data-fz-gl></p></div></div>
+ <div class="fz-ctl"><p class="fz-l">Baking soda: <span class="fz-amt">1 tsp</span></p>
+ <p class="fz-l">Acid</p><div class="fz-acids" data-fz-a>${A.map((a,i)=>`<button type="button" data-i="${i}"${i===ai?' class="on"':''}>${a.n}</button>`).join("")}</div>
+ <p class="fz-l">How much: <span class="fz-amt" data-fz-amt></span></p><input type="range" min="0" max="100" value="0" data-fz-r aria-label="How much acid"><div class="fz-tk"><span>&#9650; uses all the soda</span></div>
+ <p class="fz-note" data-fz-note></p></div></div>`;
+const cv=el.querySelector("canvas"),c=cv.getContext("2d"),$=q=>el.querySelector(q);
+function need(a){return a.per?a.per*SODA/a.d:48}
+function upd(){const a=A[ai],n=need(a),t=near(+$("[data-fz-r]").value/50*n,a.per&&n),f=a.per?Math.min(1,t/(Math.round(n*4)/4)):0,ex=a.per?t/(Math.round(n*4)/4)-1:0;let v,m;
+  if(t<=0){v="No acid, no gas.";m="Soda alone tastes soapy."}
+  else if(!a.per){v="No fizz.";m="Maple has almost no acid."}
+  else if(f<.5){v="A little fizz.";m="Most of the soda is left. Soapy taste, dark spots."}
+  else if(f<.95){v="Almost.";m="Some soda is left over."}
   else if(ex<=.5){v="All the soda is used.";m="Full lift. Clean taste."}
   else{v="Extra acid.";m="No more lift. Tangier and paler."}
-  $("[data-fz-v]").textContent=v;$("[data-fz-m]").textContent=m;
-  $("[data-fz-need]").innerHTML=a.per?`To use all ${S[si][0]} soda: <b>${amt(a,need)}</b> <span>(${Math.round(need)}&nbsp;g)</span>`:`Can't use up soda on its own.`;
-  $("[data-fz-note]").textContent=a.m;$("[data-fz-pour]").textContent="Pour "+stepOf()[1];}
-$("[data-fz-pour]").addEventListener("click",()=>{const {a,need,f}=state();const before=f;g+=stepOf()[0]*a.d;const after=state().f;burst=Math.min(1.6,burst+(after-before)*3*(a.sp||0)+.05);pour=1;text()});
-$("[data-fz-empty]").addEventListener("click",()=>{g=0;burst=0;bub=[];text()});
-$("[data-fz-a]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ai=+b.dataset.i;g=0;burst=0;bub=[];el.querySelectorAll("[data-fz-a] button").forEach(x=>x.classList.toggle("on",x===b));text()});
-$("[data-fz-s]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;si=+b.dataset.i;g=0;burst=0;bub=[];el.querySelectorAll("[data-fz-s] button").forEach(x=>x.classList.toggle("on",x===b));text()});
-function draw(dt){const {a,f,ex}=state();c.clearRect(0,0,360,380);
-  const L=70,R=290,T=60,B=340;
-  /* liquid level */
-  const lv=Math.min(1,g/(stepOf()[0]*a.d*8)),top=B-30-lv*150,foam=f*(a.sp?1:0)*120*Math.min(1,.4+a.sp);
-  const tint=a.n.startsWith("Natural")?"#8A5A3C":a.n.startsWith("Brown")?"#C79A5B":a.n.startsWith("Maple")?"#C7863A":a.n.startsWith("Apple")?"#E7C98A":a.n.startsWith("Yog")?"#F7F3EA":"#F3E9C6";
-  c.save();c.beginPath();c.moveTo(L,T);c.lineTo(L+6,B-10);c.quadraticCurveTo(L+8,B,L+22,B);c.lineTo(R-22,B);c.quadraticCurveTo(R-8,B,R-6,B-10);c.lineTo(R,T);c.clip();
-  if(g>0){c.fillStyle=tint;c.globalAlpha=.85;c.fillRect(0,top,360,B-top);c.globalAlpha=1}
-  /* foam (CO2 made) */
-  if(foam>2){c.fillStyle="#FFFFFF";for(let i=0;i<14;i++){const x=L+10+i*16,r=10+((i*7)%5)*2;c.beginPath();c.arc(x,top-foam+r,r+Math.sin(performance.now()/400+i)*1.5,0,7);c.fill()}c.fillRect(0,top-foam+16,360,foam);c.strokeStyle="#E7E1D6";c.lineWidth=1;c.strokeRect(-5,top-foam+16,370,foam)}
-  /* leftover soda pile */
-  const pile=(1-f)*38;if(pile>1){c.fillStyle="#FFFFFF";c.strokeStyle="#BDB3A2";c.lineWidth=2;c.beginPath();c.moveTo(L+40,B);c.quadraticCurveTo(180,B-pile*2.2,R-40,B);c.closePath();c.fill();c.stroke()}
-  /* bubbles */
-  burst=Math.max(0,burst-dt/2200);const rate=burst*a.sp*40+(f>0&&a.sp?.6:0);
-  for(let k=0;k<rate*dt/60;k++)if(Math.random()<.9)bub.push({x:L+30+Math.random()*(R-L-60),y:B-8,r:2+Math.random()*5*(.5+burst),v:.6+Math.random()*1.6*(.4+a.sp)});
-  c.strokeStyle="#ffffff";c.fillStyle="#FFFFFFAA";c.lineWidth=1.5;
-  bub=bub.filter(b=>{b.y-=b.v*dt/16;b.x+=Math.sin(b.y/12)*.4;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();c.strokeStyle="#9C8F7B";c.stroke();return b.y>Math.max(T,top-foam)});
-  if(bub.length>260)bub.splice(0,bub.length-260);
-  c.restore();
-  /* pour stream */
-  if(pour>0){pour=Math.max(0,pour-dt/450);c.fillStyle=tint;c.globalAlpha=.9;c.fillRect(176,10,8,Math.max(0,top-10));c.globalAlpha=1}
-  /* glass */
-  c.strokeStyle="#1A1714";c.lineWidth=4;c.beginPath();c.moveTo(L-10,T);c.lineTo(L,T);c.lineTo(L+6,B-10);c.quadraticCurveTo(L+8,B,L+22,B);c.lineTo(R-22,B);c.quadraticCurveTo(R-8,B,R-6,B-10);c.lineTo(R,T);c.lineTo(R+10,T);c.stroke();
-  /* gas gauge */
-  c.fillStyle="#6B6259";c.font="600 17px system-ui,sans-serif";c.textAlign="left";c.fillText("SODA USED",L,372);
-  c.fillStyle="#E4DCCB";c.fillRect(L+110,360,150,12);c.fillStyle=ex>.5?"#C2410C":"#2F7D32";c.fillRect(L+110,360,150*f,12);
-  c.fillStyle="#1A1714";c.textAlign="right";c.fillText(Math.round(f*100)+"%",R+30,372);}
+  $("[data-fz-v]").textContent=v;$("[data-fz-m]").textContent=m;$("[data-fz-amt]").textContent=fmt(t);
+  $("[data-fz-g]").style.width=f*100+"%";$("[data-fz-g]").style.background=ex>.5?"#C2410C":"#2F7D32";
+  $("[data-fz-gl]").textContent=Math.round(f*100)+"% of the soda used";
+  $("[data-fz-note]").innerHTML=a.per?`${a.m} To use all 1 tsp soda: <b>${fmt(Math.round(n*4)/4)}</b>.`:a.m;
+  tF=f;tE=Math.max(0,ex);kick=Math.min(1.5,kick+Math.max(0,f-last)*2);last=f}
+$("[data-fz-r]").addEventListener("input",upd);
+$("[data-fz-a]").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;ai=+b.dataset.i;el.querySelectorAll("[data-fz-a] button").forEach(x=>x.classList.toggle("on",x===b));$("[data-fz-r]").value=0;last=0;upd()});
 let on=true,prev=0;new IntersectionObserver(es=>{on=es[0].isIntersecting;if(on)requestAnimationFrame(loop)}).observe(el);
-function loop(ts){const dt=prev?Math.min(60,ts-prev):16;prev=ts;draw(dt);if(on)requestAnimationFrame(loop);else prev=0}
-text();draw(16);
+function loop(ts){const dt=prev?Math.min(50,ts-prev):16;prev=ts;F+=(tF-F)*Math.min(1,dt/400);E+=(tE-E)*Math.min(1,dt/400);kick*=Math.pow(.5,dt/700);
+  const L=60,R=300,B=340;c.clearRect(0,0,360,390);
+  const shape=()=>{c.beginPath();c.moveTo(L,40);c.lineTo(L,B);c.quadraticCurveTo(L,B+14,L+14,B+14);c.lineTo(R-14,B+14);c.quadraticCurveTo(R,B+14,R,B);c.lineTo(R,40)};
+  c.fillStyle="#fff";shape();c.fill();
+  const lt=B-20-110*Math.min(1.6,F+E);c.fillStyle="#FFE9B8";c.fillRect(L+3,lt,R-L-6,B+11-lt);
+  const foam=F*120;if(foam>3){c.fillStyle="#fff";c.fillRect(L+3,lt-foam,R-L-6,foam);c.strokeStyle="#E2D6BF";c.lineWidth=2;for(let i=0;i<11;i++){const x=L+18+i*22,r=11+(i*5)%6;c.beginPath();c.arc(x,lt-foam,r+Math.sin(ts/350+i)*2,0,7);c.fill();c.stroke()}}
+  const pile=Math.max(0,1-F)*36;if(pile>1){c.fillStyle="#F4F1EA";c.strokeStyle="#BDB3A2";c.lineWidth=2;c.beginPath();c.moveTo(L+60,B+11);c.quadraticCurveTo(180,B+11-pile*2,R-60,B+11);c.fill();c.stroke()}
+  const rate=(F*.5+kick)*14;for(let k=0;k<rate*dt/60;k++)bub.push({x:L+20+Math.random()*(R-L-40),y:B,r:2+Math.random()*6,v:.8+Math.random()*2});
+  c.strokeStyle="#C9A86A";c.lineWidth=2;c.fillStyle="rgba(255,255,255,.85)";bub=bub.filter(b=>{b.y-=b.v*dt/16;b.x+=Math.sin(b.y/12)*.4;if(b.y<lt-foam+6)return false;c.beginPath();c.arc(b.x,b.y,b.r,0,7);c.fill();c.stroke();return true});
+  c.strokeStyle="#1A1714";c.lineWidth=5;shape();c.stroke();
+  c.fillStyle="#1A1714";c.font="700 30px Inter Tight,sans-serif";c.textAlign="center";c.fillText(Math.round(Math.min(1,F)*100)+"% soda used",180,384);
+  if(on)requestAnimationFrame(loop);else prev=0}
+upd();requestAnimationFrame(loop);
 })();
 
 /* Lesson 2: stir the bowl. Stir with your finger; a pull test shows what the stirring built.
