@@ -51,14 +51,12 @@ function render(){
   const V=el.querySelector("[data-lv-v]"),M=el.querySelector("[data-lv-m]"),res=el.querySelector(".lvb-res");
   if(!bad.length){V.textContent="Fixed! Tall dome, soft crumb.";M.textContent="All 4 levers in range.";res.className="lvb-res ok"}
   else{const [k,x]=bad[0],i=x<0?0:1;V.textContent=say[k][i];M.textContent="Fix: "+fix[k][i]+" Aim for "+RG[k][0]+" to "+RG[k][1]+"%."+(bad[1]?" Then check the "+L[bad[1][0]].toLowerCase()+".":"");res.className="lvb-res"+(Math.abs(x)>.6?" far":"")}
-  el.querySelector("[data-lv-rb]").hidden=!!bad.length;
   el.querySelectorAll("[data-lv]").forEach(r=>{const k=r.dataset.lv;r.querySelector("output").textContent=pct(k,v[k])+" \u00b7 "+word(v[k])});
 }
 el.querySelectorAll("[data-lv]").forEach(r=>{const i=r.querySelector("input");i.addEventListener("input",()=>{v[r.dataset.lv]=+i.value;el.querySelector("[data-lv-hint]").hidden=true;render()})});
 /* Start broken. Each "new muffin" breaks 2 or 3 levers. */
 const BROKEN=[{su:22,st:50,fa:82,le:50},{su:50,st:18,fa:50,le:88},{su:80,st:72,fa:30,le:50},{su:30,st:50,fa:50,le:15},{su:50,st:85,fa:18,le:70}];
 let bi=0;function breakIt(){const b=BROKEN[bi++%BROKEN.length];Object.keys(v).forEach(k=>v[k]=b[k]);el.querySelectorAll("[data-lv]").forEach(r=>r.querySelector("input").value=v[r.dataset.lv]);render()}
-el.querySelector("[data-lv-reset]").addEventListener("click",breakIt);
 breakIt();
 })();
 
