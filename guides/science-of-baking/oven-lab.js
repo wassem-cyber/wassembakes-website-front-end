@@ -67,10 +67,10 @@ const R=[{lab:"Cream of tartar",nm:"cream of tartar",per:2.2,d:3},{lab:"Vinegar,
 const SODA=4.8,NR=a=>Math.round(a.per*SODA/a.d*4)/4;
 const fr=x=>{const r=Math.round(x*4)/4,w=Math.floor(r),q=r-w,f=q===.25?"\u00bc":q===.5?"\u00bd":q===.75?"\u00be":"";return(w?w:"")+(w&&f?" ":"")+(f||(w?"":"0"))};
 const fmt=t=>t<2.9?fr(Math.max(.25,t))+" tsp":(t<11.9||(t<47.9&&Math.abs(t/12-Math.round(t/12))>.1))?fr(t/3)+" Tbsp":fr(t/48)+(t/48>1.1?" cups":" cup");
-const LMIN=Math.log(.25),LMAX=Math.log(384),W=360,X0=118,X1=330,RH=40,T=10,H=T+R.length*RH+52;
+const LMIN=Math.log(.25),LMAX=Math.log(384),W=360,X0=118,X1=330,RH=40,T=10,H=T+R.length*RH+26;
 const gx=v=>X0+(Math.log(Math.max(.25,v))-LMIN)/(LMAX-LMIN)*(X1-X0),tx=x=>Math.exp(LMIN+(x-X0)/(X1-X0)*(LMAX-LMIN));
 let gi=1,t=0;
-el.innerHTML=`<div class="fz-g"><div class="fz-hd"><canvas width="200" height="220" aria-label="Glass with 1 tsp baking soda"></canvas><p class="fz-u" data-fz-u></p></div><svg viewBox="0 0 ${W} ${H}" data-fz-gr role="img" aria-label="Bar chart: how much of each acid uses up 1 tsp baking soda"></svg><p class="fz-hint">Tap a bar, then drag along it to pour.</p></div>`;
+el.innerHTML=`<div class="fz-g"><p class="fz-t">Acid needed for 1 tsp baking soda</p><p class="fz-s">Each bar is how much of that acid it takes to react all the soda. Tap a bar and drag to pour.</p><div class="fz-hd"><canvas width="200" height="220" aria-label="Glass with 1 tsp baking soda"></canvas><p class="fz-u" data-fz-u></p></div><svg viewBox="0 0 ${W} ${H}" data-fz-gr role="img" aria-label="Bar chart: how much of each acid uses up 1 tsp baking soda"></svg></div>`;
 const sv=el.querySelector("[data-fz-gr]"),cv=el.querySelector("canvas"),c=cv.getContext("2d");
 function glass(F,E){F=Math.max(0,Math.min(1,F));E=Math.max(0,E);const L=24,Rr=176,B=196;
  const shape=()=>{c.beginPath();c.moveTo(L,20);c.lineTo(L,B);c.quadraticCurveTo(L,B+12,L+12,B+12);c.lineTo(Rr-12,B+12);c.quadraticCurveTo(Rr,B+12,Rr,B);c.lineTo(Rr,20)};
@@ -81,10 +81,10 @@ function glass(F,E){F=Math.max(0,Math.min(1,F));E=Math.max(0,E);const L=24,Rr=17
  let sd=7;const rnd=()=>(sd=(sd*16807)%2147483647)/2147483647;c.strokeStyle="#C9A86A";c.lineWidth=1.5;c.fillStyle="rgba(255,255,255,.9)";
  for(let k=0;k<Math.round(F*40);k++){c.beginPath();c.arc(L+12+rnd()*(Rr-L-24),lt-foam+8+rnd()*(B-lt+foam-8),2+rnd()*4,0,7);c.fill();c.stroke()}
  c.strokeStyle="#1A1714";c.lineWidth=5;shape();c.stroke();
- el.querySelector("[data-fz-u]").textContent=fr(F)+" tsp soda used"}
+ el.querySelector("[data-fz-u]").textContent=fr(F)+" tsp soda reacted"}
 function draw(){let h="";const B=T+R.length*RH;
  for(const [v,l] of [[.25,"\u00bc tsp"],[1,"1 tsp"],[3,"1 Tbsp"],[12,"\u00bc cup"],[48,"1 cup"],[192,"4 cups"]])h+=`<line x1="${gx(v)}" x2="${gx(v)}" y1="${T-4}" y2="${B}" class="gr-grid"/><text x="${gx(v)}" y="${B+15}" text-anchor="middle" class="gr-ax">${l}</text>`;
- h+=`<text x="${(X0+X1)/2}" y="${B+36}" text-anchor="middle" class="gr-at">Acid to use up 1 tsp soda</text>`;
+ 
  R.forEach((a,i)=>{const on=i===gi,y=T+i*RH,n=NR(a),w=gx(n)-X0;
   h+=`<g><rect x="0" y="${y}" width="${W}" height="${RH}" fill="transparent"/><text x="${X0-8}" y="${y+RH/2+4}" text-anchor="end" class="br-n${on?" on":""}">${a.lab}</text><rect x="${X0}" y="${y+9}" width="${w}" height="${RH-18}" rx="4" class="br${on?" on":""}"/>`;
   if(on&&t>0)h+=`<rect x="${X0}" y="${y+9}" width="${Math.min(w,gx(t)-X0)}" height="${RH-18}" rx="4" class="br-f"/><line x1="${gx(t)}" x2="${gx(t)}" y1="${y+4}" y2="${y+RH-4}" stroke="#1A1714" stroke-width="2"/>`;
@@ -93,7 +93,7 @@ function draw(){let h="";const B=T+R.length*RH;
 
  glass(t>0?u:0,t>0?t/n-1:0)}
 const pt=e=>{const r=sv.getBoundingClientRect();return[(e.clientX-r.left)/r.width*W,(e.clientY-r.top)/r.height*H]};
-let drag=false;const setX=x=>{t=x<X0+2?0:tx(Math.max(X0,Math.min(X1,x)));const n=NR(R[gi]);if(t&&Math.abs(Math.log(t/n))<.08)t=n;draw()};
+let drag=false;const setX=x=>{const n=NR(R[gi]);t=x<X0+2?0:Math.min(n,tx(Math.max(X0,Math.min(X1,x))));if(t&&Math.abs(Math.log(t/n))<.08)t=n;draw()};
 sv.addEventListener("pointerdown",e=>{const [x,y]=pt(e),i=Math.floor((y-T)/RH);if(i>=0&&i<R.length&&i!==gi){gi=i;t=0}drag=true;sv.setPointerCapture(e.pointerId);if(x>X0)setX(x);else{t=NR(R[gi]);draw()}});
 sv.addEventListener("pointermove",e=>{if(drag)setX(pt(e)[0])});sv.addEventListener("pointerup",()=>drag=false);sv.addEventListener("pointercancel",()=>drag=false);
 draw();
