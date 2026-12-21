@@ -49,3 +49,12 @@
   to = "/blog/recipes"
   status = 301
   force = true
+
+# Basic browser safety headers for every page (site audit, 2026-12-21).
+# nosniff stops a browser guessing a file's type; the referrer policy sends
+# other sites only our domain, never the full page address.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"

@@ -1127,6 +1127,31 @@
     });
   }
 
+  // Every post's sidebar points to the two other things I make: the free
+  // Recipe Builder and Baking School. Added here so all posts get them.
+  function renderSidebarPromos() {
+    const sidebar = document.querySelector(".sidebar");
+    if (!sidebar || sidebar.querySelector(".sb-promo")) return;
+    const after = sidebar.querySelector(".sb-newsletter") || sidebar.querySelector(".sb-about");
+    if (!after) return;
+    const wrap = document.createElement("div");
+    wrap.innerHTML =
+      '<div class="sb-block sb-newsletter sb-promo">' +
+        '<div class="sb-label">My App</div>' +
+        "<h4>Build your own recipe</h4>" +
+        "<p>Free. See the ratios, scale any batch, swap ingredients.</p>" +
+        '<a class="sb-promo-btn" href="/recipe-builder/">Open the Recipe Builder</a>' +
+      "</div>" +
+      '<div class="sb-block sb-newsletter sb-promo">' +
+        '<div class="sb-label">Baking School</div>' +
+        "<h4>Learn why it works</h4>" +
+        "<p>Charts and lessons from my bakery, one topic at a time.</p>" +
+        '<a class="sb-promo-btn" href="/guides/">Start a lesson</a>' +
+      "</div>";
+    let ref = after;
+    Array.from(wrap.children).forEach((el) => { ref.insertAdjacentElement("afterend", el); ref = el; });
+  }
+
   function alignSidebarToTitle() {
     const sidebar = document.querySelector(".sidebar");
     const title = document.querySelector(".post-header h1");
@@ -1584,6 +1609,7 @@
     renderIndexList(posts);
     renderRecipesList(posts);
     renderSidebarLatest(posts);
+    renderSidebarPromos();
     renderPostTags(posts);
     renderKeepReading(posts);
     wireNewsletterForm();

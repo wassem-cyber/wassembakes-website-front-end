@@ -712,6 +712,20 @@ article.post {
   transition: background 0.2s;
 }
 .sb-newsletter button:hover { background: var(--orange); }
+.sb-promo-btn {
+  display: block;
+  padding: 0.75rem;
+  background: var(--ink);
+  color: var(--paper);
+  border-radius: 6px;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  text-align: center;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+.sb-promo-btn:hover { background: var(--orange); }
 .sb-newsletter-msg {
   font-size: 0.8rem;
   font-style: italic;
