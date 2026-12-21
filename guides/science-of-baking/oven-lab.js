@@ -288,7 +288,26 @@ el.innerHTML=`<div class="io-card">
   <div class="io-s"><label for="io-r">Time in the oven <output data-t></output></label>
   <input id="io-r" type="range" min="0" max="${MAX}" step="1" value="0">
   <div class="io-ticks"><span>0</span><span>10</span><span>20</span><span>${MAX} min</span></div></div>
+  <div class="io-st">${[[2,"Heating up"],[5,"Stuck at 212&deg;F"],[8,"Rising"],[14,"Set, gummy"],[18,"Golden, not done"],[22,"Done"],[27,"Over"]].map(([m,n])=>`<button type="button" data-go="${m}"><b>${m} min</b>${n}</button>`).join("")}</div>
+  <div class="io-g" data-g></div>
   </div>`;
+function graph(){
+  const W=340,H=190,X0=40,X1=300,Y0=14,Y1=156,x=m=>X0+(X1-X0)*m/MAX,y=f=>Y1-(Y1-Y0)*(f-50)/(350-50);
+  const line=f=>Array.from({length:MAX*2+1},(_,i)=>(i?"L":"M")+x(i/2).toFixed(1)+" "+y(f(i/2)).toFixed(1)).join("");
+  const cf=m=>Math.min(210,70+150*(1-Math.exp(-m/9))),kf=m=>m<5?70+142*m/5:m<9?212:212+130*(1-Math.exp(-(m-9)/7));
+  const ref=(f,l)=>`<line x1="${X0}" x2="${X1}" y1="${y(f)}" y2="${y(f)}" stroke="#1A1714" stroke-width=".7" stroke-dasharray="3 3" opacity=".5"/><text x="${X0+4}" y="${y(f)-3}" font-size="8.5" fill="#6b625a">${l}</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Graph of crust and center temperature over time">
+  ${[100,200,300].map(f=>`<text x="${X0-5}" y="${y(f)+3}" font-size="9" text-anchor="end" fill="#6b625a">${f}&deg;</text>`).join("")}
+  ${[0,10,20,28].map(m=>`<text x="${x(m)}" y="${Y1+13}" font-size="9" text-anchor="middle" fill="#6b625a">${m}</text>`).join("")}
+  <text x="${(X0+X1)/2}" y="${H-4}" font-size="9" text-anchor="middle" fill="#6b625a">Minutes in the oven</text>
+  <line x1="${X0}" x2="${X1}" y1="${Y1}" y2="${Y1}" stroke="#1A1714"/><line x1="${X0}" x2="${X0}" y1="${Y0}" y2="${Y1}" stroke="#1A1714"/>
+  ${ref(300,"Browning starts, 300&deg;F")}${ref(212,"Water boils, 212&deg;F")}
+  <path d="${line(kf)}" fill="none" stroke="#B97A38" stroke-width="2.5"/><path d="${line(cf)}" fill="none" stroke="#1A1714" stroke-width="2.5"/>
+  <text x="${X1+4}" y="${y(kf(MAX))+3}" font-size="9.5" font-weight="600" fill="#B97A38">Crust</text><text x="${X1+4}" y="${y(cf(MAX))+3}" font-size="9.5" font-weight="600">Center</text>
+  <g data-mk><line y1="${Y0}" y2="${Y1}" stroke="#FF8F1C" stroke-width="1.5"/><circle r="4" fill="#B97A38" stroke="#1A1714" data-mc></circle><circle r="4" fill="#1A1714" data-me></circle></g></svg>`;
+}
+el.querySelector("[data-g]").innerHTML=graph();
+const gx=m=>40+260*m/MAX,gy=f=>156-142*(f-50)/300;
 const q=s=>el.querySelector(s);
 function render(){
   const ce=center(t),cr=crust(t),[cls,v,m]=verdict(t,ce,cr);
@@ -296,8 +315,12 @@ function render(){
   q("[data-cr]").innerHTML=cr+"&deg;F";q("[data-crn]").innerHTML=crustNote(cr);
   q("[data-ce]").innerHTML=ce+"&deg;F";q("[data-cen]").innerHTML=centerNote(ce);
   q("[data-t]").textContent=t+" min";q("[data-pic]").innerHTML=draw(t,ce,cr);
+  const mk=q("[data-mk]");mk.querySelector("line").setAttribute("x1",gx(t));mk.querySelector("line").setAttribute("x2",gx(t));
+  q("[data-mc]").setAttribute("cx",gx(t));q("[data-mc]").setAttribute("cy",gy(cr));q("[data-me]").setAttribute("cx",gx(t));q("[data-me]").setAttribute("cy",gy(ce));
+  el.querySelectorAll("[data-go]").forEach((b,i,all)=>{const lo=+b.dataset.go,hi=all[i+1]?+all[i+1].dataset.go:99;b.classList.toggle("on",t>=lo&&t<hi)});
 }
 q("input").addEventListener("input",e=>{t=+e.target.value;render()});
+el.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>{t=+b.dataset.go;q("input").value=t;render()}));
 render();
 })();
 (()=>{const r=document.querySelector('[data-rise]');if(!r)return;new IntersectionObserver(es=>r.classList.toggle('on',es[0].isIntersecting)).observe(r)})();
