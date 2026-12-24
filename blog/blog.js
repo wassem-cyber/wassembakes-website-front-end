@@ -642,8 +642,12 @@
       el.remove();
       return;
     }
-    el.innerHTML = post.tags
-      .map((t) => `<span class="post-tag">${t}</span>`)
+    // Only the diet tags (Wassem 2026-12-24): category words like
+    // "Recipes" or "Baking Tips" meant nothing to readers.
+    const diet = post.tags.filter((t) => /^(vegan|gluten-free)$/i.test(t));
+    if (!diet.length) { el.remove(); return; }
+    el.innerHTML = diet
+      .map((t) => `<span class="post-tag post-tag-${t.toLowerCase()}">${t}</span>`)
       .join("");
   }
 

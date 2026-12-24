@@ -1999,3 +1999,30 @@ footer.site-footer {
 }
 .post-body .recipe-card img.recipe-app-cta-icon { width: 52px !important; height: 52px !important; max-width: none; margin: 0 !important; object-fit: cover; aspect-ratio: 1; }
 .post-body .recipe-card .recipe-app-cta > * { margin-top: 0; margin-bottom: 0; }
+
+/* Wassem 2026-12-24: tags aren't clickable, so no pills. Diet words only,
+   in small bold colored capitals (bakery shelf card colors). */
+.post-tags { gap: 0 !important; align-items: center; }
+.post-tag {
+  background: none !important;
+  padding: 0 !important;
+  border-radius: 0 !important;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+.post-tag-vegan { color: #C97F12; }
+.post-tag-gluten-free { color: #357F8C; }
+.post-tag + .post-tag::before { content: "\00b7"; color: var(--ink); opacity: .4; margin: 0 .9rem; }
+
+/* Skip to recipe: softer than solid orange, stronger than the thin outline */
+.skip-to-recipe {
+  background: #FFE7C7;
+  color: var(--ink);
+  font-weight: 600;
+  border: 1px solid #FFCF94;
+  border-radius: 999px;
+}
+.skip-to-recipe.is-arrival { background: var(--orange); color: var(--ink); }
+.skip-to-recipe:hover { background: var(--orange); color: var(--ink); }
