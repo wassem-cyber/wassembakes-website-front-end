@@ -1589,6 +1589,86 @@
     document.addEventListener("click", (e) => { if (!form.contains(e.target)) box.hidden = true; });
   }
 
+  // In-post promos (Wassem, 2026-12-24): every post points readers to the
+  // Baking School, the Recipe Builder and Sensible Bakery, spread through
+  // the post. Small strips only, never inside the recipe card.
+  function promoStrip(kind, label, text, href, linkText) {
+    const el = document.createElement("aside");
+    el.className = "post-promo post-promo-" + kind;
+    el.innerHTML =
+      '<span class="post-promo-label">' + label + "</span>" +
+      '<p class="post-promo-text">' + text + "</p>" +
+      '<a class="post-promo-link" href="' + href + '">' + linkText + " &rarr;</a>";
+    el.querySelector("a").addEventListener("click", function () {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "post_promo_click", { promo: kind, link_url: href });
+      }
+    });
+    return el;
+  }
+
+  function renderPostPromos() {
+    const body = document.querySelector(".post .post-body");
+    if (!body || body.querySelector(".post-promo")) return;
+    const slug = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    const hasAppButton = APP_RECIPES.indexOf(slug) !== -1 || !!body.querySelector(".app-open");
+
+    // Spots: section headings (h2, else h3) that sit directly in the body,
+    // skipping the first one, plus the recipe card itself.
+    let heads = Array.from(body.querySelectorAll(":scope > h2"));
+    if (heads.length < 2) heads = Array.from(body.querySelectorAll(":scope > h2, :scope > h3"));
+    let spots = heads.slice(1);
+    const card = body.querySelector(":scope > .recipe-card");
+    if (card && card.previousElementSibling) spots.push(card);
+    spots = spots.filter((el, i, a) => a.indexOf(el) === i)
+      .sort((a, b) => (a.compareDocumentPosition(b) & 4 ? -1 : 1));
+
+    const school = promoStrip("school", "Baking School",
+      "Learn why recipes work, one short lesson at a time.",
+      "/guides/", "See the lessons");
+    const app = hasAppButton ? null : promoStrip("app", "My App",
+      "Build your own recipe. See the ratios, scale any batch.",
+      "/recipe-builder/", "Try the Recipe Builder");
+
+    if (!spots.length) {
+      // No headings: put them after the 2nd paragraph and near the end.
+      const ps = Array.from(body.querySelectorAll(":scope > p"));
+      if (ps.length >= 2) ps[1].insertAdjacentElement("afterend", school);
+      else body.appendChild(school);
+      if (app) body.appendChild(app);
+    } else if (!app) {
+      const at = spots[Math.floor((spots.length - 1) / 2)];
+      at.insertAdjacentElement("beforebegin", school);
+    } else if (spots.length === 1) {
+      spots[0].insertAdjacentElement("beforebegin", school);
+      body.appendChild(app);
+    } else {
+      spots[Math.floor((spots.length - 1) / 3)].insertAdjacentElement("beforebegin", school);
+      let j = Math.floor((2 * (spots.length - 1)) / 3) || 1;
+      if (j >= spots.length) j = spots.length - 1;
+      spots[j].insertAdjacentElement("beforebegin", app);
+    }
+
+    // Sensible Bakery card at the end for posts that don't have one.
+    const article = document.querySelector("article.post");
+    if (article && !article.querySelector(".product-cta")) {
+      let footer = article.querySelector(".post-footer");
+      if (!footer) {
+        footer = document.createElement("div");
+        footer.className = "post-footer";
+        article.appendChild(footer);
+      }
+      const cta = document.createElement("div");
+      cta.className = "product-cta";
+      cta.innerHTML =
+        "<h3>Taste it in Action</h3>" +
+        "<p>Wholesome vegan and gluten-free bakes, fresh from my bakery.</p>" +
+        '<a class="btn" href="https://sensiblebakery.com/shop/?utm_source=wassembakes&amp;utm_medium=referral&amp;utm_campaign=blog-' +
+        encodeURIComponent(slug) + '" target="_blank" rel="noopener">Shop my bakery &rarr;</a>';
+      footer.insertAdjacentElement("afterbegin", cta);
+    }
+  }
+
   // The fixed nav wraps to 2-3 rows on phones (links + search box), so its
   // height varies. Publish it as --nav-h so page tops can clear it instead of
   // hiding under it.
@@ -1615,6 +1695,7 @@
     wireNewsletterForm();
     wireRecipeMetaIcons();
     wireRecipeSave();
+    renderPostPromos();
     wireHeroPin();
     wireComments();
     embedYouTube();
