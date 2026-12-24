@@ -1446,14 +1446,16 @@
       cta = document.createElement("div");
       cta.className = "recipe-app-cta";
       cta.innerHTML =
-        '<p class="recipe-app-cta-text">Scale it, see ratios, and bake with timers.</p>';
+        '<img class="recipe-app-cta-icon" src="/assets/icon-192.png" alt="" width="52" height="52">' +
+        '<p class="recipe-app-cta-text"><strong>Bake it in my app</strong>' +
+        "Scale it, see the ratios, use timers. Free.</p>";
       const a = document.createElement("a");
       a.className = "recipe-app-btn";
       a.href = appHref;
       a.target = "_blank";
       a.rel = "noopener";
       a.innerHTML =
-        '<span class="recipe-app-btn-main">Open in my app</span>';
+        '<span class="recipe-app-btn-main">Open in my app &rarr;</span>';
       a.addEventListener("click", function () {
         if (typeof window.gtag === "function") {
           window.gtag("event", "app_open_click", {
