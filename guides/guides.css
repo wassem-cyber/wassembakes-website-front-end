@@ -618,3 +618,12 @@ div.school-print { margin: 0 0 1.4rem; }
   .enroll-parts li { grid-template-columns: 1fr; gap: 0.2rem; }
   .enroll-price b { font-size: 2.8rem; }
 }
+
+/* homework experiment box */
+.hw{margin:1rem 0 1.2rem;max-width:620px;padding:.85rem 1rem .9rem;border:1.5px dashed var(--ink,#1A1714);border-radius:12px;background:#FFF6D6}
+.hw .hw-l{margin:0;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange,#FF8F1C)}
+.hw .hw-t{margin:.15rem 0 .4rem;font-family:var(--display,"Fraunces",Georgia,serif);font-weight:400;font-size:1.2rem;line-height:1.2}
+.hw ol{margin:0 0 .45rem;padding-left:1.2rem;font-size:.92rem;line-height:1.45}
+.hw ol li{margin:0}
+.hw .hw-s{margin:0;font-size:.88rem;line-height:1.4;color:rgba(26,23,20,.7)}
+.hw .hw-s b{color:var(--ink,#1A1714);font-weight:600}
