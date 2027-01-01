@@ -41,10 +41,13 @@
           if (d && d.ok && d.paid && d.token) {
             var p = d.progress || {};
             Object.keys(p.done || {}).forEach(function (k) { if (!state.done[k]) state.done[k] = p.done[k]; });
-            state.email = d.email; state.token = d.token; state.paid = true;
+            state.email = d.email; state.token = d.token; state.paid = true; state.pdfKey = d.pdfKey || "";
             save();
-            track("school_enroll", { value: 99, currency: "USD" });
+            track("school_enroll", { value: 49, currency: "USD" });
             showDone();
+          } else if (d && d.ok && d.paid) {
+            // Paid earlier: this page no longer signs in, the email link does.
+            showDone("You're all set. Open the sign-in link I emailed to " + (d.email || "you") + " on this device.");
           } else if (++tries < 4) setTimeout(claim, 2500);
           else if (msg) msg.textContent = "Your payment went through, but I couldn't open your lessons from this page. Check your email for your link, or write to hello@wassembakes.com.";
         })

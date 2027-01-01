@@ -33,6 +33,7 @@
     var msg = lock.querySelector("[data-school-msg]");
     if (note && msg) msg.textContent = note;
     var form = lock.querySelector("[data-school-link]");
+    if (form && state.email && form.elements.email) form.elements.email.value = state.email;
     if (form) form.addEventListener("submit", function (e) {
       e.preventDefault();
       var email = form.elements.email.value.trim().toLowerCase(), btn = form.querySelector("button");
@@ -40,7 +41,7 @@
       btn.disabled = true;
       msg.textContent = "Sending…";
       post({ action: "link", email: email })
-        .then(function () { form.reset(); msg.textContent = "If that email has pre-ordered, your link is on its way. Open it on this device."; })
+        .then(function () { form.reset(); msg.textContent = "If that email has an account, a sign-in link is on its way. Open it on this device."; })
         .catch(function () { msg.textContent = "Sorry, that didn't go through. Please try again."; })
         .then(function () { btn.disabled = false; });
     });
@@ -69,14 +70,25 @@
 
   if (!state.email || !state.token) { shut(); return; }
   lock.classList.add("is-loading");
-  post({ action: "lesson", email: state.email, token: state.token, slug: slug })
+  fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ action: "lesson", email: state.email, token: state.token, slug: slug }) })
+    .then(function (r) {
+      // Signed out on the server (old-style link or signed out): ask for a fresh link.
+      if (r.status === 403 || r.status === 404) {
+        delete state.token; delete state.pdfKey; state.paid = false; save();
+        return { expired: true };
+      }
+      return r.json();
+    })
     .then(function (d) {
+      if (d && d.expired) { shut("Please sign in again. Sign-in links now work once, so tap Send my link and open it on this device."); return; }
       if (d && d.ok && d.html) {
         if (!state.paid) { state.paid = true; save(); }
         open(d.html);
         return;
       }
-      if (d && d.paid === false) {
+      if (d && d.paid === false && d.verified === false) {
+        shut("Open the sign-in link from your email on this device to unlock this lesson. Need a new one? Tap Send my link.");
+      } else if (d && d.paid === false) {
         if (state.paid) { state.paid = false; save(); }
         shut("You're signed in as " + state.email + ", but that email hasn't pre-ordered yet.");
       } else shut();
