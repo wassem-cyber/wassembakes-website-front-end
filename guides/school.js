@@ -155,7 +155,7 @@
     if (isHub) {
       if (!paid() && state.social) html += '<div class="school-connect"><p class="school-small" style="margin-top:1rem"><strong>Pre-ordered with a different email?</strong> Enter it and I\'ll email that address a link. Open it once and ' + (state.social === "apple.com" ? "Apple" : "Google") + ' opens your pre-order from then on.</p>' +
         '<form class="school-form" data-school-connect novalidate><input type="email" name="email" placeholder="email you paid with" autocomplete="email" required aria-label="Email you paid with"><button type="submit">Connect</button></form></div>';
-      if (!paid()) html += '<p class="school-small" style="margin-top:1rem">You have the open lessons. <a href="/guides/enroll/" style="border-bottom:1px solid currentColor">Pre-order for $49</a> to open the essentials today and the full school on March 15.</p>';
+      if (!paid()) html += '<p class="school-small" style="margin-top:1rem">You have the open lessons. <a href="/guides/enroll/" style="border-bottom:1px solid currentColor">Pre-order for $99</a> to open the essentials today and the full school on March 15.</p>';
       var pdfs = live().filter(function (l) { return l.pdf && canOpen(l); });
       if (pdfs.length) html += '<div class="school-pdfs"><strong>Your printable charts</strong><p>One PDF per lesson. Tap to open, then print or save.</p><ul>' +
         pdfs.map(function (l) { return '<li><a href="' + esc(pdfUrl(l)) + '" target="_blank" rel="noopener"><i>PDF</i><span>' + esc(l.title) + '</span><b aria-hidden="true">&darr;</b></a></li>'; }).join("") + "</ul></div>";
