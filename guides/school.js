@@ -31,7 +31,7 @@
   // Printable chart: a public file for an open lesson, served to enrolled members for a locked one.
   var pdfUrl = function (l) {
     return l.locked
-      ? API + "?pdf=" + encodeURIComponent(l.slug) + "&m=" + encodeURIComponent(state.email || "") + "&k=" + encodeURIComponent(state.token || "")
+      ? API + "?pdf=" + encodeURIComponent(l.slug) + "&m=" + encodeURIComponent(state.email || "") + "&k=" + encodeURIComponent(state.pdfKey || "")
       : "/guides/print/" + l.slug + ".pdf";
   };
   var canOpen = function (l) { return !l.locked || paid(); };
@@ -51,14 +51,15 @@
   function call(body) {
     return fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })
       .then(function (r) {
-        if (r.status === 403 || r.status === 404) { delete state.token; save(); }
+        // Signed out on the server (old link, signed out elsewhere): keep the email so one tap sends a new link.
+        if (r.status === 403 || r.status === 404) { delete state.token; delete state.pdfKey; state.paid = false; save(); }
         return r.json();
       });
   }
   function sync() {
     if (!member()) return Promise.resolve();
     return call({ action: "sync", email: state.email, token: state.token, progress: progress() })
-      .then(function (d) { if (d && d.ok) { merge(d.progress); state.paid = d.paid === true; save(); } })
+      .then(function (d) { if (d && d.ok) { merge(d.progress); state.paid = d.paid === true; state.pdfKey = d.pdfKey || ""; save(); } })
       .catch(function () {});
   }
   function track(name) { try { if (window.gtag) window.gtag("event", name); } catch (e) {} }
@@ -114,13 +115,22 @@
         return '<li class="' + cls + '"><a href="/guides/' + l.slug + '/" title="' + esc(l.title) + (ok ? " (done)" : "") + '" aria-label="Lesson ' + (i + 1) + ": " + esc(l.title) + (ok ? ", done" : "") + '">' + (ok ? "&#10003;" : i + 1) + "</a></li>";
       }).join("") + "</ol>";
   }
+  function againBox() {
+    return '<div class="g-tool-label">Baking School account</div>' +
+      "<h3>Sign in again.</h3>" +
+      "<p>For your security, sign-in links now work once. I'll email a fresh one to " + esc(state.email) + ". Open it on this device.</p>" +
+      '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
+      '<div class="school-actions"><button type="button" class="g-btn" data-school-again>Email me a sign-in link</button></div>' +
+      '<p class="school-small">Not you? <button type="button" class="school-link" data-school-forget>Use a different email</button></p>';
+  }
   function joinBox() {
+    if (state.email && !state.token) return againBox();
     return '<div class="g-tool-label">Baking School account</div>' +
       "<h3>Save your place.</h3>" +
       "<p>Join with your email. I'll save the lessons you finish so you can pick up where you left off, and give you the printable charts for the open lessons. You'll get my newsletter too.</p>" +
       '<form class="school-form" data-school-form novalidate><input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address"><button type="submit">Join</button></form>' +
       '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
-      '<p class="school-small">Pre-ordered already? Enter the same email and I\'ll send your link.</p>';
+      '<p class="school-small">Have an account or pre-ordered already? Enter the same email and I\'ll send a sign-in link.</p>';
   }
   function memberBox() {
     var n = live().length, d = doneCount(), all = n > 0 && d === n, next = nextUp(), cur = current();
@@ -229,10 +239,10 @@
           if (d && d.ok && d.token) {
             state.email = email; state.token = d.token; state.paid = false; merge(d.progress); save();
             track("school_join");
-            render("You're in. I emailed you a link, so you can open Baking School on any device.");
+            render("You're in. I emailed you a sign-in link for your other devices.");
           } else if (d && d.ok && d.existing) {
             form.reset();
-            msg.textContent = "You already have an account. Check your email, I just sent your link.";
+            msg.textContent = "You already have an account. Check your email for your sign-in link and open it on this device.";
           } else throw new Error("bad");
         })
         .catch(function () { msg.textContent = "Sorry, that didn't go through. Please try again."; })
@@ -240,7 +250,17 @@
     });
     box.addEventListener("click", function (e) {
       if (e.target.closest("[data-school-out]")) {
-        delete state.email; delete state.token; delete state.paid; save(); render();
+        if (state.token) call({ action: "signout", email: state.email, token: state.token }).catch(function () {});
+        forget(); render();
+      } else if (e.target.closest("[data-school-forget]")) {
+        forget(); render();
+      } else if (e.target.closest("[data-school-again]")) {
+        var b = e.target.closest("[data-school-again]"), m = $("[data-school-msg]", box);
+        b.disabled = true;
+        sendLink(state.email).then(function (ok) {
+          m.textContent = ok ? "Sent. Check your email and open the link on this device." : "Sorry, that didn't go through. Please try again.";
+          b.disabled = ok;
+        });
       } else if (e.target.closest("[data-school-badge]")) {
         saveBadge(); track("school_badge");
       }
@@ -274,28 +294,82 @@
     if (passed(here)) track("school_lesson_done");
   });
 
-  // Sign-in link from the email: /guides/?m=<email>&k=<token>
+  function forget() { delete state.email; delete state.token; delete state.paid; delete state.pdfKey; save(); }
+  function sendLink(email) {
+    return call({ action: "link", email: email }).then(function (d) { return !!(d && d.ok); }).catch(function () { return false; });
+  }
+
+  // Sign-in link from the email: /guides/?m=<email>&c=<one-time code>.
+  // It only signs in after a tap, so a mail app that opens links by itself
+  // can't use it up. Old links (&k=) and used or expired ones offer a new link.
+  function sheet(html) {
+    var wrap = document.createElement("div");
+    wrap.setAttribute("role", "dialog");
+    wrap.setAttribute("aria-modal", "true");
+    wrap.style.cssText = "position:fixed;inset:0;z-index:9999;background:rgba(26,23,20,.55);display:flex;align-items:center;justify-content:center;padding:1rem";
+    wrap.innerHTML = '<div class="g-tool g-school" style="max-width:440px;width:100%;margin:0;box-shadow:0 20px 60px rgba(0,0,0,.25)">' + html + "</div>";
+    document.body.appendChild(wrap);
+    return wrap;
+  }
+  function expiredSheet(m, note) {
+    var w = sheet('<div class="g-tool-label">Baking School</div><h3>This link has expired.</h3>' +
+      "<p>" + (note || "Sign-in links work once, for your security.") + " I'll send a fresh one to " + esc(m) + ".</p>" +
+      '<p class="school-msg" data-sheet-msg aria-live="polite"></p>' +
+      '<div class="school-actions"><button type="button" class="g-btn" data-sheet-send>Email me a new link</button><button type="button" class="g-btn ghost" data-sheet-close>Not now</button></div>');
+    w.addEventListener("click", function (e) {
+      if (e.target.closest("[data-sheet-close]") || e.target === w) { w.remove(); return; }
+      var b = e.target.closest("[data-sheet-send]");
+      if (!b) return;
+      b.disabled = true;
+      sendLink(m).then(function (ok) {
+        $("[data-sheet-msg]", w).textContent = ok ? "Sent. Check your email and open the new link on this device." : "Sorry, that didn't go through. Please try again.";
+        b.disabled = ok;
+      });
+    });
+  }
   function signInFromLink() {
-    var q = new URLSearchParams(location.search), m = (q.get("m") || "").trim().toLowerCase(), k = q.get("k") || "";
-    if (!m || !/^[a-f0-9]{40}$/.test(k)) return Promise.resolve(false);
-    try { history.replaceState(null, "", location.pathname); } catch (e) {}
-    return call({ action: "get", email: m, token: k })
-      .then(function (d) {
-        if (!d || !d.ok) return false;
-        state.email = m; state.token = k; state.paid = d.paid === true; merge(d.progress);
-        if (d.progress && d.progress.last) state.last = d.progress.last;
-        save();
-        return true;
-      })
-      .catch(function () { return false; });
+    var q = new URLSearchParams(location.search), m = (q.get("m") || "").trim().toLowerCase(), c = q.get("c") || "", k = q.get("k") || "";
+    if (!m || (!c && !k)) return Promise.resolve(false);
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m)) return Promise.resolve(false);
+    if (!/^[a-f0-9]{32}$/.test(c)) { expiredSheet(m, "I changed how sign-in works: links now work once, for your security."); return Promise.resolve(false); }
+    // Already signed in here as this email: nothing to do.
+    if (state.email === m && state.token) return Promise.resolve(false);
+    return new Promise(function (resolve) {
+      var w = sheet('<div class="g-tool-label">Baking School</div><h3>Sign in to Baking School</h3>' +
+        "<p>As " + esc(m) + ", on this device.</p>" +
+        '<p class="school-msg" data-sheet-msg aria-live="polite"></p>' +
+        '<div class="school-actions"><button type="button" class="g-btn" data-sheet-go>Sign in</button><button type="button" class="g-btn ghost" data-sheet-close>Cancel</button></div>');
+      w.addEventListener("click", function (e) {
+        if (e.target.closest("[data-sheet-close]")) { w.remove(); resolve(false); return; }
+        var b = e.target.closest("[data-sheet-go]");
+        if (!b) return;
+        b.disabled = true;
+        $("[data-sheet-msg]", w).textContent = "Signing you in…";
+        call({ action: "redeem", email: m, code: c })
+          .then(function (d) {
+            if (!d || !d.ok || !d.token) { w.remove(); expiredSheet(m, "It was already used or is too old."); resolve(false); return; }
+            if (state.email !== m) state.done = {};
+            state.email = m; state.token = d.token; state.paid = d.paid === true; state.pdfKey = d.pdfKey || ""; merge(d.progress);
+            if (d.progress && d.progress.last) state.last = d.progress.last;
+            save();
+            track("school_signin");
+            // A locked lesson page reads the account on load, so open it fresh.
+            if (document.querySelector("[data-school-lock]")) { location.reload(); return; }
+            w.remove();
+            resolve(true);
+          })
+          .catch(function () { b.disabled = false; $("[data-sheet-msg]", w).textContent = "Sorry, that didn't go through. Please try again."; });
+      });
+    });
   }
 
   function start(data) {
     if (lessons.length) return;
     lessons = (data && data.lessons) || [];
     if (!isHub && current()) { state.last = here; save(); }
+    mount();
     signInFromLink().then(function (fresh) {
-      mount();
       if (fresh) render("You're signed in. Your progress is saved.");
       sync().then(function () { if (box) render(fresh ? "You're signed in. Your progress is saved." : ""); });
     });

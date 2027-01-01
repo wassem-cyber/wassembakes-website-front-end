@@ -52,4 +52,4 @@ labels();paint();
 })();
 
 (function(){var a=document.querySelector("[data-gf-pdf]");if(!a)return;var s={};try{s=JSON.parse(localStorage.getItem("wb-school")||"{}")||{}}catch(e){}
-a.href="https://us-central1-wassembakes-app.cloudfunctions.net/school?pdf=gluten-free-baking&m="+encodeURIComponent(s.email||"")+"&k="+encodeURIComponent(s.token||"")})();
+a.href="https://us-central1-wassembakes-app.cloudfunctions.net/school?pdf=gluten-free-baking&m="+encodeURIComponent(s.email||"")+"&k="+encodeURIComponent(s.pdfKey||"")})();
