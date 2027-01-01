@@ -627,3 +627,11 @@ div.school-print { margin: 0 0 1.4rem; }
 .hw ol li{margin:0}
 .hw .hw-s{margin:0;font-size:.88rem;line-height:1.4;color:rgba(26,23,20,.7)}
 .hw .hw-s b{color:var(--ink,#1A1714);font-weight:600}
+
+/* Google / Apple sign-in buttons (Baking School) */
+.school-social { display: flex; flex-direction: column; gap: 0.55rem; margin: 0.4rem 0 0.6rem; }
+.school-or { font-size: 0.8rem; opacity: 0.6; text-align: center; }
+.school-sso { display: flex; align-items: center; justify-content: center; gap: 0.6rem; padding: 0.8rem 1rem; border: 1.5px solid var(--ink); border-radius: 999px; background: #fff; color: #1f1f1f !important; font-weight: 600; text-decoration: none !important; }
+.school-sso.is-apple { background: #000; border-color: #000; color: #fff !important; }
+.school-sso:hover { opacity: 0.9; }
+.school-sso svg { flex: 0 0 auto; }
