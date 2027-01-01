@@ -115,12 +115,20 @@
         return '<li class="' + cls + '"><a href="/guides/' + l.slug + '/" title="' + esc(l.title) + (ok ? " (done)" : "") + '" aria-label="Lesson ' + (i + 1) + ": " + esc(l.title) + (ok ? ", done" : "") + '">' + (ok ? "&#10003;" : i + 1) + "</a></li>";
       }).join("") + "</ol>";
   }
+  // Google / Apple: done on kitchen.wassembakes.com (set up there), back here with #wbauth=<id token>.
+  var SSO = "https://kitchen.wassembakes.com/school-auth.html";
+  function socialBtns() {
+    var r = encodeURIComponent(location.pathname);
+    return '<div class="school-social"><span class="school-or">or</span>' +
+      '<a class="school-sso" href="' + SSO + "?p=google&r=" + r + '"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true"><path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62z"/><path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.32-1.58-5.03-3.7H.96v2.33A9 9 0 0 0 9 18z"/><path fill="#FBBC05" d="M3.97 10.72A5.4 5.4 0 0 1 3.68 9c0-.6.1-1.18.29-1.72V4.95H.96A9 9 0 0 0 0 9c0 1.45.35 2.83.96 4.05l3.01-2.33z"/><path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.58A9 9 0 0 0 .96 4.95l3.01 2.33C4.68 5.16 6.66 3.58 9 3.58z"/></svg><span>Continue with Google</span></a>' +
+      '<a class="school-sso is-apple" href="' + SSO + "?p=apple&r=" + r + '"><svg viewBox="0 0 17 20" width="16" height="18" aria-hidden="true"><path fill="currentColor" d="M14.1 10.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM11.6 3c.7-.9 1.2-2 1-3.2-1 0-2.3.7-3 1.6-.7.8-1.2 2-1.1 3.1 1.2.1 2.3-.6 3.1-1.5z"/></svg><span>Continue with Apple</span></a></div>';
+  }
   function againBox() {
     return '<div class="g-tool-label">Baking School account</div>' +
       "<h3>Sign in again.</h3>" +
       "<p>For your security, sign-in links now work once. I'll email a fresh one to " + esc(state.email) + ". Open it on this device.</p>" +
       '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
-      '<div class="school-actions"><button type="button" class="g-btn" data-school-again>Email me a sign-in link</button></div>' +
+      '<div class="school-actions"><button type="button" class="g-btn" data-school-again>Email me a sign-in link</button></div>' + socialBtns() +
       '<p class="school-small">Not you? <button type="button" class="school-link" data-school-forget>Use a different email</button></p>';
   }
   function joinBox() {
@@ -129,7 +137,7 @@
       "<h3>Save your place.</h3>" +
       "<p>Join with your email. I'll save the lessons you finish so you can pick up where you left off, and give you the printable charts for the open lessons. You'll get my newsletter too.</p>" +
       '<form class="school-form" data-school-form novalidate><input type="email" name="email" placeholder="your@email.com" autocomplete="email" required aria-label="Email address"><button type="submit">Join</button></form>' +
-      '<p class="school-msg" data-school-msg aria-live="polite"></p>' +
+      '<p class="school-msg" data-school-msg aria-live="polite"></p>' + socialBtns() +
       '<p class="school-small">Have an account or pre-ordered already? Enter the same email and I\'ll send a sign-in link.</p>';
   }
   function memberBox() {
@@ -145,6 +153,8 @@
     if (!isHub) html += '<a class="g-btn ghost" href="/guides/">All lessons</a>';
     html += "</div>";
     if (isHub) {
+      if (!paid() && state.social) html += '<div class="school-connect"><p class="school-small" style="margin-top:1rem"><strong>Pre-ordered with a different email?</strong> Enter it and I\'ll email that address a link. Open it once and ' + (state.social === "apple.com" ? "Apple" : "Google") + ' opens your pre-order from then on.</p>' +
+        '<form class="school-form" data-school-connect novalidate><input type="email" name="email" placeholder="email you paid with" autocomplete="email" required aria-label="Email you paid with"><button type="submit">Connect</button></form></div>';
       if (!paid()) html += '<p class="school-small" style="margin-top:1rem">You have the open lessons. <a href="/guides/enroll/" style="border-bottom:1px solid currentColor">Pre-order for $49</a> to open the essentials today and the full school on March 15.</p>';
       var pdfs = live().filter(function (l) { return l.pdf && canOpen(l); });
       if (pdfs.length) html += '<div class="school-pdfs"><strong>Your printable charts</strong><p>One PDF per lesson. Tap to open, then print or save.</p><ul>' +
@@ -226,6 +236,23 @@
 
   function wire() {
     box.addEventListener("submit", function (e) {
+      var cf = e.target.closest("[data-school-connect]");
+      if (cf) {
+        e.preventDefault();
+        var t = cf.elements.email.value.trim().toLowerCase(), cb = $("button", cf), note = cf.nextElementSibling;
+        if (!note || !note.classList.contains("school-msg")) { note = document.createElement("p"); note.className = "school-msg"; cf.parentNode.insertBefore(note, cf.nextSibling); }
+        if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(t)) { note.textContent = "That email doesn't look right. Check it and try again."; return; }
+        cb.disabled = true;
+        call({ action: "connect", email: state.email, token: state.token, target: t })
+          .then(function (d) {
+            if (!d || !d.ok) throw new Error("bad");
+            cf.reset();
+            note.textContent = "If " + t + " has pre-ordered, a link is on its way there. Open it on this device.";
+          })
+          .catch(function () { note.textContent = "Sorry, that didn't go through. Please try again."; })
+          .then(function () { cb.disabled = false; });
+        return;
+      }
       var form = e.target.closest("[data-school-form]");
       if (!form) return;
       e.preventDefault();
@@ -294,7 +321,7 @@
     if (passed(here)) track("school_lesson_done");
   });
 
-  function forget() { delete state.email; delete state.token; delete state.paid; delete state.pdfKey; save(); }
+  function forget() { delete state.email; delete state.token; delete state.paid; delete state.pdfKey; delete state.social; save(); }
   function sendLink(email) {
     return call({ action: "link", email: email }).then(function (d) { return !!(d && d.ok); }).catch(function () { return false; });
   }
@@ -327,7 +354,27 @@
       });
     });
   }
+  function signInFromSocial() {
+    var h = new URLSearchParams(location.hash.slice(1)), idt = h.get("wbauth"), err = h.get("wbautherr");
+    if (!idt && !err) return null;
+    try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    if (err) return Promise.resolve({ note: err.slice(0, 200) });
+    return call({ action: "social", idToken: idt, progress: progress() })
+      .then(function (d) {
+        if (!d || !d.ok || !d.token) return { note: d && d.error === "no email" ? "Your account didn't share an email. Please use your email instead." : "Sign-in didn't work. Please try again, or use your email." };
+        if (state.email && state.email !== d.email) state.done = {};
+        state.email = d.email; state.token = d.token; state.paid = d.paid === true; state.pdfKey = d.pdfKey || ""; state.social = d.provider;
+        merge(d.progress);
+        if (d.progress && d.progress.last) state.last = d.progress.last;
+        save();
+        track("school_signin_" + (d.provider === "apple.com" ? "apple" : "google"));
+        return { ok: true };
+      })
+      .catch(function () { return { note: "Sign-in didn't work. Please try again, or use your email." }; });
+  }
   function signInFromLink() {
+    var soc = signInFromSocial();
+    if (soc) return soc.then(function (r) { return r.ok ? true : r.note; });
     var q = new URLSearchParams(location.search), m = (q.get("m") || "").trim().toLowerCase(), c = q.get("c") || "", k = q.get("k") || "";
     if (!m || (!c && !k)) return Promise.resolve(false);
     try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
@@ -350,7 +397,7 @@
           .then(function (d) {
             if (!d || !d.ok || !d.token) { w.remove(); expiredSheet(m, "It was already used or is too old."); resolve(false); return; }
             if (state.email !== m) state.done = {};
-            state.email = m; state.token = d.token; state.paid = d.paid === true; state.pdfKey = d.pdfKey || ""; merge(d.progress);
+            state.email = m; state.token = d.token; state.paid = d.paid === true; state.pdfKey = d.pdfKey || ""; if (!d.connected) delete state.social; merge(d.progress);
             if (d.progress && d.progress.last) state.last = d.progress.last;
             save();
             track("school_signin");
@@ -370,8 +417,10 @@
     if (!isHub && current()) { state.last = here; save(); }
     mount();
     signInFromLink().then(function (fresh) {
-      if (fresh) render("You're signed in. Your progress is saved.");
-      sync().then(function () { if (box) render(fresh ? "You're signed in. Your progress is saved." : ""); });
+      var note = fresh === true ? "You're signed in. Your progress is saved." : typeof fresh === "string" ? fresh : "";
+      if (note) render(note);
+      if (note && box) box.scrollIntoView({ block: "center" });
+      sync().then(function () { if (box) render(note); });
     });
   }
 
