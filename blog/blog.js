@@ -1453,7 +1453,7 @@
       cta.className = "recipe-app-cta";
       cta.innerHTML =
         '<img class="recipe-app-cta-icon" src="/assets/icon-192.png" alt="" width="52" height="52">' +
-        '<p class="recipe-app-cta-text"><strong>Bake it in my free app</strong>' +
+        '<p class="recipe-app-cta-text"><strong>Bake it in my app</strong>' +
         "Scale it, see the ratios, use timers.</p>";
       const a = document.createElement("a");
       a.className = "recipe-app-btn";
@@ -2108,7 +2108,7 @@
     const school = promoStrip("school", "Baking School",
       "Learn why recipes work, one short lesson at a time.",
       "/guides/", "See the lessons");
-    const app = hasAppButton ? null : promoStrip("app", "Free App",
+    const app = hasAppButton ? null : promoStrip("app", "My App",
       "Build your own recipe. See the ratios, scale any batch.",
       "/recipe-builder/", "Get the app");
 
