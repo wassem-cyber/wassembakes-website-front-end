@@ -161,10 +161,26 @@
   // guides.css sizes the chart tables on phones by how many columns they have.
   function labelTables() {
     Array.prototype.forEach.call(document.querySelectorAll(".g-scroll table:not([class])"), function (t) {
-      t.setAttribute("data-cols", t.querySelectorAll("thead th").length);
+      var n = t.querySelectorAll("thead th").length;
+      t.setAttribute("data-cols", n);
+      if (n < 5) return;
+      // Wide tables: short number cells squeeze to fit a phone. Wordy ones keep
+      // their width, pin the first column and say they swipe.
+      var cells = t.querySelectorAll("tbody td:not(:first-child)"), len = 0;
+      Array.prototype.forEach.call(cells, function (c) { len += c.textContent.trim().length; });
+      if (cells.length && len / cells.length <= 9) t.setAttribute("data-fit", "");
     });
   }
   labelTables();
+  // Any chart still wider than the screen pins its first column and says it swipes.
+  function markWide() {
+    Array.prototype.forEach.call(document.querySelectorAll(".g-scroll"), function (w) {
+      w.classList.toggle("is-wide", w.scrollWidth > w.clientWidth + 2);
+    });
+  }
+  markWide();
+  window.addEventListener("load", markWide);
+  window.addEventListener("resize", markWide);
   // "In this lesson" jump menu, built from the lesson's own headings.
   function jumpMenu() {
     var body = document.querySelector(".post-body"), after = body && body.querySelector(".quick-answer");

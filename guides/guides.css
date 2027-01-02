@@ -406,6 +406,18 @@ div.school-print { margin: 0 0 1.4rem; }
   .g-scroll table[data-cols="4"] th, .g-scroll table[data-cols="4"] td { padding: 0.6rem 0.4rem; }
   .g-scroll table[data-cols="5"], .g-scroll table[data-cols="6"] { min-width: 600px; }
   .g-scroll table[data-cols="5"] th:first-child, .g-scroll table[data-cols="6"] th:first-child { width: 20%; }
+  .g-scroll table[data-fit] { min-width: 0; font-size: 0.74rem; }
+  .g-scroll table.cup-table { min-width: 0; width: 100%; font-size: 0.74rem; }
+  .g-scroll table.cup-table th, .g-scroll table.cup-table td { padding: 0.55rem 0.15rem; min-width: 0; }
+  .g-scroll table.cup-table th { font-size: 0.62rem; letter-spacing: 0.03em; }
+  .g-scroll table.cup-table td:first-child, .g-scroll table.cup-table th:first-child { white-space: normal; padding-left: 0.4rem; }
+  .g-scroll table[data-fit] th, .g-scroll table[data-fit] td { padding: 0.55rem 0.2rem; }
+  .g-scroll table[data-fit] th { font-size: 0.6rem; letter-spacing: 0.04em; }
+  .g-scroll table[data-fit] th:first-child { width: 30%; }
+  .g-scroll table[data-fit] th:first-child, .g-scroll table[data-fit] td:first-child { padding-left: 0.4rem; }
+  .g-scroll.is-wide::before { content: "Swipe the table sideways to see it all \2192"; display: block; position: sticky; left: 0; margin: 0 0 0.4rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(26,23,20,.6); }
+  .g-scroll.is-wide th:first-child, .g-scroll.is-wide td:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper, #FAFAF7); box-shadow: 1px 0 0 rgba(26,23,20,.12); }
+  .g-scroll.is-wide thead th:first-child { background: var(--cream, #F5EFE4); }
 }
 
 /* ---- Signed-in Baking School panel -------------------------------------- */
@@ -499,7 +511,7 @@ div.school-print { margin: 0 0 1.4rem; }
 .shelf-item svg { display: block; width: 100%; height: auto; overflow: visible; }
 .shelf-item.is-on { opacity: 1; filter: none; transform: translateY(-6px) scale(1.75); z-index: 1; position: relative; }
 .shelf-board { height: 8px; margin: 2px -0.1rem 0; border-radius: 3px; background: #C9A66B; box-shadow: 0 3px 0 rgba(26, 23, 20, 0.12); }
-.shelf-cap { margin: 0.9rem 0 0; min-height: 4.2em; text-align: center; font-size: 0.95rem; line-height: 1.4; }
+.shelf-cap { margin: 0.9rem 0 0; min-height: 0; text-align: center; font-size: 0.95rem; line-height: 1.4; }
 .shelf-cap em { font-style: normal; font-weight: 600; font-size: 0.82rem; color: #B4560A; white-space: nowrap; }
 .g-range .dial-word { font-weight: 600; }
 .g-range.is-bad .dial-word { color: #B3261E; }
@@ -514,7 +526,7 @@ div.school-print { margin: 0 0 1.4rem; }
 .cookie-pop[data-count="2"] .range-fig { width: 47%; }
 .cookie-pop[data-count="2"] .range-fig b { font-size: 0.8rem; }
 .cookie-pop .range-none { font-size: 0.85rem; text-align: center; }
-.shelf-cap { min-height: 7em; }
+.shelf-cap { min-height: 0; }
 
 /* Oven: bake-off window */
 .bo-stage { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 0.9rem; align-items: center; margin-top: 1rem; }
