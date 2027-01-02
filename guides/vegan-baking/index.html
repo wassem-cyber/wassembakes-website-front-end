@@ -253,6 +253,52 @@
 .vc .aqf-c ul{list-style:none;margin:.5rem 0 .7rem;padding:0}
 .vc .aqf-c li{font-weight:600;padding:.28rem 0;border-bottom:1px solid var(--line)}
 .vc .aqf-c p{margin:0;font-size:.88rem;line-height:1.45}
+/* School layout (lessons as goal, numbered parts, recap, next) */
+.vc .ls{margin:3.5rem 0 0;padding-top:1.6rem;border-top:3px solid var(--ink)}
+.vc .ls-crumb{margin:0 0 .5rem;font-size:.7rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vc .ls-prog{display:flex;gap:5px;margin:0 0 1.1rem;max-width:420px}
+.vc .ls-prog i{flex:1;height:5px;border-radius:3px;background:var(--line)}
+.vc .ls-prog i.d{background:var(--ink)}
+.vc .ls-prog i.c{background:#FFD451}
+.vc .ls-t{font-family:var(--display);font-weight:400;font-size:clamp(2rem,6vw,2.7rem);line-height:1.08;letter-spacing:-.02em;margin:0 0 1rem}
+.vc .ls-goal{background:#FFF3C9;border-radius:12px;padding:1rem 1.1rem;margin:0 0 1.4rem;max-width:620px}
+.vc .ls-goal p,.vc .ls-recap p{margin:0 0 .45rem;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.vc .ls-goal ul,.vc .ls-recap ul{margin:0;padding:0;list-style:none}
+.vc .ls-goal li{position:relative;padding:.25rem 0 .25rem 1.4rem}
+.vc .ls-goal li::before{content:"";position:absolute;left:.1rem;top:.82rem;width:.5rem;height:.5rem;border-radius:50%;background:var(--ink)}
+.vc .ls-part{border-top:1.5px solid var(--ink);padding:1.2rem 0 .2rem;margin:0 0 1.4rem}
+.vc .ls-ph{display:flex;align-items:baseline;gap:.75rem;margin:0 0 .8rem}
+.vc .ls-ph>b{font-family:var(--display);font-weight:400;font-size:2.1rem;line-height:1;color:var(--orange)}
+.vc .ls-ph span{display:block;margin:0 0 .15rem;font-size:.66rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.vc .ls-ph h3{font-family:var(--display);font-weight:400;font-size:1.6rem;line-height:1.15;margin:0}
+.vc .ls-p{margin:0 0 .9rem;max-width:620px}
+.vc .ls-key{margin:0 0 .9rem;max-width:620px;border-left:4px solid #FFD451;padding:.15rem 0 .15rem .85rem;font-weight:600}
+.vc .ls-h4{font-family:var(--body);font-size:1.02rem;font-weight:700;margin:1.3rem 0 .4rem}
+.vc .ls-rank{border:1.5px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;margin:0 0 .9rem;max-width:620px}
+.vc .ls-rank>div{display:grid;grid-template-columns:4.6rem minmax(0,1fr) auto;gap:.7rem;align-items:center;padding:.7rem .9rem;border-bottom:1px solid var(--line)}
+.vc .ls-rank>div:last-child{border-bottom:0}
+.vc .ls-rank>div.best{background:#FFF3C9}
+.vc .ls-rank small{font-size:.62rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);line-height:1.25}
+.vc .ls-rank b{font-weight:600}
+.vc .ls-rank em{display:block;font-style:normal;font-size:.86rem;color:var(--muted);line-height:1.35}
+.vc .ls-rank i{font-style:normal;font-weight:700;white-space:nowrap;text-align:right}
+.vc .ls-rank i small{font-weight:500;letter-spacing:0;text-transform:none;font-size:.76rem}
+.vc .ls-steps{margin:0 0 1rem;padding:0;list-style:none;counter-reset:ls;max-width:620px}
+.vc .ls-steps li{counter-increment:ls;position:relative;padding:.55rem 0 .55rem 2.3rem;border-bottom:1px solid var(--line)}
+.vc .ls-steps li::before{content:counter(ls);position:absolute;left:0;top:.55rem;width:1.55rem;height:1.55rem;border-radius:50%;background:var(--ink);color:#fff;font-size:.78rem;font-weight:700;display:grid;place-items:center}
+.vc .ls-sci{background:var(--cream);border-radius:12px;padding:1rem 1.1rem;max-width:620px}
+.vc .ls-sci p{margin:0 0 .65rem;font-size:.95rem;line-height:1.5}
+.vc .ls-sci p:last-child{margin:0}
+.vc .ls-part .hw{margin-top:0}
+.vc .ls-part .hw-l,.vc .ls-part .hw-t{display:none}
+.vc .ls-part .aqf{margin-bottom:.4rem}
+.vc .ls-recap{background:var(--ink);color:#fff;border-radius:12px;padding:1.05rem 1.15rem;margin:0 0 1rem;max-width:620px}
+.vc .ls-recap p{color:#FFD451}
+.vc .ls-recap li{position:relative;padding:.25rem 0 .25rem 1.5rem}
+.vc .ls-recap li::before{content:"\2713";position:absolute;left:0;color:#FFD451;font-weight:700}
+.vc a.ls-next{display:block;max-width:620px;background:#FFD451;color:var(--ink);text-align:center;font-weight:700;padding:.9rem;border-radius:12px;text-decoration:none}
+.vc a.ls-next small{display:block;font-weight:500;font-size:.8rem}
+.vc a.ls-next:hover{background:#FFC92E}
 </style>
 <main class="vc">
 <a href="/guides/" style="font-size:.85rem;border-bottom:1.5px solid var(--orange)">&larr; Baking School</a>
@@ -274,8 +320,17 @@
     </ol>
   </div>
 
-  <div class="sec" id="eggs"><h2>Replacing eggs</h2><span>Lesson 1</span></div>
-  <p class="jobs-intro">Every egg does 3 jobs at once. Replace only the job your recipe is missing, or all 3 to replace the egg. Amounts are per egg.</p>
+  <section class="ls" id="eggs">
+  <p class="ls-crumb">Vegan baking &middot; Lesson 1 of 6</p>
+  <div class="ls-prog" aria-hidden="true"><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <h2 class="ls-t">Replacing eggs</h2>
+  <div class="ls-goal"><p>By the end you can</p><ul><li>Name the 3 jobs an egg does</li><li>Pick a replacer for each job</li><li>Know where aquafaba works and where it fails</li></ul></div>
+  <div class="ls-part"><div class="ls-ph"><b>1</b><div><span>The idea</span><h3>An egg does 3 jobs</h3></div></div>
+  <p class="ls-p">It binds, it adds moisture and it lifts. No single plant ingredient does all 3.</p>
+  <p class="ls-key">Replace the job, not the egg.</p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>2</b><div><span>The facts</span><h3>What does each job</h3></div></div>
+  <p class="ls-p">Amounts are per egg.</p>
   <div class="jobs3">
     <div class="job"><h3>Binding</h3><p>Holds the batter together so it doesn't crumble.</p><ul>
       <li><b>Flax</b>1 Tbsp + 3 Tbsp water, rest 10 min</li>
@@ -292,17 +347,21 @@
       <li><b>Baking powder</b>1/2 tsp</li>
       <li><b>Aquafaba</b>1/4 cup, also binds</li></ul></div>
   </div>
-
-  <h3 class="sub-h">Aquafaba: where it works</h3>
-  <p class="jobs-intro">Aquafaba is the liquid from a can of chickpeas. It whips like egg white, but it has far less protein, so it can't hold a bake up the way an egg does.</p>
+  <h4 class="ls-h4">Aquafaba: where it works</h4>
+  <p class="ls-p">Aquafaba is the liquid from a can of chickpeas. It whips like egg white, but it has far less protein, so it can&rsquo;t hold a bake up the way an egg does.</p>
   <div class="aqf">
     <div class="aqf-c is-yes"><b>Use it</b><ul><li>Meringue and macarons</li><li>Mousse</li><li>Light cakes</li><li>Brownies</li></ul><p>Anywhere the egg whips or lightly binds. 1/4 cup per egg, 2 Tbsp per white.</p></div>
     <div class="aqf-c is-no"><b>Skip it</b><ul><li>Custard</li><li>Quiche</li><li>Egg-heavy cakes</li><li>Batters rested overnight, if whipped</li></ul><p>It gives no structure or richness. Whipped air deflates as a batter sits, so in a rested batter stir it in unwhipped, as a binder.</p></div>
   </div>
-
-  <h3 class="sub-h">Replace all 3</h3>
-  <p class="jobs-intro">Pick one ingredient for each job. Flax and chia already bring their own water, so they cover moisture too.</p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>3</b><div><span>Do it</span><h3>Replace all 3</h3></div></div>
+  <p class="ls-p">Pick one ingredient for each job. Flax and chia already bring their own water, so they cover moisture too.</p>
   <div class="rc" id="ec"></div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>4</b><div><span>The science</span><h3>Why these work</h3></div></div>
+  <div class="ls-sci"><p><b>Why an egg binds.</b> Egg proteins (mostly ovalbumin) unfold and link up between about 140 and 180&deg;F. That net is what holds a crumb together.</p><p><b>Flax and chia.</b> The seed coat holds mucilage, a soluble fiber. In water it swells into a gel that glues the batter the way raw egg white does.</p><p><b>Psyllium.</b> Its fiber (arabinoxylan) soaks up many times its weight in water and makes a gel that stretches.</p><p><b>Soda and vinegar.</b> Sodium bicarbonate is a base. Acetic acid is an acid. Together they make CO<sub>2</sub> gas, and the gas is the lift.</p><p><b>Aquafaba.</b> It foams because of chickpea proteins and saponins. But it is only about 1% protein. Egg white is about 10%. So the foam has little to hold it up once it is hot.</p></div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>5</b><div><span>Homework</span><h3>Whip the bean water</h3></div></div>
   <div class="hw">
     <p class="hw-l">Homework &middot; try it</p>
     <p class="hw-t">Whip the bean water</p>
@@ -313,34 +372,37 @@
     </ol>
     <p class="hw-s"><b>What it proves:</b> Both sink, and the warm one sinks faster. The foam does not last. So whip it last, fold it in and bake right away.</p>
   </div>
-  <p class="next"><a href="#milks">Next: Plant milks &rarr;</a></p>
+  </div>
+  <div class="ls-recap"><p>What you learned</p><ul><li>An egg binds, adds moisture and lifts.</li><li>Flax or chia binds. Fruit puree adds moisture. Soda and vinegar lift.</li><li>Aquafaba whips, but it can&rsquo;t hold a heavy bake. Whip it last.</li></ul></div>
+  <a class="ls-next" href="#milks">Next lesson: Plant milks &rarr;<small>Lesson 2 of 6</small></a>
+  </section>
 
-  <div class="sec" id="milks"><h2>Plant milks</h2><span>Lesson 2</span></div>
-  <p class="jobs-intro">Which plant milk should you bake with? The one with the most protein. Milk brings protein, fat and water, and protein is the part most plant milks are missing.</p>
-  <div class="jobs3">
-    <div class="job"><h3>Best: soy milk</h3><p>Use this one for baking.</p><ul>
-      <li><b>Most protein</b>7 to 9 g a cup. Dairy milk has 8.</li>
-      <li><b>Curdles best</b>So it makes real vegan buttermilk</li></ul></div>
-    <div class="job"><h3>Okay: oat milk</h3><p>Works. Less structure than soy.</p><ul>
-      <li><b>Less protein</b>About 3 g a cup or less</li>
-      <li><b>Mild flavor</b>Easy to make yourself</li></ul></div>
-    <div class="job"><h3>Thin: almond and rice</h3><p>They work. You need to add thickness.</p><ul>
-      <li><b>About 1 g protein a cup</b>Mostly water</li>
-      <li><b>On their own</b>Bakes come out dry and crumbly</li></ul></div>
+  <section class="ls" id="milks">
+  <p class="ls-crumb">Vegan baking &middot; Lesson 2 of 6</p>
+  <div class="ls-prog" aria-hidden="true"><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <h2 class="ls-t">Plant milks</h2>
+  <div class="ls-goal"><p>By the end you can</p><ul><li>Pick the right plant milk for a bake</li><li>Make vegan buttermilk</li><li>Make oat milk that isn&rsquo;t slimy</li></ul></div>
+  <div class="ls-part"><div class="ls-ph"><b>1</b><div><span>The idea</span><h3>Protein is what matters</h3></div></div>
+  <p class="ls-p">Milk brings protein, fat and water to a bake. Most plant milks are missing the protein.</p>
+  <p class="ls-key">The closer a plant milk gets to dairy on protein, the better it bakes.</p>
   </div>
-  <h3 class="sub-h">2 you can make</h3>
-  <div class="jobs3">
-    <div class="job"><h3>Vegan buttermilk</h3><p>For any recipe that calls for buttermilk.</p><ul>
-      <li><b>1 Tbsp vinegar</b>into 1 cup (240 g) soy milk</li>
-      <li><b>Rest 5 to 10 min</b>It thickens and curdles. That&rsquo;s what you want.</li></ul></div>
-    <div class="job"><h3>Oat milk</h3><p>Cold, short, gentle, or it goes slimy.</p><ul>
-      <li><b>90 g oats</b>to 960 ml cold water, plus ice</li>
-      <li><b>Blend 30 to 45 sec</b>Never longer</li>
-      <li><b>Strain, don&rsquo;t squeeze</b>Squeezing pushes the starch through</li></ul></div>
+  <div class="ls-part"><div class="ls-ph"><b>2</b><div><span>The facts</span><h3>Which milk to use</h3></div></div>
+  <div class="ls-rank"><div class="best"><small>Best</small><span><b>Soy milk</b><em>Bakes the most like dairy</em></span><i>7 to 9 g <small>protein a cup</small></i></div><div><small>Okay</small><span><b>Oat milk</b><em>Works. Less structure.</em></span><i>3 g <small>or less</small></i></div><div><small>Thin</small><span><b>Almond, rice</b><em>Works if you add thickness</em></span><i>1 g</i></div></div>
+  <p class="ls-p">Dairy milk has 8 g a cup. That is the number to beat.</p>
   </div>
+  <div class="ls-part"><div class="ls-ph"><b>3</b><div><span>Do it</span><h3>Make 2 yourself</h3></div></div>
+  <h4 class="ls-h4">Vegan buttermilk</h4>
+  <ol class="ls-steps"><li>Stir 1 Tbsp vinegar into 1 cup (240 g) soy milk.</li><li>Rest 5 to 10 minutes.</li><li>It thickens and curdles. That&rsquo;s what you want.</li></ol>
+  <h4 class="ls-h4">Oat milk</h4>
+  <ol class="ls-steps"><li>90 g oats into 960 ml cold water, plus ice.</li><li>Blend 30 to 45 seconds. Never longer.</li><li>Strain. Don&rsquo;t squeeze. Squeezing pushes the starch through.</li></ol>
   <div class="reads">
     <a class="read" href="/blog/make-your-own-oat-milk"><img src="/blog/images/make-your-own-oat-milk-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Make any plant milk at home</b></span><i aria-hidden="true">&#8599;</i></a>
   </div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>4</b><div><span>The science</span><h3>Why soy curdles and oats go slimy</h3></div></div>
+  <div class="ls-sci"><p><b>The charge.</b> Soy proteins (glycinin and beta-conglycinin) carry a negative charge in fresh milk, near pH&nbsp;7. Like charges push apart, so the milk stays thin.</p><p><b>The acid.</b> Vinegar is acetic acid. It drops the milk to about pH&nbsp;4.5. There soy protein has no charge left, so the proteins clump. Dairy milk curdles the same way at pH&nbsp;4.6.</p><p><b>Why almond stays thin.</b> About 1 g of protein a cup. There is almost nothing to clump.</p><p><b>Why protein matters in the oven.</b> Heat makes proteins set, which holds the crumb up. Protein also browns with sugar (the Maillard reaction).</p><p><b>Why oat milk goes slimy.</b> Oats carry starch and a soluble fiber called beta-glucan. Warmth and long blending pull both into the water and thicken it. Cold water and 30 seconds keep them in the oats.</p></div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>5</b><div><span>Homework</span><h3>Curdle test</h3></div></div>
   <div class="hw">
     <p class="hw-l">Homework &middot; try it</p>
     <p class="hw-t">Curdle test</p>
@@ -351,25 +413,50 @@
     </ol>
     <p class="hw-s"><b>What it proves:</b> The soy milk goes thick and curdled. The other one stays thin. Acid grabs protein, and soy has the most. Pour both into your next pancake or muffin batter as the milk.</p>
   </div>
-  <p class="next"><a href="#butter">Next: Vegan butter and fat &rarr;</a></p>
-
-  <div class="sec" id="butter"><h2>Vegan butter and fat</h2><span>Lesson 3</span></div>
-  <p class="jobs-intro">Dairy butter is about 80% fat. Vegan butter is about 70%, so it has more water. It melts faster and spreads more in the oven.</p>
-  <div class="jobs3">
-    <div class="job"><h3>Buy stick or block</h3><p>Never the tub.</p><ul>
-      <li><b>Tub butter</b>Even more water, spreads the most</li></ul></div>
-    <div class="job"><h3>Soften it for less time</h3><p>It warms up fast.</p><ul>
-      <li><b>About half the time</b>of dairy butter before creaming</li></ul></div>
-    <div class="job"><h3>Don&rsquo;t cut the fat</h3><p>Fat equals flavor.</p><ul>
-      <li><b>Same amount</b>as the recipe, never less</li></ul></div>
   </div>
+  <div class="ls-recap"><p>What you learned</p><ul><li>Soy milk bakes best. It has the protein.</li><li>Almond and rice milk work if you add thickness.</li><li>Buttermilk is 1 Tbsp vinegar in 1 cup soy milk.</li><li>Oat milk: cold, 30 to 45 seconds, don&rsquo;t squeeze.</li></ul></div>
+  <a class="ls-next" href="#butter">Next lesson: Vegan butter and fat &rarr;<small>Lesson 3 of 6</small></a>
+  </section>
+
+  <section class="ls" id="butter">
+  <p class="ls-crumb">Vegan baking &middot; Lesson 3 of 6</p>
+  <div class="ls-prog" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i><i class=""></i></div>
+  <h2 class="ls-t">Vegan butter and fat</h2>
+  <div class="ls-goal"><p>By the end you can</p><ul><li>Say how vegan butter differs from dairy butter</li><li>Buy the right kind</li><li>Cream it before it melts</li></ul></div>
+  <div class="ls-part"><div class="ls-ph"><b>1</b><div><span>The idea</span><h3>Vegan butter has more water</h3></div></div>
+  <p class="ls-p">Dairy butter is about 80% fat. Vegan butter is about 70%, so it carries more water.</p>
+  <p class="ls-key">More water means it melts faster and spreads more in the oven.</p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>2</b><div><span>The facts</span><h3>Fat in each one</h3></div></div>
+  <div class="ls-rank"><div class="best"><small>Most fat</small><span><b>Dairy butter</b><em>The one recipes are written for</em></span><i>80% <small>fat</small></i></div><div><small>Use this</small><span><b>Vegan stick or block</b><em>A little more water</em></span><i>70%</i></div><div><small>Not for baking</small><span><b>Vegan tub</b><em>Even more water. Spreads the most.</em></span><i>Less</i></div></div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>3</b><div><span>Do it</span><h3>3 rules</h3></div></div>
+  <ol class="ls-steps"><li><b>Buy stick or block.</b> Never the tub.</li><li><b>Soften it for less time.</b> About half the time of dairy butter before creaming. It warms up fast.</li><li><b>Don&rsquo;t cut the fat.</b> Use the same amount as the recipe, never less. Fat equals flavor.</li></ol>
   <div class="reads">
     <a class="read" href="/blog/vegan-baking-tips-from-a-pro"><img src="/blog/images/vegan-tips-whoopie-pies-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>My everyday vegan baking tips</b></span><i aria-hidden="true">&#8599;</i></a>
   </div>
-  <p class="next"><a href="#cream">Next: Cream, yogurt and condensed milk &rarr;</a></p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>4</b><div><span>The science</span><h3>Why water changes the bake</h3></div></div>
+  <div class="ls-sci"><p><b>Butter is an emulsion.</b> Tiny drops of water held inside solid fat. The fat coats the flour and keeps the crumb tender. The water turns to steam.</p><p><b>More water, more spread.</b> Extra water thins the dough as it heats, so a cookie runs wider before it sets.</p><p><b>Why it softens faster.</b> Dairy butter fat melts slowly, from about 50 to 95&deg;F. Vegan butter is built from plant fats like coconut oil, which goes from solid to liquid right at 76&deg;F.</p><p><b>Why that matters for creaming.</b> Only part-solid fat can hold the air you beat in. Once it melts, the air is gone.</p></div>
+  </div>
+  <div class="ls-recap"><p>What you learned</p><ul><li>Vegan butter is about 70% fat. Dairy is 80%.</li><li>Stick or block, never the tub.</li><li>Soften it half as long, and use the full amount.</li></ul></div>
+  <a class="ls-next" href="#cream">Next lesson: Cream, yogurt and condensed milk &rarr;<small>Lesson 4 of 6</small></a>
+  </section>
 
-  <div class="sec" id="cream"><h2>Cream, yogurt and condensed milk</h2><span>Lesson 4</span></div>
-  <p class="jobs-intro">Build each one from fat, protein and water, the same way the dairy version is made. Amounts by weight.</p>
+  <section class="ls" id="cream">
+  <p class="ls-crumb">Vegan baking &middot; Lesson 4 of 6</p>
+  <div class="ls-prog" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i><i class=""></i></div>
+  <h2 class="ls-t">Cream, yogurt and condensed milk</h2>
+  <div class="ls-goal"><p>By the end you can</p><ul><li>Make a cream that whips</li><li>Make a baking yogurt in 10 minutes</li><li>Make condensed milk</li></ul></div>
+  <div class="ls-part"><div class="ls-ph"><b>1</b><div><span>The idea</span><h3>Fat, protein and water</h3></div></div>
+  <p class="ls-p">Every dairy product is those 3 things in a set ratio.</p>
+  <p class="ls-key">Match the ratio with plants and it behaves the same.</p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>2</b><div><span>The facts</span><h3>What each part does</h3></div></div>
+  <div class="ls-rank"><div class="best"><small>Fat</small><span><b>Coconut oil, coconut milk</b><em>Body. Solid when cold, so it whips.</em></span><i></i></div><div><small>Protein</small><span><b>Soy milk</b><em>Holds fat and water together</em></span><i></i></div><div><small>Helpers</small><span><b>Lecithin, xanthan, psyllium</b><em>Keep it from splitting. Thicken it.</em></span><i></i></div><div><small>Acid</small><span><b>Cider vinegar</b><em>Tang, and lift with baking soda</em></span><i></i></div></div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>3</b><div><span>Do it</span><h3>3 recipes</h3></div></div>
+  <p class="ls-p">Amounts by weight.</p>
   <div class="jobs3">
     <div class="job"><h3>Heavy cream</h3><p>Whips, holds, doesn&rsquo;t split. 500 g.</p><ul>
       <li><b>200 g refined coconut oil</b>40%</li>
@@ -391,10 +478,25 @@
     <a class="read" href="/blog/vegan-sweetened-condensed-milk"><img src="/blog/images/vegan-condensed-milk-hero-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Sweetened condensed milk</b></span><i aria-hidden="true">&#8599;</i></a>
     <a class="read" href="/blog/make-coconut-yogurt-at-home"><img src="/blog/images/coconut-yogurt-hero-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Read on the blog</small><b>Coconut yogurt at home</b></span><i aria-hidden="true">&#8599;</i></a>
   </div>
-  <p class="next"><a href="#shine">Next: Shine without egg wash &rarr;</a></p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>4</b><div><span>The science</span><h3>Why they hold</h3></div></div>
+  <div class="ls-sci"><p><b>Why 40% fat.</b> Dairy heavy cream is at least 36% fat. Whipping knocks the fat droplets into each other. They stick together in a web around each air bubble. Too little fat, no web.</p><p><b>Why the 4 hour chill.</b> The droplets only stick when the fat is part solid. Coconut oil is liquid above 76&deg;F. Cold crystals are what stand the foam up.</p><p><b>Lecithin.</b> An emulsifier. One end of the molecule holds water and the other holds fat, so the two can&rsquo;t separate.</p><p><b>Psyllium in the yogurt.</b> Its fiber gels the water in minutes. That is why there is no culturing and no wait.</p><p><b>Condensed milk.</b> Simmering drives off water. At 40% of the starting weight, sugar is about two thirds of what is left. That much sugar holds the water, so it is thick and it keeps.</p></div>
+  </div>
+  <div class="ls-recap"><p>What you learned</p><ul><li>Dairy is fat, protein and water. Build the same ratio.</li><li>Cream: 40% fat, soy milk, lecithin, then chill 4 hours.</li><li>Yogurt: coconut milk, psyllium and vinegar. Condensed milk: reduce to 40% of the weight.</li></ul></div>
+  <a class="ls-next" href="#shine">Next lesson: Shine without egg wash &rarr;<small>Lesson 5 of 6</small></a>
+  </section>
 
-  <div class="sec" id="shine"><h2>Shine without egg wash</h2><span>Lesson 5</span></div>
-  <p class="jobs-intro">I brushed 11 washes on identical rolls. Here&rsquo;s how they ranked.</p>
+  <section class="ls" id="shine">
+  <p class="ls-crumb">Vegan baking &middot; Lesson 5 of 6</p>
+  <div class="ls-prog" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i><i class=""></i></div>
+  <h2 class="ls-t">Shine without egg wash</h2>
+  <div class="ls-goal"><p>By the end you can</p><ul><li>Pick a wash that browns and shines</li><li>Say why plant milk alone looks dull</li></ul></div>
+  <div class="ls-part"><div class="ls-ph"><b>1</b><div><span>The idea</span><h3>Egg wash does 2 things</h3></div></div>
+  <p class="ls-p">It browns the crust and it makes it shine. Those are 2 different jobs.</p>
+  <p class="ls-key">Sugar browns. Fat shines. You need both.</p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>2</b><div><span>The facts</span><h3>How 11 washes ranked</h3></div></div>
+  <p class="ls-p">I brushed 11 washes on identical rolls.</p>
   <div class="jobs3">
     <div class="job"><h3>Best</h3><p>Use these.</p><ul>
       <li><b>Maple + olive oil, 1:1</b>Best browning and shine. My go-to.</li>
@@ -404,21 +506,54 @@
       <li><b>Soy milk</b>Dark but dull</li>
       <li><b>Milk + oil</b>Light browning, barely shiny</li>
       <li><b>Aquafaba + maple</b>Browns, still light</li></ul></div>
-    <div class="job"><h3>Skip</h3><p>No color, no shine.</p><ul>
+    <div class="job"><h3>Weak</h3><p>Little color, little shine.</p><ul>
       <li><b>Oat milk</b>Barely browns</li>
       <li><b>Aquafaba</b>Alone or with milk</li></ul></div>
   </div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>3</b><div><span>Do it</span><h3>My go-to wash</h3></div></div>
+  <ol class="ls-steps"><li>Whisk maple syrup and olive oil, half and half.</li><li>Brush a thin coat on before baking.</li></ol>
   <div class="reads">
     <a class="read" href="/guides/egg-wash/"><img src="/blog/images/egg-wash-tray-480w.jpg" alt="" loading="lazy" width="64" height="64"><span><small>Open the guide</small><b>The vegan egg wash guide</b></span><i aria-hidden="true">&#8599;</i></a>
   </div>
-  <p class="next"><a href="#veganize">Next: Veganize any recipe &rarr;</a></p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>4</b><div><span>The science</span><h3>Why sugar browns and fat shines</h3></div></div>
+  <div class="ls-sci"><p><b>Two kinds of browning.</b> Caramelization is sugar breaking down by heat alone, from about 320&deg;F for table sugar. The Maillard reaction is sugar reacting with protein, from about 280&deg;F.</p><p><b>Sugar browns.</b> Maple syrup paints sugar right on the surface, where the crust is hottest and driest.</p><p><b>Fat shines.</b> Oil fills the tiny pits in the crust and leaves a smooth film. A smooth surface reflects light like a mirror. A rough one scatters it and looks dull.</p><p><b>Why soy is dark but dull.</b> Soy milk has the protein for Maillard browning, about 3 times what oat milk has. It has almost no fat to leave a film.</p></div>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>5</b><div><span>Homework</span><h3>Half and half</h3></div></div>
+  <div class="hw">
+    <p class="hw-l">Homework &middot; try it</p>
+    <p class="hw-t">Half and half</p>
+    <ol>
+      <li>Whisk 1 tablespoon of maple syrup with 1 tablespoon of olive oil.</li>
+      <li>Next time you bake rolls, brush it on half the tray. Leave the other half plain.</li>
+    </ol>
+    <p class="hw-s"><b>What it proves:</b> The brushed half comes out brown and shiny. The plain half is pale and dull. Same dough, same oven. The wash did it.</p>
+  </div>
+  </div>
+  <div class="ls-recap"><p>What you learned</p><ul><li>Sugar browns. Fat shines.</li><li>Maple syrup and olive oil, half and half, is my go-to.</li><li>Plant milk alone gives color or nothing, never shine.</li></ul></div>
+  <a class="ls-next" href="#veganize">Next lesson: Veganize any recipe &rarr;<small>Lesson 6 of 6</small></a>
+  </section>
 
-  <div class="sec" id="veganize"><h2>Veganize any recipe</h2><span>Lesson 6 &middot; Final project</span></div>
-  <p class="jobs-intro">Put it all together. Swap one ingredient at a time and bake a test batch before the next swap. Try it on a muffin.</p>
+  <section class="ls" id="veganize">
+  <p class="ls-crumb">Vegan baking &middot; Lesson 6 of 6 &middot; Final project</p>
+  <div class="ls-prog" aria-hidden="true"><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="d"></i><i class="c"></i></div>
+  <h2 class="ls-t">Veganize any recipe</h2>
+  <div class="ls-goal"><p>By the end you can</p><ul><li>Turn a regular recipe into a vegan one</li><li>Find which swap caused a problem</li></ul></div>
+  <div class="ls-part"><div class="ls-ph"><b>1</b><div><span>The idea</span><h3>One swap at a time</h3></div></div>
+  <p class="ls-p">Put it all together. Change one ingredient, bake a test batch, then change the next.</p>
+  <p class="ls-key">Change 2 things at once and you can&rsquo;t tell which one broke it.</p>
+  </div>
+  <div class="ls-part"><div class="ls-ph"><b>2</b><div><span>Your project</span><h3>Veganize a muffin</h3></div></div>
+  <p class="ls-p">Try it here first. Swap the egg, the milk and the butter, one by one.</p>
   <div class="rc" id="vm"></div>
   <div class="reads">
     <a class="read" href="/guides/vegan-baking/veganize-anything-chart/"><span><small>Open the chart</small><b>The veganize anything chart</b></span><i aria-hidden="true">&#8599;</i></a>
   </div>
+  </div>
+  <div class="ls-recap"><p>What you learned</p><ul><li>Eggs: replace the job.</li><li>Milk: go for protein. Butter: stick or block, full amount.</li><li>One swap, one test batch.</li></ul></div>
+  <a class="ls-next" href="#quiz">Take the quiz &rarr;<small>10 questions</small></a>
+  </section>
 
   <div class="sec" id="quiz"><h2>Check yourself</h2><span>Quiz</span></div>
   <div class="g-tool g-quiz" data-quiz>
@@ -447,6 +582,7 @@
       <li><a href="https://www.law.cornell.edu/uscode/text/21/321a" target="_blank" rel="noopener">21 U.S.C. 321a: legal definition of butter</a>: butter is at least 80% milk fat</li>
       <li><a href="https://fdc.nal.usda.gov/" target="_blank" rel="noopener">USDA FoodData Central</a>: the government database of what's in each ingredient</li>
       <li><a href="https://www.wiley-vch.de/en/areas-interest/hospitality-culinary/how-baking-works-978-0-470-39267-6" target="_blank" rel="noopener">Paula Figoni, How Baking Works, 3rd ed. (Wiley)</a>: the baking-science textbook used in culinary schools</li>
+      <li>Harold McGee, On Food and Cooking (Scribner, 2004): how proteins set, why acid curdles milk, how cream whips, and browning</li>
     </ul>
   </section>
 
