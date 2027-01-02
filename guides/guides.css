@@ -404,7 +404,7 @@ div.school-print { margin: 0 0 1.4rem; }
   .g-scroll table[data-cols="4"] { font-size: 0.8rem; }
   .g-scroll table[data-cols="4"] th:first-child { width: 25%; }
   .g-scroll table[data-cols="4"] th, .g-scroll table[data-cols="4"] td { padding: 0.6rem 0.4rem; }
-  .g-scroll table[data-cols="5"], .g-scroll table[data-cols="6"] { min-width: 600px; }
+  .g-scroll table[data-cols="5"], .g-scroll table[data-cols="6"] { min-width: 820px; }
   .g-scroll table[data-cols="5"] th:first-child, .g-scroll table[data-cols="6"] th:first-child { width: 20%; }
   .g-scroll table[data-fit] { min-width: 0; font-size: 0.74rem; }
   .g-scroll table.cup-table { min-width: 0; width: 100%; font-size: 0.74rem; }
@@ -415,7 +415,7 @@ div.school-print { margin: 0 0 1.4rem; }
   .g-scroll table[data-fit] th { font-size: 0.6rem; letter-spacing: 0.04em; }
   .g-scroll table[data-fit] th:first-child { width: 30%; }
   .g-scroll table[data-fit] th:first-child, .g-scroll table[data-fit] td:first-child { padding-left: 0.4rem; }
-  .g-scroll.is-wide::before { content: "Swipe the table sideways to see it all \2192"; display: block; position: sticky; left: 0; margin: 0 0 0.4rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(26,23,20,.6); }
+  .g-scroll.is-wide::before { content: "Swipe \2192"; display: block; position: sticky; left: 0; margin: 0 0 0.4rem; font-size: 0.68rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(26,23,20,.6); }
   .g-scroll.is-wide th:first-child, .g-scroll.is-wide td:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper, #FAFAF7); box-shadow: 1px 0 0 rgba(26,23,20,.12); }
   .g-scroll.is-wide thead th:first-child { background: var(--cream, #F5EFE4); }
 }
