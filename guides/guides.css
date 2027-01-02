@@ -477,8 +477,8 @@ div.school-print { margin: 0 0 1.4rem; }
 .range-fig { margin: 0; flex: 0 1 auto; width: 9.5rem; max-width: 100%; text-align: center; animation: range-pop 0.28s cubic-bezier(0.2, 1.4, 0.4, 1) both; }
 .range-fig svg { display: block; width: 100%; height: auto; }
 .range-fig figcaption { margin-top: 0.3rem; line-height: 1.25; }
-.range-fig b { display: block; font-size: 1rem; font-weight: 700; }
-.range-fig span { display: block; font-size: 0.82rem; opacity: 0.75; }
+.range-fig b { display: block; font-size: 1rem; font-weight: 700; text-wrap: balance; }
+.range-fig span { display: block; font-size: 0.82rem; opacity: 0.75; text-wrap: balance; }
 .range-fig em { display: block; margin-top: 0.15rem; font-style: normal; font-size: 0.8rem; font-weight: 600; color: #B4560A; font-variant-numeric: tabular-nums; }
 .range-hits[data-count="2"] .range-fig { width: 7.6rem; }
 .range-hits[data-count="3"] .range-fig, .range-hits[data-count="4"] .range-fig { width: 30%; min-width: 5.2rem; }
