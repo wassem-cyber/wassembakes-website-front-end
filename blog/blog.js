@@ -1208,7 +1208,9 @@
 
   function recipeCardClone(card) {
     const clone = card.cloneNode(true);
-    clone.querySelectorAll("[data-recipe-save], .recipe-meta-icon").forEach((n) => n.remove());
+    clone.querySelectorAll("[data-recipe-save], .recipe-meta-icon, .rbk").forEach((n) => n.remove());
+    clone.querySelectorAll(".rbk-src").forEach((n) => n.classList.remove("rbk-src"));
+    clone.classList.remove("rbk-on");
     return clone;
   }
 
@@ -1519,6 +1521,480 @@
     });
   }
 
+  // ---------------------------------------------------------------------
+  // Recipe builder look for the recipe card (Wassem, 2027-01-01).
+  // Redraws the card's ingredient lists and tables the way the recipe
+  // builder app shows a recipe: photo on top, tiles, Recipe / Ratios tabs,
+  // batch buttons (half, 1x, 2x), name on the left and amount on the right,
+  // a batch total and a yellow button into the app. The post's own HTML is
+  // never changed: the original lists stay in the page (class rbk-src,
+  // hidden) and are what print and email use. If anything fails the card
+  // is left exactly as it was.
+  const RBK_FR = { "¼": 0.25, "½": 0.5, "¾": 0.75, "⅓": 1 / 3, "⅔": 2 / 3, "⅛": 0.125, "⅜": 0.375, "⅝": 0.625, "⅞": 0.875 };
+  const RBK_FRC = "¼½¾⅓⅔⅛⅜⅝⅞";
+  const RBK_NUM = "(?:\\d+(?:\\.\\d+)?\\s?[" + RBK_FRC + "]|[" + RBK_FRC + "]|\\d+\\s\\d+\\/\\d+|\\d+\\/\\d+|\\d+(?:\\.\\d+)?)";
+  const RBK_RANGE = RBK_NUM + "(?:\\s?(?:–|-|to)\\s?" + RBK_NUM + ")?";
+  const RBK_UNIT = "(?:grams?|kg|g|ml|oz|lbs?|[Tt]sp|[Tt]bsp|[Tt]bs|[Tt]easpoons?|[Tt]ablespoons?|[Cc]ups?|[Pp]inch(?:es)?|cans?)";
+  const RBK_QU = "(" + RBK_RANGE + ")(\\s?)(" + RBK_UNIT + ")(?![A-Za-z])";
+
+  function rbkNum(s) {
+    s = String(s).trim();
+    let m = s.match(new RegExp("^(\\d+(?:\\.\\d+)?)?\\s?([" + RBK_FRC + "])$"));
+    if (m) return (m[1] ? parseFloat(m[1]) : 0) + RBK_FR[m[2]];
+    m = s.match(/^(\d+)\s(\d+)\/(\d+)$/);
+    if (m) return +m[1] + +m[2] / +m[3];
+    m = s.match(/^(\d+)\/(\d+)$/);
+    if (m) return +m[1] / +m[2];
+    return parseFloat(s);
+  }
+  function rbkRange(s) {
+    const m = s.match(new RegExp("^(" + RBK_NUM + ")(?:(\\s?(?:–|-|to)\\s?)(" + RBK_NUM + "))?$"));
+    if (!m) return null;
+    const a = rbkNum(m[1]);
+    const b = m[3] != null ? rbkNum(m[3]) : null;
+    if (!isFinite(a) || (b != null && !isFinite(b))) return null;
+    return { a: a, b: b, sep: m[2] || "" };
+  }
+  function rbkFrac(v) {
+    const whole = Math.floor(v + 1e-9);
+    const rem = v - whole;
+    const opts = [[0, ""], [0.0625, "1/16"], [0.125, "⅛"], [1 / 6, "⅙"], [0.25, "¼"], [1 / 3, "⅓"], [0.375, "⅜"], [0.5, "½"], [0.625, "⅝"], [2 / 3, "⅔"], [0.75, "¾"], [5 / 6, "⅚"], [0.875, "⅞"], [1, ""]];
+    let best = opts[0];
+    opts.forEach(function (o) { if (Math.abs(o[0] - rem) < Math.abs(best[0] - rem)) best = o; });
+    if (Math.abs(best[0] - rem) > 0.04) return String(Math.round(v * 100) / 100);
+    const w = best[0] === 1 ? whole + 1 : whole;
+    if (!best[1]) return String(w);
+    return (w ? w + " " : "") + best[1];
+  }
+  function rbkFmt(v, kind) {
+    if (kind === "g") return String(v >= 20 ? Math.round(v) : Math.round(v * 10) / 10);
+    return rbkFrac(v);
+  }
+  function rbkKind(unit) {
+    return /^(g|grams?|kg|ml|oz|lbs?)$/i.test(unit) ? "g" : "v";
+  }
+  // One scalable amount. big=true draws the app's bold number + light unit.
+  function rbkSpan(qty, sep, unit, big) {
+    const r = rbkRange(qty);
+    if (!r) return null;
+    const s = document.createElement("span");
+    s.className = "rbk-q";
+    s._rbk = { r: r, sep: sep, unit: unit, kind: unit ? rbkKind(unit) : "v", big: !!big, orig: qty };
+    rbkDraw(s, 1);
+    return s;
+  }
+  function rbkDraw(s, x) {
+    const d = s._rbk;
+    let num = d.orig;
+    if (x !== 1) {
+      num = rbkFmt(d.r.a * x, d.kind);
+      if (d.r.b != null) num += (d.r.sep.trim() === "to" ? " to " : "–") + rbkFmt(d.r.b * x, d.kind);
+    }
+    let unit = d.unit;
+    const pl = unit.match(/^(cup|can|pinch|teaspoon|tablespoon)(e?s)?$/i);
+    if (/^pinch/i.test(unit)) num = d.orig;
+    else if (pl && x !== 1) {
+      const top = (d.r.b != null ? d.r.b : d.r.a) * x;
+      unit = pl[1] + (top > 1 ? (/pinch/i.test(pl[1]) ? "es" : "s") : "");
+    }
+    s.textContent = "";
+    if (d.big) {
+      const b = document.createElement("b");
+      b.textContent = num;
+      s.appendChild(b);
+      if (unit) s.appendChild(document.createTextNode(" " + unit));
+    } else {
+      s.textContent = num + d.sep + unit;
+    }
+  }
+  // Wrap every "number + unit" found in the text under root.
+  function rbkScalify(root, big) {
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    const nodes = [];
+    while (walker.nextNode()) nodes.push(walker.currentNode);
+    nodes.forEach(function (node) {
+      if (node.parentNode.closest && node.parentNode.closest(".rbk-q")) return;
+      const text = node.nodeValue;
+      const re = new RegExp(RBK_QU, "g");
+      let m, last = 0, frag = null;
+      while ((m = re.exec(text))) {
+        const before = text.charAt(m.index - 1);
+        if (before && /[A-Za-z0-9.,\/×x°%-]/.test(before)) continue;
+        if (/^\s*each\b/i.test(text.slice(re.lastIndex))) continue;
+        const span = rbkSpan(m[1], m[2], m[3], big);
+        if (!span) continue;
+        frag = frag || document.createDocumentFragment();
+        frag.appendChild(document.createTextNode(text.slice(last, m.index)));
+        frag.appendChild(span);
+        last = re.lastIndex;
+      }
+      if (frag) {
+        frag.appendChild(document.createTextNode(text.slice(last)));
+        node.parentNode.replaceChild(frag, node);
+      }
+    });
+  }
+  // Split "280g Potato starch", "1/2 cup (115 g) vegan butter",
+  // "Baking powder (1 tsp) — note" into amount, name and small notes.
+  function rbkParse(html) {
+    html = String(html).replace(/&mdash;/g, "—").replace(/&nbsp;/g, " ").trim();
+    const out = { main: "", name: html, notes: [] };
+    const lead = html.match(new RegExp("^" + RBK_QU + "\\.?\\s*"));
+    if (lead) {
+      out.main = (lead[1] + lead[2] + lead[3]).trim();
+      let rest = html.slice(lead[0].length);
+      const alt = rest.match(new RegExp("^\\/\\s?" + RBK_QU + "\\s*"));
+      if (alt) { out.notes.push((alt[1] + alt[2] + alt[3]).trim()); rest = rest.slice(alt[0].length); }
+      const par = rest.match(/^\(([^()<]*)\)\s*/);
+      if (par) {
+        const grams = par[1].match(new RegExp("(" + RBK_RANGE + ")(\\s?)(g)(?![A-Za-z])"));
+        if (grams && rbkKind(lead[3]) !== "g") {
+          out.notes.push(out.main);
+          out.main = grams[0];
+          const extra = par[1].replace(grams[0], "").trim();
+          if (extra) out.notes.push(extra);
+        } else {
+          out.notes.push(par[1].trim());
+        }
+        rest = rest.slice(par[0].length);
+      }
+      out.name = rest;
+    } else {
+      const mid = html.match(new RegExp("^([^()<\\d]{2,60}?)\\s*\\(" + RBK_QU + "\\)\\s*([\\s\\S]*)$"));
+      if (mid) {
+        out.main = (mid[2] + mid[3] + mid[4]).trim();
+        out.name = mid[1].trim() + (mid[5] ? " " + mid[5] : "");
+      }
+    }
+    const di = out.name.search(/\s+—\s+/);
+    if (di > 0) {
+      const head = out.name.slice(0, di);
+      if ((head.match(/\(/g) || []).length === (head.match(/\)/g) || []).length) {
+        out.notes.push(out.name.slice(di).replace(/^\s+—\s+/, ""));
+        out.name = head;
+      }
+    }
+    out.name = out.name.replace(/^[\s,;:\/]+|[\s,;:]+$/g, "").replace(/^of\s+/i, "");
+    if (/^[a-z]/.test(out.name)) out.name = out.name.charAt(0).toUpperCase() + out.name.slice(1);
+    return out;
+  }
+  function rbkRow(parsed) {
+    const row = document.createElement("div");
+    row.className = "rbk-r";
+    const n = document.createElement("div");
+    n.className = "rbk-n";
+    const name = document.createElement("b");
+    name.innerHTML = parsed.name;
+    // A count with no unit at the very start ("3 bananas", "8 tea bags").
+    function count(el) {
+      const first = el.firstChild;
+      if (!first || first.nodeType !== 3) return;
+      const c = first.nodeValue.match(new RegExp("^(" + RBK_RANGE + ")(\\s)(?=[A-Za-z(])(?!pinch|inch|x\\b)", "i"));
+      if (!c || new RegExp("^" + RBK_QU).test(first.nodeValue)) return;
+      const span = rbkSpan(c[1], "", "", false);
+      if (!span) return;
+      first.nodeValue = first.nodeValue.slice(c[1].length);
+      el.insertBefore(span, first);
+    }
+    if (!parsed.main) count(name);
+    n.appendChild(name);
+    parsed.notes.filter(Boolean).forEach(function (t) {
+      const sm = document.createElement("small");
+      sm.innerHTML = t;
+      count(sm);
+      n.appendChild(sm);
+    });
+    rbkScalify(n, false);
+    row.appendChild(n);
+    const a = document.createElement("span");
+    a.className = "rbk-a";
+    if (parsed.main) {
+      a.textContent = parsed.main;
+      rbkScalify(a, true);
+      const q = a.querySelector(".rbk-q");
+      const only = q && a.textContent.trim() === q.textContent.trim();
+      if (only && q._rbk.kind === "g" && /^(g|grams?|kg)$/i.test(q._rbk.unit) && q._rbk.r.b == null) {
+        row._g = q._rbk.r.a * (/^kg$/i.test(q._rbk.unit) ? 1000 : 1);
+        // "14 g ground flax + 74 g water": count the second amount too.
+        name.querySelectorAll(".rbk-q").forEach(function (s) {
+          if (/^g$/i.test(s._rbk.unit) && s._rbk.r.b == null) row._g += s._rbk.r.a;
+        });
+      }
+    }
+    row.appendChild(a);
+    row._name = name.textContent.trim();
+    return row;
+  }
+  function rbkLabel(text) {
+    return String(text || "")
+      .replace(/ingredients?/i, "")
+      .replace(/^[\s:—–-]+|[\s:—–-]+$/g, "")
+      .trim();
+  }
+  const RBK_WET = /(water|milk|oil|syrup|starter|vanilla|juice|yogurt|butter|applesauce|apple sauce|puree|vinegar|extract|cream|agave|molasses|coffee|espresso|banana|aquafaba|kombucha|date paste|lecithin)/i;
+  const RBK_NOTWET = /(powder|cream of tartar|flour|starch|sugar|chips?|chunks?)/i;
+  const RBK_FLOUR = /(flour|starch|gf blend)/i;
+
+  function wireRecipeBuilderCard() {
+    const card = document.querySelector(".recipe-card");
+    if (!card || card.classList.contains("rbk-on")) return;
+    try {
+      rbkBuild(card);
+    } catch (err) {
+      card.classList.remove("rbk-on");
+      card.querySelectorAll(".rbk").forEach(function (n) { n.remove(); });
+      card.querySelectorAll(".rbk-src").forEach(function (n) { n.classList.remove("rbk-src"); });
+      if (window.console) console.warn("recipe card", err);
+    }
+  }
+
+  function rbkBuild(card) {
+    // 1. Find the ingredient groups: every list or table between the
+    //    ingredients and the steps. Equipment lists are left alone.
+    const groups = [];
+    let h3 = null, h3Used = false, label = null, done = false, sawH3 = false;
+    Array.prototype.slice.call(card.children).forEach(function (el) {
+      if (done) return;
+      const tag = el.tagName;
+      const text = el.textContent.trim();
+      if (tag === "H3") {
+        if (/^(steps?|instructions?|directions?|method|make it)\b/i.test(text)) { done = true; return; }
+        h3 = el; h3Used = false; label = null; sawH3 = true;
+        return;
+      }
+      if (tag === "H4" || (tag === "P" && text.length <= 44 && !/[.!?]$/.test(text) && !el.querySelector("a"))) {
+        label = el;
+        return;
+      }
+      if (tag !== "UL" && tag !== "TABLE") return;
+      if (!sawH3 || !h3 || /equipment|tools/i.test(h3.textContent)) return;
+      const src = [];
+      let name = "";
+      if (label) { name = rbkLabel(label.textContent); src.push(label); label = null; }
+      else if (!h3Used) name = rbkLabel(h3.textContent);
+      if (!h3Used) { src.push(h3); h3Used = true; }
+      src.push(el);
+      groups.push({ name: name, el: el, src: src, rows: [] });
+    });
+    if (!groups.length) return;
+
+    // 2. Turn each group into rows.
+    groups.forEach(function (g) {
+      if (g.el.tagName === "UL") {
+        Array.prototype.slice.call(g.el.children).forEach(function (li) {
+          if (li.tagName !== "LI") return;
+          g.rows.push(rbkRow(rbkParse(li.innerHTML)));
+        });
+        return;
+      }
+      const trs = Array.prototype.slice.call(g.el.querySelectorAll("tr"));
+      const head = trs.length ? Array.prototype.slice.call(trs[0].children).map(function (c) { return c.textContent.trim(); }) : [];
+      const body = trs.filter(function (tr) { return tr.querySelector("td"); });
+      let wCol = -1, pCol = -1, aCol = -1;
+      head.forEach(function (h, i) {
+        if (i === 0) return;
+        if (/%/.test(h)) { if (pCol < 0) pCol = i; }
+        else if (/weight|grams/i.test(h)) { if (wCol < 0) wCol = i; }
+        else if (/amount|volume|measure/i.test(h)) { if (aCol < 0) aCol = i; }
+      });
+      if (wCol < 0) {
+        for (let i = 1; i < head.length && wCol < 0; i++) if (i !== pCol && i !== aCol) wCol = i;
+      }
+      if (wCol < 0) wCol = aCol > 0 ? aCol : 1;
+      body.forEach(function (tr) {
+        const td = tr.children;
+        if (!td.length || /^total/i.test(td[0].textContent.trim())) return;
+        const cell = function (i) { return i >= 0 && td[i] ? td[i].innerHTML.trim() : ""; };
+        let qty = cell(wCol), amount = aCol >= 0 && aCol !== wCol ? cell(aCol) : "";
+        if (!qty || /^[—–-]$/.test(qty)) { qty = amount; amount = ""; }
+        const q = rbkParse(qty);
+        const nm = rbkParse(cell(0));
+        const parsed = { main: q.main || (q.name && !/^[—–-]$/.test(q.name) ? q.name : ""), name: cell(0), notes: [] };
+        if (nm.main && !parsed.main) { parsed.main = nm.main; parsed.name = nm.name; }
+        if (amount && !/^[—–-]$/.test(amount)) parsed.notes.push(amount);
+        if (q.main && q.name) parsed.notes.push(q.name);
+        q.notes.forEach(function (t) { parsed.notes.push(t); });
+        const row = rbkRow(parsed);
+        if (!row.querySelector(".rbk-a .rbk-q") && parsed.main) {
+          // Words like "a few drops": show as is, in the light style.
+          row.querySelector(".rbk-a").classList.add("rbk-words");
+        }
+        if (pCol >= 0 && td[pCol]) {
+          const p = parseFloat(td[pCol].textContent);
+          if (isFinite(p)) row._pct = p;
+        }
+        g.rows.push(row);
+      });
+    });
+    const total = groups.reduce(function (n, g) { return n + g.rows.length; }, 0);
+    if (!total) return;
+
+    // 3. One plain list with no sections: split it into Wet and Dry,
+    //    as the app does.
+    let sections = [];
+    if (groups.length === 1 && !groups[0].name && groups[0].rows.length >= 6) {
+      const wet = [], dry = [];
+      groups[0].rows.forEach(function (r) {
+        const base = r._name.split(/[(,]/)[0];
+        (RBK_WET.test(base) && !RBK_NOTWET.test(base) ? wet : dry).push(r);
+      });
+      if (wet.length && dry.length) sections = [{ name: "Wet", rows: wet }, { name: "Dry", rows: dry }];
+    }
+    const split = sections.length > 0;
+    if (!split) sections = groups.map(function (g) { return { name: g.name || "Ingredients", rows: g.rows }; });
+
+    // 4. Build the panel.
+    const box = document.createElement("div");
+    box.className = "rbk";
+    const all = [];
+    groups.forEach(function (g) { g.rows.forEach(function (r) { all.push(r); }); });
+
+    // Ratios: per group, from the post's own % column when it has one.
+    const ratio = document.createElement("div");
+    ratio.className = "rbk-pane";
+    ratio.hidden = true;
+    let anyRatio = false;
+    groups.forEach(function (g) {
+      const rows = g.rows.filter(function (r) { return r._g || r._pct != null; });
+      if (rows.length < 3) return;
+      const own = rows.every(function (r) { return r._pct != null; });
+      const sum = rows.reduce(function (n, r) { return n + (r._g || 0); }, 0);
+      const flour = rows.reduce(function (n, r) { return n + (RBK_FLOUR.test(r._name) && !/corn\s?starch/i.test(r._name) ? r._g || 0 : 0); }, 0);
+      const baker = !own && flour / sum >= 0.25;
+      const vals = rows.map(function (r) { return own ? r._pct : (r._g || 0) * 100 / (baker ? flour : sum); });
+      const max = baker ? 100 : Math.max.apply(null, vals);
+      anyRatio = true;
+      const lab = document.createElement("p");
+      lab.className = "rbk-s";
+      lab.innerHTML = "<span></span>";
+      lab.firstChild.textContent = g.name || "Ratios";
+      ratio.appendChild(lab);
+      rows.forEach(function (r, i) {
+        const line = document.createElement("div");
+        line.className = "rbk-rat";
+        const v = vals[i];
+        line.innerHTML = "<b></b><div><i></i></div><em></em>";
+        line.children[0].textContent = r._name.split(/[(,]/)[0].trim();
+        line.querySelector("i").style.width = Math.max(2, Math.min(100, v * 100 / max)) + "%";
+        line.children[2].textContent = (v >= 10 ? v.toFixed(0) : v.toFixed(1)) + "%";
+        ratio.appendChild(line);
+      });
+      const note = document.createElement("p");
+      note.className = "rbk-note";
+      note.textContent = baker
+        ? "Baker's %: each ingredient against the flours together (flours = 100%)."
+        : "% of the batch by weight.";
+      ratio.appendChild(note);
+    });
+
+    const rec = document.createElement("div");
+    rec.className = "rbk-pane";
+    const totals = [];
+    function addTotal(rows, text) {
+      const g = rows.filter(function (r) { return r._g; });
+      if (g.length < 3) return;
+      const p = document.createElement("p");
+      p.className = "rbk-tot";
+      p.innerHTML = text + "<b></b> g";
+      rec.appendChild(p);
+      totals.push({ el: p.querySelector("b"), rows: g });
+    }
+    const scale = document.createElement("div");
+    scale.className = "rbk-scale";
+    scale.innerHTML = '<span>Batch</span><button type="button" data-x="0.5" aria-pressed="false">½×</button><button type="button" data-x="1" aria-pressed="true">1×</button><button type="button" data-x="2" aria-pressed="false">2×</button>';
+    rec.appendChild(scale);
+    sections.forEach(function (s) {
+      if (s.name) {
+        const lab = document.createElement("p");
+        lab.className = "rbk-s";
+        lab.innerHTML = "<span></span>";
+        lab.firstChild.textContent = s.name;
+        rec.appendChild(lab);
+      }
+      s.rows.forEach(function (r) { rec.appendChild(r); });
+      if (!split && groups.length > 1) addTotal(s.rows, "Total: ");
+    });
+    if (split || groups.length === 1) addTotal(all, "Batch total: ");
+    const stepNote = document.createElement("p");
+    stepNote.className = "rbk-note";
+    stepNote.hidden = true;
+    stepNote.textContent = "Amounts written in the steps below are for 1×.";
+    rec.appendChild(stepNote);
+
+    if (anyRatio) {
+      const seg = document.createElement("div");
+      seg.className = "rbk-seg";
+      seg.innerHTML = '<button type="button" data-tab="rec" aria-pressed="true">Recipe</button><button type="button" data-tab="rat" aria-pressed="false">Ratios</button>';
+      seg.addEventListener("click", function (e) {
+        const b = e.target.closest("button");
+        if (!b) return;
+        const isRat = b.getAttribute("data-tab") === "rat";
+        seg.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+        rec.hidden = isRat;
+        ratio.hidden = !isRat;
+      });
+      box.appendChild(seg);
+    }
+    box.appendChild(rec);
+    box.appendChild(ratio);
+
+    // The yellow button into the app. It replaces the older "Open in my app"
+    // box, and keeps that box's link when the post has one.
+    const old = card.querySelector(".recipe-app-cta");
+    const oldLink = old && old.querySelector("a[href]");
+    const slug = (location.pathname.split("/").pop() || "").replace(/\.html$/, "");
+    const inApp = !!oldLink;
+    const go = document.createElement("a");
+    go.className = "rbk-go";
+    go.href = inApp ? oldLink.href : "https://kitchen.wassembakes.com/";
+    go.target = "_blank";
+    go.rel = "noopener";
+    go.innerHTML = inApp
+      ? "Open in my recipe builder &rarr;<small>Swap ingredients, see cost and nutrition</small>"
+      : "Build your own in my recipe builder &rarr;<small>Ratios, cost and nutrition for any recipe</small>";
+    go.addEventListener("click", function () {
+      if (typeof window.gtag === "function") {
+        window.gtag("event", "app_open_click", { recipe_slug: slug, link_url: go.href, placement: "recipe_builder_card" });
+      }
+    });
+    box.appendChild(go);
+    if (old) old.remove();
+
+    function draw(x) {
+      box.querySelectorAll(".rbk-q").forEach(function (s) { rbkDraw(s, x); });
+      totals.forEach(function (t) {
+        const sum = t.rows.reduce(function (n, r) { return n + r._g * x; }, 0);
+        t.el.textContent = Math.round(sum).toLocaleString("en-US");
+      });
+      stepNote.hidden = x === 1;
+    }
+    scale.addEventListener("click", function (e) {
+      const b = e.target.closest("button");
+      if (!b) return;
+      scale.querySelectorAll("button").forEach(function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+      draw(parseFloat(b.getAttribute("data-x")));
+    });
+    draw(1);
+
+    // 5. Put it in the page and hide what it replaces.
+    const firstSrc = groups[0].src[0];
+    card.insertBefore(box, firstSrc);
+    groups.forEach(function (g) { g.src.forEach(function (n) { n.classList.add("rbk-src"); }); });
+
+    // Photo to the top, then title, tiles and the save row, as in the app.
+    const hero = card.querySelector(".recipe-card-hero");
+    const heroEl = hero ? hero.closest("picture") || hero : null;
+    if (heroEl && heroEl.parentNode === card) {
+      heroEl.classList.add("rbk-hero");
+      card.insertBefore(heroEl, card.firstChild);
+    }
+    const meta = card.querySelector(".recipe-card-meta");
+    const save = card.querySelector("[data-recipe-save]");
+    if (meta && save && meta.parentNode === card) meta.insertAdjacentElement("afterend", save);
+    if (meta) meta.setAttribute("data-n", String(meta.children.length));
+    card.classList.add("rbk-on");
+  }
+
   // Pinterest "Save" button on every post's hero photo (recipe or not), so any
   // post can be pinned straight from the top of the page.
   function wireHeroPin() {
@@ -1701,6 +2177,7 @@
     wireNewsletterForm();
     wireRecipeMetaIcons();
     wireRecipeSave();
+    wireRecipeBuilderCard();
     renderPostPromos();
     wireHeroPin();
     wireComments();
