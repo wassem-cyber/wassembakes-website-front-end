@@ -1830,7 +1830,7 @@ footer.site-footer {
 .keep-reading-list {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 1.25rem;
 }
 .keep-reading-list a { display: flex; flex-direction: column; gap: 0.6rem; border-bottom: none; }
@@ -2026,3 +2026,106 @@ footer.site-footer {
 }
 .skip-to-recipe.is-arrival { background: var(--orange); color: var(--ink); }
 .skip-to-recipe:hover { background: var(--orange); color: var(--ink); }
+
+
+/* Recipe card in the recipe builder's look (blog.js wireRecipeBuilderCard). */
+.recipe-card.rbk-on {
+  background: #fff;
+  border: 1px solid #E6DECE;
+  border-radius: 20px;
+  padding: 1.3rem 0 1.5rem;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(21, 17, 13, 0.08);
+}
+.recipe-card.rbk-on > * { margin-left: 1.25rem; margin-right: 1.25rem; }
+.recipe-card.rbk-on > .rbk-hero { display: block; margin: -1.3rem 0 1.1rem; }
+.post-body .recipe-card.rbk-on img.recipe-card-hero {
+  display: block; width: 100%; max-width: none; height: 230px; object-fit: cover;
+  border-radius: 0; margin: 0; float: none;
+}
+.recipe-card.rbk-on > img.rbk-hero { margin: -1.3rem 0 1.1rem !important; }
+.recipe-card.rbk-on .rbk-src { display: none !important; }
+.post-body .recipe-card.rbk-on .recipe-card-title {
+  font-variation-settings: normal;
+  font-family: var(--sans, inherit); font-weight: 700; font-size: 1.5rem; color: var(--ink); line-height: 1.15;
+  letter-spacing: 0; margin-bottom: 0.9rem !important;
+}
+.recipe-card.rbk-on .recipe-card-meta {
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px;
+  background: #E6DECE; border: 1px solid #E6DECE; border-radius: 14px; overflow: hidden;
+  margin-bottom: 1rem;
+}
+.recipe-card.rbk-on .recipe-card-meta[data-n="1"] { grid-template-columns: 1fr; }
+.recipe-card.rbk-on .recipe-card-meta[data-n="2"],
+.recipe-card.rbk-on .recipe-card-meta[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (min-width: 620px) {
+  .recipe-card.rbk-on .recipe-card-meta[data-n="4"] { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+.recipe-card.rbk-on .recipe-meta-item,
+.recipe-card.rbk-on .recipe-meta-item.has-icon {
+  display: block; background: #fff; padding: 0.6rem 0.4rem; text-align: center; margin: 0; min-width: 0;
+}
+.recipe-card.rbk-on .recipe-meta-icon { display: none; }
+.post-body .recipe-card.rbk-on .recipe-meta-label {
+  font-variation-settings: normal;
+  margin: 0 0 0.15rem; font-family: inherit; font-size: 0.62rem; font-weight: 600;
+  letter-spacing: 0.1em; text-transform: uppercase; color: #6b6155;
+}
+.post-body .recipe-card.rbk-on .recipe-meta-value {
+  font-variation-settings: normal;
+  overflow-wrap: anywhere;
+  margin: 0; font-family: inherit; font-size: 1.02rem; font-weight: 700; line-height: 1.25; color: var(--ink);
+}
+.recipe-card.rbk-on .recipe-save { margin-bottom: 1rem; }
+.rbk { margin-top: 0.2rem; margin-bottom: 1.6rem; }
+.rbk-seg { display: grid; grid-template-columns: 1fr 1fr; background: #F4EEE2; border-radius: 12px; padding: 4px; margin: 0 0 0.8rem; }
+.rbk-seg button {
+  font: inherit; font-weight: 600; font-size: 0.95rem; padding: 0.55rem; border: 0; border-radius: 9px;
+  background: transparent; color: #6b6155; cursor: pointer;
+}
+.rbk-seg button[aria-pressed="true"] { background: #fff; color: var(--ink); box-shadow: 0 1px 2px rgba(21, 17, 13, 0.12); }
+.rbk-scale { display: flex; justify-content: flex-end; align-items: center; gap: 0.4rem; margin: 0 0 0.2rem; }
+.rbk-scale span { margin-right: auto; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #6b6155; }
+.rbk-scale button {
+  font: inherit; font-weight: 700; font-size: 0.95rem; min-width: 3rem; padding: 0.45rem 0.6rem;
+  border: 1px solid #E6DECE; border-radius: 999px; background: #fff; color: var(--ink); cursor: pointer;
+}
+.rbk-scale button[aria-pressed="true"] { background: var(--yellow); border-color: var(--yellow); }
+.rbk-seg button:focus-visible, .rbk-scale button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.post-body .rbk p.rbk-s {
+  display: flex; align-items: center; gap: 0.6rem; margin: 0.7rem 0 0; font-size: 0.68rem; font-weight: 600;
+  letter-spacing: 0.14em; text-transform: uppercase; color: #9a8f80; line-height: 1.4;
+}
+.rbk-s::after { content: ""; flex: 1; border-top: 1px dashed #E6DECE; }
+.rbk-r {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 0.8rem;
+  padding: 0.55rem 0.1rem; border-bottom: 1px solid #E6DECE; font-size: 1rem; line-height: 1.35;
+}
+.rbk-n { min-width: 0; }
+.rbk-n b { font-weight: 600; }
+.rbk-n small { display: block; font-size: 0.82rem; color: #6b6155; font-weight: 400; margin-top: 0.1rem; }
+.rbk-a { color: #6b6155; white-space: nowrap; text-align: right; }
+.rbk-a b { color: var(--ink); font-weight: 700; font-size: 1.06rem; }
+.rbk-a.rbk-words { white-space: normal; font-size: 0.9rem; max-width: 45%; }
+.post-body .rbk p.rbk-tot { margin: 0.7rem 0 0; text-align: right; font-size: 0.86rem; color: #6b6155; }
+.rbk-tot b { color: var(--ink); }
+.post-body .rbk p.rbk-note { margin: 0.6rem 0 0; font-size: 0.8rem; color: #6b6155; line-height: 1.4; }
+.rbk-rat {
+  display: grid; grid-template-columns: 7.4rem 1fr 3.2rem; align-items: center; gap: 0.5rem;
+  padding: 0.45rem 0.1rem; border-bottom: 1px solid #E6DECE; font-size: 0.95rem; line-height: 1.3;
+}
+.rbk-rat b { font-weight: 600; min-width: 0; overflow-wrap: anywhere; }
+.rbk-rat div { background: #F4EEE2; border-radius: 6px; }
+.rbk-rat i { display: block; height: 12px; border-radius: 6px; background: var(--yellow); }
+.rbk-rat em { font-style: normal; font-weight: 700; text-align: right; }
+.post-body .rbk a.rbk-go, .rbk a.rbk-go {
+  display: block; margin: 0.9rem 0 0; padding: 0.85rem; border-radius: 14px; background: var(--yellow);
+  color: var(--ink); font-weight: 700; font-size: 1rem; line-height: 1.3; text-align: center;
+  text-decoration: none; border: 0;
+}
+.rbk a.rbk-go small { display: block; font-weight: 500; font-size: 0.78rem; margin-top: 0.1rem; }
+.post-body .rbk a.rbk-go:hover { background: #FFC92E; color: var(--ink); }
+.rbk [hidden] { display: none !important; }
+
+/* A wide table in a post must scroll inside its own box, not widen the page. */
+.post-layout > .post { min-width: 0; }
